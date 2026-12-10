@@ -230,8 +230,11 @@ def render(manifest: dict, local: dict[str, bytes]) -> dict[str, bytes]:
         oracle_count += len(sites)
         for match in reversed(sites):
             text = text[:match.start()] + "native_decide" + text[match.end():]
-        if sites:
-            text = text.replace("public import FQCOracle.Tactic\n", "")
+        # A source partition with no selected goal can still inherit the old
+        # module's admission import. Strip it from every partition, not only
+        # those whose tactic calls were replaced above.
+        text = re.sub(r"^(?:public )?(?:meta )?import FQCOracle\.(?:Tactic|Policy)\n",
+                      "", text, flags=re.M)
         if count or sites:
             text = add_imports(text, [])
         rendered[module] = text.encode()

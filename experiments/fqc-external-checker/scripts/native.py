@@ -65,6 +65,8 @@ def source_report(manifest, local, rendered):
         code = code_only(raw.decode())
         if re.search(r"\baxiom\s|\bfqc_checked\s", code):
             raise ValueError(f"Direct numerical assumption/admission remains: {module}")
+        if re.search(r"\bimport FQCOracle\.", code):
+            raise ValueError(f"Legacy admission import remains: {module}")
         if re.search(r"\bnative_decide\b", code):
             native_modules.append(module)
             native_calls += len(re.findall(r"\bnative_decide\b", code))
@@ -166,7 +168,10 @@ def audit():
     if lock["sha256"] != source.sha(raw):
         raise ValueError("Reference spec identity mismatch")
     (full.INTEGRATION / spec_path).write_bytes(raw)
-    invoke(["lake", "build", "+Audit.Export:olean", "+FQCNative.Audit:olean", "+"+spec+":olean"], "audit-deps")
+    # Refresh the complete target's Lake traces as well: matching generated
+    # source bytes alone must not allow importing stale compiled artifacts.
+    invoke(["lake", "build", "+"+full.TARGET+":olean", "+Audit.Export:olean",
+        "+FQCNative.Audit:olean", "+"+spec+":olean"], "audit-deps")
     for label, module in [("reference", spec), ("solution", full.TARGET)]:
         output = RESULTS / ("types-"+label+".json")
         text = f"import {module}\nimport Audit.Export\n"
