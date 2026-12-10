@@ -11,6 +11,16 @@ correspondence remains deliberately trusted. Finite checks use stock
   each depends on the standard axioms plus one stock native computation axiom.
 - Exact payload roundtrip: all 415 groups, 1,656 batches and 39,240 hexadecimal
   literals passed; packed constructor terms are preserved once and shared.
+- All six coverage modules compiled: all 415 grouped native checks / 1,656
+  batches accepted. Their maximum recorded child RSS was 1,193,732 KiB
+  (approximately 1.14 GiB). The six builds totaled 580.25 seconds with cached
+  Backend/Defs and concurrent semantic compilation; this is not an isolated
+  benchmark or an equal-trust comparison with upstream Comparator.
+- Coverage-only axiom/runtime audit: passed; exactly 415 native computation
+  axioms, all reached and none unused. Only the two registered project runtime
+  replacements were found. Both generic soundness theorems retain exactly the
+  standard three axioms. Audit elaboration took 13.61 seconds with maximum child
+  RSS 1,801,460 KiB; this includes the metaprogram's environment traversal.
 - Malformed inputs: the original kernel checkers and native wrappers both reject
   empty dictionaries. False native goals, foreign axioms, unregistered native
   modules and unregistered runtime replacements are rejected.
