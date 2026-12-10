@@ -26,7 +26,14 @@ DEFINITIONS = {stage: name + "NativeDefs" for stage, name in STAGE_MODULES.items
 
 def add_imports(text: str, modules: list[str]) -> str:
     """Insert imports in the module header, before its public section."""
-    point = text.index("@[expose] public section")
+    section = text.index("@[expose] public section")
+    header_imports = list(re.finditer(
+        r"^(?:public )?(?:meta )?import (?:all )?[\w.]+\n", text[:section], re.M))
+    if not header_imports:
+        raise ValueError("Missing module imports in native source")
+    # Some source partitions put `open` commands before their public section.
+    # Imports must precede those commands as well, not merely the section.
+    point = header_imports[-1].end()
     existing = set(re.findall(r"^(?:public )?(?:meta )?import ([\w.]+)", text, re.M))
     header = "".join(f"public import {name}\n" for name in modules if name not in existing)
     # A native_decide thunk needs interpreter IR, not only ordinary signatures.

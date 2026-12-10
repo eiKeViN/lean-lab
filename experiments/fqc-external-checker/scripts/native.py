@@ -127,7 +127,7 @@ def invoke(args, label):
     return record, log_path.read_text()
 
 
-def build(target=None):
+def build(target=None, resume=False):
     manifest, local, rendered, report = materialize()
     full_setup.setup(verify_only=True)
     ordered, visited = [], set()
@@ -139,13 +139,28 @@ def build(target=None):
             visit(parent)
         ordered.append(module)
     visit(target or full.TARGET)
-    status = {"status": "building", "target": target or full.TARGET, "modules": []}
     path = RESULTS / "build.json"
-    for index, module in enumerate(ordered):
+    previous = json.loads(path.read_text()) if resume and path.exists() else {}
+    completed = []
+    if previous.get("target") == (target or full.TARGET):
+        for module, record in zip(ordered, previous.get("modules", [])):
+            if record["module"] != module or record["exit_code"] != 0:
+                break
+            completed.append(record)
+    status = {"status": "building", "target": target or full.TARGET,
+        "modules": completed, "resumed_modules": len(completed)}
+    if completed:
+        print(f"Resuming after {len(completed)} successful module checks; dependency traces remain validated by Lake", flush=True)
+    for index, module in enumerate(ordered[len(completed):], start=len(completed)):
         print(f"[{index+1}/{len(ordered)}] {module}", flush=True)
         path.write_text(json.dumps(status, indent=2) + "\n")
         result, _ = invoke(["lake", "build", "+"+module+":olean"], "build-"+module)
         status["modules"].append({"module": module, **result})
+    # Even an entirely reused prefix must validate the current full target's
+    # dependency traces. Previous success records are not proof attestations.
+    if completed:
+        result, _ = invoke(["lake", "build", "+"+(target or full.TARGET)+":olean"], "resume-target-traces")
+        status["resume_target_trace_check"] = result
     status["status"] = "built"
     path.write_text(json.dumps(status, indent=2) + "\n")
 
@@ -277,12 +292,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", nargs="?", default="all", choices=["materialize", "build", "audit", "negative", "smoke", "all"])
     parser.add_argument("--target")
+    parser.add_argument("--resume", action="store_true",
+        help="reuse recorded successful prefix; Lake still validates current dependency traces")
     args = parser.parse_args()
     base.toolchain()
     RESULTS.mkdir(parents=True, exist_ok=True)
     full.CACHE.mkdir(parents=True, exist_ok=True)
     if args.mode == "materialize": materialize()
-    elif args.mode == "build": build(args.target)
+    elif args.mode == "build": build(args.target, args.resume)
     elif args.mode == "audit": audit()
     elif args.mode == "negative": negative_tests()
     elif args.mode == "smoke": smoke()
@@ -290,7 +307,7 @@ def main():
         started = time.monotonic()
         status_path = RESULTS / "all-status.json"
         status_path.write_text(json.dumps({"status": "running"})+"\n")
-        build()
+        build(resume=args.resume)
         audit()
         negative_tests()
         status_path.write_text(json.dumps({"status": "passed",

@@ -1,7 +1,7 @@
 # Photochemistry with a uniform native computation policy
 
 This variant replaces the explicit external-fact admission interface with Lean
-4.35.0's `native_decide` / `nativeEqTrue` path. Finite calculations execute outside
+4.35.0's `native_decide` / `nativeEqTrue` path. The selected calculations execute outside
 kernel reduction. The kernel checks their subsequent mathematical uses under
 the resulting native computation axioms.
 
@@ -30,11 +30,23 @@ bash scripts/check.sh native audit
 bash scripts/check.sh native negative
 ```
 
+After an interrupted build, `bash scripts/check.sh native --resume` reuses the
+recorded successful module prefix and continues the pipeline. Lake still checks
+dependency traces for the remaining targets and the complete final target; the
+final audit checks the current generated sources. Earlier measurements are
+carried forward and are not fresh execution timings. Changed dependencies may
+rebuild during trace validation.
+
 The legacy experiment remains available as `bash scripts/check.sh full`. Both
 routes use `integration/`; materialization selects the generated variant and
 invalidates affected Lake traces. Do not run the two routes concurrently.
 Generated sources and reports are ignored; native reports live in
 `results/native/`. Measured results belong in `STATUS.md` after an actual run.
+
+Native checks execute when their theorem modules compile. Valid Lake traces
+can reuse compiled results. The axiom/runtime audit inspects these results and
+their registered implementations; it does not independently rerun every native
+calculation. Compilation measurements and audit measurements are recorded apart.
 
 ## Logical definitions and runtime implementations
 

@@ -24,6 +24,9 @@ correspondence remains deliberately trusted. Finite checks use stock
 - Malformed inputs: the original kernel checkers and native wrappers both reject
   empty dictionaries. False native goals, foreign axioms, unregistered native
   modules and unregistered runtime replacements are rejected.
+- The three original Cauchy predicates compile through stock native evaluation.
+  Module-header import placement was corrected and the successful 110-module
+  prefix is reused through the trace-validated `--resume` path.
 - Full native target build and final audits: in progress; not yet a passed check.
 
 Native reports are separate under `results/native/`. The historical results below
