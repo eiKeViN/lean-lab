@@ -1,4 +1,23 @@
-# FQC external certificate checker
+# FQC Photochemistry computation experiments
+
+The current variant uses Lean's `native_decide` / `nativeEqTrue` interface for
+the finite computations in the original Photochemistry correctness and cost
+proofs. It trusts the native compiler/runtime and the two registered executable
+coverage-checker implementations. The original Boolean checkers, their soundness
+proofs, and the final mathematical statements remain in the logical environment.
+
+See [the native computation guide](NATIVE.md) for the design, trust policy,
+reproduction commands and detailed audit interface. Run it with:
+
+```bash
+bash scripts/setup.sh full
+bash scripts/check.sh native
+```
+
+Measured validation is recorded in [STATUS.md](STATUS.md). The experiment retains
+the older explicit-certificate route below for comparison.
+
+## Legacy explicit-certificate route
 
 This experiment replaces the packed Stage 1/2 coverage computations and three
 closed Cauchy predicates, an 8,192-input Boolean circuit check, two numerical

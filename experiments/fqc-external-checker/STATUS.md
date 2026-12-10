@@ -1,5 +1,69 @@
 # Full Photochemistry validation
 
+## Native policy experiment — 2026-12-10
+
+The new route is described in [NATIVE.md](NATIVE.md). The runtime-to-reference
+correspondence remains deliberately trusted. Finite checks use stock
+`native_decide`; downstream proofs use the original checker soundness theorems.
+
+- Pinned Lean 4.35.0: runtime ports and both logical wrappers compile.
+- Real Stage 1 `c1_0` and Stage 2 `c2_0`: passed through the new interface;
+  each depends on the standard axioms plus one stock native computation axiom.
+- Exact payload roundtrip: all 415 groups, 1,656 batches and 39,240 hexadecimal
+  literals passed; packed constructor terms are preserved once and shared.
+- All six coverage modules compiled: all 415 grouped native checks / 1,656
+  batches accepted. Their maximum recorded child RSS was 1,193,732 KiB
+  (approximately 1.14 GiB). The six builds totaled 580.25 seconds with cached
+  Backend/Defs and concurrent semantic compilation; this is not an isolated
+  benchmark or an equal-trust comparison with upstream Comparator.
+- Coverage-only axiom/runtime audit: passed; exactly 415 native computation
+  axioms, all reached and none unused. Only the two registered project runtime
+  replacements were found. Both generic soundness theorems retain exactly the
+  standard three axioms. Audit elaboration took 13.61 seconds with maximum child
+  RSS 1,801,460 KiB; this includes the metaprogram's environment traversal.
+- Malformed inputs: the original kernel checkers and native wrappers both reject
+  empty dictionaries. False native goals, foreign axioms, unregistered native
+  modules and unregistered runtime replacements are rejected.
+- All other selected calculations passed through stock native evaluation: three
+  original Cauchy predicates, the 8,192-input borrow-wire check, the 16-case pair
+  family, the 32-case ULP family and 59 closed source goals.
+- Complete native target build: passed, including both original final theorems.
+  The 107-module source closure is materialized as 149 modules (148 in the final
+  import/build closure plus the separate audit helper); 90 original modules are
+  byte-identical. Final program and theorem source remains byte-identical.
+- Public types: the five canonical elaborated reference/solution types match
+  each other and the frozen upstream export, in separate Lean processes.
+- Final axiom audit: both correctness and cost depend on exactly the standard
+  three axioms plus 480 stock native computation axioms. All 480 are reached,
+  none unused; no reachable foreign axiom or `sorryAx` was found. Both generic
+  checker soundness theorems retain only the standard three axioms.
+- Runtime audit: 5,231 constants traversed, 51 extern declarations recorded,
+  exactly the two registered project replacements. Other runtime replacements
+  are classified under the pinned-library policy; this is a conservative
+  declaration graph, not a formal compiler/foreign-call trace.
+- Final pipeline: `bash scripts/check.sh native --resume` passed. Its 526.98 s
+  measurement resumes 146 earlier successful module checks; it is not a cold
+  build measurement. Final reference export took 60.94 s (3,193,816 KiB maximum
+  child RSS); final solution audit took 327.04 s (2,680,884 KiB).
+- Largest recorded module-build child RSS across the resumed build ledger:
+  4,187,004 KiB (about 3.99 GiB), in unchanged `AlwaysLoStage1DualGlfa`. This is
+  separate from the six coverage-module measurements and is not whole-machine
+  peak RAM. Earlier successful build records are carried forward by resume.
+- Negative checks passed again after final compilation. Header-generation
+  regressions were also checked against the actual `import all` source and the
+  malformed-header rejection policy.
+
+The runtime compiler and both executable coverage implementations remain trusted;
+whole implementation correspondence is not proved. Native computations execute
+when their modules compile; valid cached artifacts are reused. The final audit
+does not independently replay all numerical computations. The upstream Comparator
+was not run: its original three-axiom whitelist excludes this native policy.
+
+Native reports are separate under `results/native/`. The historical results below
+belong to the legacy explicit-certificate route and do not validate this variant.
+
+## Legacy explicit-certificate checkpoint
+
 Baseline: FQC `a88de8ff65d78af564b2373088ca369dc95f6547`, Lean 4.35.0.
 Checkpoint date: 2026-11-24. Runtime reports live under ignored `results/`;
 this document records a checkpoint, not reusable proof of a fresh execution.
