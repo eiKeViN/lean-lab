@@ -1,5 +1,26 @@
 # Full Photochemistry validation
 
+## Native policy experiment — 2026-12-10
+
+The new route is described in [NATIVE.md](NATIVE.md). The runtime-to-reference
+correspondence remains deliberately trusted. Finite checks use stock
+`native_decide`; downstream proofs use the original checker soundness theorems.
+
+- Pinned Lean 4.35.0: runtime ports and both logical wrappers compile.
+- Real Stage 1 `c1_0` and Stage 2 `c2_0`: passed through the new interface;
+  each depends on the standard axioms plus one stock native computation axiom.
+- Exact payload roundtrip: all 415 groups, 1,656 batches and 39,240 hexadecimal
+  literals passed; packed constructor terms are preserved once and shared.
+- Malformed inputs: the original kernel checkers and native wrappers both reject
+  empty dictionaries. False native goals, foreign axioms, unregistered native
+  modules and unregistered runtime replacements are rejected.
+- Full native target build and final audits: in progress; not yet a passed check.
+
+Native reports are separate under `results/native/`. The historical results below
+belong to the legacy explicit-certificate route and do not validate this variant.
+
+## Legacy explicit-certificate checkpoint
+
 Baseline: FQC `a88de8ff65d78af564b2373088ca369dc95f6547`, Lean 4.35.0.
 Checkpoint date: 2026-11-24. Runtime reports live under ignored `results/`;
 this document records a checkpoint, not reusable proof of a fresh execution.
