@@ -34,12 +34,12 @@ def add_imports(text: str, modules: list[str]) -> str:
     # Some source partitions put `open` commands before their public section.
     # Imports must precede those commands as well, not merely the section.
     point = header_imports[-1].end()
-    existing = set(re.findall(r"^(?:public )?(?:meta )?import ([\w.]+)", text, re.M))
+    existing = set(re.findall(r"^(?:public )?(?:meta )?import (?:all )?([\w.]+)", text, re.M))
     header = "".join(f"public import {name}\n" for name in modules if name not in existing)
     # A native_decide thunk needs interpreter IR, not only ordinary signatures.
-    parents = re.findall(r"^(?:public )?import ([\w.]+)", text[:point], re.M)
+    parents = re.findall(r"^(?:public )?import (?:all )?([\w.]+)", text[:point], re.M)
     parents += [name for name in modules if name not in existing]
-    meta = set(re.findall(r"^(?:public )?meta import ([\w.]+)", text, re.M))
+    meta = set(re.findall(r"^(?:public )?meta import (?:all )?([\w.]+)", text, re.M))
     header += "".join(f"meta import {name}\n" for name in dict.fromkeys(parents)
                       if name not in meta)
     return text[:point] + header + "\n" + text[point:]

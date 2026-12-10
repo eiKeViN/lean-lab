@@ -67,6 +67,8 @@ def source_report(manifest, local, rendered):
             raise ValueError(f"Direct numerical assumption/admission remains: {module}")
         if re.search(r"\bimport FQCOracle\.", code):
             raise ValueError(f"Legacy admission import remains: {module}")
+        if re.search(r"^(?:public )?(?:meta )?import[ \t]+all[ \t]*$", code, re.M):
+            raise ValueError(f"Malformed import modifier in native source: {module}")
         if re.search(r"\bnative_decide\b", code):
             native_modules.append(module)
             native_calls += len(re.findall(r"\bnative_decide\b", code))
