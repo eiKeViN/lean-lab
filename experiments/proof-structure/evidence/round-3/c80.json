@@ -1,0 +1,1063 @@
+[
+  {
+    "w": "c80",
+    "i": 3,
+    "m": "Regenerate",
+    "g": "B″C",
+    "r": 3,
+    "tests": 1,
+    "fails": 0,
+    "fulltests": 1,
+    "fullfails": 0,
+    "sktries": 0,
+    "skfirst": 0,
+    "skpass": 0,
+    "firstFull": 1,
+    "at": 1,
+    "attempts": [
+      {
+        "stage": "final",
+        "code": 0,
+        "sec": 4.053,
+        "sha": "2fc5312d1f385b1f8d7c5f82b4e79612264c72faec352c2bfdaa56a3fe5284ea",
+        "full": "f0c5a05a749a8ccd8cf4905d4c6e8e77c38eb495466ac42187ec5be9444bacd2",
+        "n": 1,
+        "log": ""
+      }
+    ],
+    "success": 1,
+    "stage": "complete",
+    "sha": "2fc5312d1f385b1f8d7c5f82b4e79612264c72faec352c2bfdaa56a3fe5284ea",
+    "full": "f0c5a05a749a8ccd8cf4905d4c6e8e77c38eb495466ac42187ec5be9444bacd2",
+    "selected": 1,
+    "snippet": "private lemma qubitKron_one_mul_apply {m n : ℕ}\n    (G : Matrix (Fin (2 ^ m)) (Fin (2 ^ m)) ℂ)\n    (M : Matrix (Fin (2 ^ (m + n))) (Fin (2 ^ (m + n))) ℂ)\n    (a : Fin (2 ^ m)) (i : Fin (2 ^ n)) (k : Fin (2 ^ (m + n))) :\n    (qubitKron (n := n) G 1 * M) ((qubitSplitEquiv m n).symm (a, i)) k =\n      ∑ c : Fin (2 ^ m), G a c * M ((qubitSplitEquiv m n).symm (c, i)) k := by\n  rw [Matrix.mul_apply, ← Equiv.sum_comp (qubitSplitEquiv m n).symm, Fintype.sum_prod_type]\n  refine Finset.sum_congr rfl fun c _ ↦ ?_\n  rw [Fintype.sum_eq_single i (fun l hl ↦ by simp [hl.symm])]\n  simp\n\nprivate lemma mul_qubitKron_one_apply {m n : ℕ}\n    (M : Matrix (Fin (2 ^ (m + n))) (Fin (2 ^ (m + n))) ℂ)\n    (G : Matrix (Fin (2 ^ m)) (Fin (2 ^ m)) ℂ)\n    (k : Fin (2 ^ (m + n))) (b : Fin (2 ^ m)) (j : Fin (2 ^ n)) :\n    (M * qubitKron (n := n) G 1) k ((qubitSplitEquiv m n).symm (b, j)) =\n      ∑ c : Fin (2 ^ m), M k ((qubitSplitEquiv m n).symm (c, j)) * G c b := by\n  rw [Matrix.mul_apply, ← Equiv.sum_comp (qubitSplitEquiv m n).symm, Fintype.sum_prod_type]\n  refine Finset.sum_congr rfl fun c _ ↦ ?_\n  rw [Fintype.sum_eq_single j (fun l hl ↦ by simp [hl])]\n  simp\n\nprivate lemma hadamard_diagonal_sum (a b : Fin (2 ^ 1)) (x y : ℂ) :\n    let H := lift1Qubit hadamardMat\n    (∑ c : Fin (2 ^ 1), H a c * (if c = 0 then x else y) * H c b) =\n      if a = b then ((1 / 2 : ℝ) : ℂ) * (x + y) else ((1 / 2 : ℝ) : ℂ) * (x - y) := by\n  intro H\n  have hsum (f : Fin (2 ^ 1) → ℂ) : (∑ c, f c) = f 0 + f 1 := by\n    rw [← Equiv.sum_comp (finCongr (pow_one 2)).symm f, Fin.sum_univ_two]\n    rfl\n  have hhalf : ((1 / Real.sqrt 2 : ℝ) : ℂ) * ((1 / Real.sqrt 2 : ℝ) : ℂ) =\n      ((1 / 2 : ℝ) : ℂ) := by\n    rw [← Complex.ofReal_mul, one_div_mul_one_div, Real.mul_self_sqrt (by norm_num)]\n  rw [hsum, ← hhalf]\n  have cases₂ : ∀ c : Fin (2 ^ 1), c = 0 ∨ c = 1 := by decide\n  rcases cases₂ a with rfl | rfl <;> rcases cases₂ b with rfl | rfl <;>\n    simp [H, hadamardMat_def] <;> ring\n\ntheorem hadamard_sandwich_block (n : ℕ)\n    (M : Matrix (Fin (2 ^ (1 + n))) (Fin (2 ^ (1 + n))) ℂ)\n    (D₀ D₁ : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)\n    (hM : ∀ (a b : Fin (2 ^ 1)) (i j : Fin (2 ^ n)),\n      M ((qubitSplitEquiv 1 n).symm (a, i)) ((qubitSplitEquiv 1 n).symm (b, j)) =\n        if a = b then (if a = 0 then D₀ i j else D₁ i j) else 0)\n    (a b : Fin (2 ^ 1)) (i j : Fin (2 ^ n)) :\n    (qubitKron (lift1Qubit hadamardMat) (1 : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) *\n      M *\n      qubitKron (lift1Qubit hadamardMat) (1 : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ))\n      ((qubitSplitEquiv 1 n).symm (a, i)) ((qubitSplitEquiv 1 n).symm (b, j)) =\n    if a = b then ((1 / 2 : ℝ) : ℂ) * (D₀ i j + D₁ i j)\n    else ((1 / 2 : ℝ) : ℂ) * (D₀ i j - D₁ i j) := by\n  let H := lift1Qubit hadamardMat\n  calc\n    _ = ∑ c : Fin (2 ^ 1), H a c * (if c = 0 then D₀ i j else D₁ i j) * H c b := by\n      rw [mul_qubitKron_one_apply]\n      refine Finset.sum_congr rfl fun c _ ↦ ?_\n      rw [qubitKron_one_mul_apply, Fintype.sum_eq_single c (fun t ht ↦ by simp [hM, ht])]\n      rw [hM, ite_eq_left rfl]\n    _ = _ := hadamard_diagonal_sum a b (D₀ i j) (D₁ i j)\n",
+    "decls": [
+      {
+        "name": "qubitKron_one_mul_apply",
+        "sig": "private lemma qubitKron_one_mul_apply {m n : ℕ}\n    (G : Matrix (Fin (2 ^ m)) (Fin (2 ^ m)) ℂ)\n    (M : Matrix (Fin (2 ^ (m + n))) (Fin (2 ^ (m + n))) ℂ)\n    (a : Fin (2 ^ m)) (i : Fin (2 ^ n)) (k : Fin (2 ^ (m + n))) :\n    (qubitKron (n := n) G 1 * M) ((qubitSplitEquiv m n).symm (a, i)) k =\n      ∑ c : Fin (2 ^ m), G a c * M ((qubitSplitEquiv m n).symm (c, i)) k",
+        "lines": 4,
+        "chars": 201,
+        "hb": 346808,
+        "uses": [],
+        "depth": 0,
+        "arity": 7,
+        "ax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "calcs": 0,
+        "sourceLines": 10
+      },
+      {
+        "name": "mul_qubitKron_one_apply",
+        "sig": "private lemma mul_qubitKron_one_apply {m n : ℕ}\n    (M : Matrix (Fin (2 ^ (m + n))) (Fin (2 ^ (m + n))) ℂ)\n    (G : Matrix (Fin (2 ^ m)) (Fin (2 ^ m)) ℂ)\n    (k : Fin (2 ^ (m + n))) (b : Fin (2 ^ m)) (j : Fin (2 ^ n)) :\n    (M * qubitKron (n := n) G 1) k ((qubitSplitEquiv m n).symm (b, j)) =\n      ∑ c : Fin (2 ^ m), M k ((qubitSplitEquiv m n).symm (c, j)) * G c b",
+        "lines": 4,
+        "chars": 196,
+        "hb": 337699,
+        "uses": [],
+        "depth": 0,
+        "arity": 7,
+        "ax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "calcs": 0,
+        "sourceLines": 10
+      },
+      {
+        "name": "hadamard_diagonal_sum",
+        "sig": "private lemma hadamard_diagonal_sum (a b : Fin (2 ^ 1)) (x y : ℂ) :\n    let H := lift1Qubit hadamardMat\n    (∑ c : Fin (2 ^ 1), H a c * (if c = 0 then x else y) * H c b) =\n      if a = b then ((1 / 2 : ℝ) : ℂ) * (x + y) else ((1 / 2 : ℝ) : ℂ) * (x - y)",
+        "lines": 11,
+        "chars": 538,
+        "hb": 3634483,
+        "uses": [],
+        "depth": 0,
+        "arity": 4,
+        "ax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "calcs": 0,
+        "sourceLines": 15
+      },
+      {
+        "name": "hadamard_sandwich_block",
+        "sig": "theorem hadamard_sandwich_block (n : ℕ)\n    (M : Matrix (Fin (2 ^ (1 + n))) (Fin (2 ^ (1 + n))) ℂ)\n    (D₀ D₁ : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)\n    (hM : ∀ (a b : Fin (2 ^ 1)) (i j : Fin (2 ^ n)),\n      M ((qubitSplitEquiv 1 n).symm (a, i)) ((qubitSplitEquiv 1 n).symm (b, j)) =\n        if a = b then (if a = 0 then D₀ i j else D₁ i j) else 0)\n    (a b : Fin (2 ^ 1)) (i j : Fin (2 ^ n)) :\n    (qubitKron (lift1Qubit hadamardMat) (1 : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ) *\n      M *\n      qubitKron (lift1Qubit hadamardMat) (1 : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ))\n      ((qubitSplitEquiv 1 n).symm (a, i)) ((qubitSplitEquiv 1 n).symm (b, j)) =\n    if a = b then ((1 / 2 : ℝ) : ℂ) * (D₀ i j + D₁ i j)\n    else ((1 / 2 : ℝ) : ℂ) * (D₀ i j - D₁ i j)",
+        "lines": 8,
+        "chars": 382,
+        "hb": 663967,
+        "uses": [
+          "qubitKron_one_mul_apply",
+          "mul_qubitKron_one_apply",
+          "hadamard_diagonal_sum"
+        ],
+        "depth": 1,
+        "arity": 9,
+        "ax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "calcs": 1,
+        "sourceLines": 21
+      }
+    ],
+    "count": 3,
+    "main": 8,
+    "mc": 382,
+    "peak": 11,
+    "total": 3093,
+    "bodylines": 27,
+    "visible": 37,
+    "shared": 0,
+    "depth": 1,
+    "multi": 0,
+    "direct": 3,
+    "hc": 982,
+    "hb": 4982957,
+    "mh": 663967,
+    "hp": 3634483,
+    "calcs": 1,
+    "inmain": 1,
+    "hascalc": 1,
+    "steps": 2,
+    "chains": [
+      {
+        "decl": "hadamard_sandwich_block",
+        "main": true,
+        "src": "calc\n    _ = ∑ c : Fin (2 ^ 1), H a c * (if c = 0 then D₀ i j else D₁ i j) * H c b := by\n      rw [mul_qubitKron_one_apply]\n      refine Finset.sum_congr rfl fun c _ ↦ ?_\n      rw [qubitKron_one_mul_apply, Fintype.sum_eq_single c (fun t ht ↦ by simp [hM, ht])]\n      rw [hM, ite_eq_left rfl]\n    _ = _ := hadamard_diagonal_sum a b (D₀ i j) (D₁ i j)",
+        "steps": [
+          {
+            "expr": "_ = ∑ c : Fin (2 ^ 1), H a c * (if c = 0 then D₀ i j else D₁ i j) * H c b",
+            "proof": "by\n      rw [mul_qubitKron_one_apply]\n      refine Finset.sum_congr rfl fun c _ ↦ ?_\n      rw [qubitKron_one_mul_apply, Fintype.sum_eq_single c (fun t ht ↦ by simp [hM, ht])]\n      rw [hM, ite_eq_left rfl]"
+          },
+          {
+            "expr": "_ = _",
+            "proof": "hadamard_diagonal_sum a b (D₀ i j) (D₁ i j)"
+          }
+        ],
+        "start": 44493,
+        "end": 44855,
+        "line": 15
+      }
+    ],
+    "filelines": 1372,
+    "unused": [],
+    "locate": [
+      {
+        "who": "s3a",
+        "q": "3C",
+        "code": "H",
+        "decl": "hadamard_diagonal_sum",
+        "why": "引理结论直接给出两项之和的 1/2 因子及正负号，主定理 calc 末步调用它。"
+      },
+      {
+        "who": "s3b",
+        "q": "3A",
+        "code": "H",
+        "decl": "hadamard_diagonal_sum",
+        "why": "结论将两项 Hadamard 加权和按 a = b 与否写成 (x + y)/2 或 (x - y)/2，主定理的 calc 直接引用。"
+      }
+    ],
+    "agree": 1,
+    "loc": "H",
+    "where": "hadamard_diagonal_sum",
+    "H": 1,
+    "reader": "a32",
+    "pre": [
+      [
+        1,
+        "两条 qubitKron 乘法公式固定数据指标 i、j。hM 令辅助指标 t≠c 的项为零，Fintype.sum_eq_single 消去 t，只对 c=0,1 求和。"
+      ],
+      [
+        1,
+        "系数为 H a c·H c b。在 hadamard_diagonal_sum 分别取 (x,y)=(1,0)、(0,1)，即得首项恒为 1/2，次项在 a=b 时为 1/2，否则为 −1/2。"
+      ]
+    ],
+    "post": [
+      [
+        1,
+        "两条 qubitKron 乘法公式固定数据指标 i、j。hM 令辅助指标 t≠c 的项为零，Fintype.sum_eq_single 消去 t，只对 c=0,1 求和。"
+      ],
+      [
+        1,
+        "系数为 H a c·H c b。在 hadamard_diagonal_sum 分别取 (x,y)=(1,0)、(0,1)，即得首项恒为 1/2，次项在 a=b 时为 1/2，否则为 −1/2。"
+      ]
+    ],
+    "opened": [],
+    "opens": 0,
+    "extra": 0,
+    "enough": 2,
+    "a1": [
+      [
+        1,
+        "两侧乘法固定 i、j，异辅助位项为零，余 0、1 两项。"
+      ],
+      [
+        1,
+        "分离两个 Hadamard 乘积，得首项正半、次项按相等性取正负半。"
+      ]
+    ],
+    "a2": [
+      [
+        1,
+        "两侧乘法固定 i、j，异辅助位项为零，余 0、1 两项。"
+      ],
+      [
+        1,
+        "分离两个 Hadamard 乘积，得首项正半、次项按相等性取正负半。"
+      ]
+    ],
+    "grade1": 2,
+    "grade2": 2,
+    "firstN": 3,
+    "firstChains": 1,
+    "stableNames": 1,
+    "stableSig": 1,
+    "stableChain": 1,
+    "check": {
+      "exit": 0,
+      "diagnosticBytes": 0
+    }
+  },
+  {
+    "w": "c80",
+    "i": 5,
+    "m": "Regenerate",
+    "g": "B″C",
+    "r": 3,
+    "tests": 2,
+    "fails": 1,
+    "fulltests": 2,
+    "fullfails": 1,
+    "sktries": 0,
+    "skfirst": 0,
+    "skpass": 0,
+    "firstFull": 0,
+    "at": 2,
+    "attempts": [
+      {
+        "stage": "final",
+        "code": 1,
+        "sec": 6.767,
+        "sha": "d61143dfccc1daa74bfd8c51f7654e31f8f2e123f3bb9992104fe07077d6d155",
+        "full": "3b98f65301d00de396878668c4905a5b84a744dbc0ba68a8f00dc2650fa1213c",
+        "n": 1,
+        "log": "Papers/arxiv_2602_10589/PDEApplications.lean:841:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  cfc (fun x ↦ x⁻¹ * id x) B\nin the target expression\n  cfc (fun x ↦ x⁻¹) B * B = cfc (fun x ↦ x⁻¹ * x) B\n\nι : Type u_1\ninst✝¹ : Fintype ι\ninst✝ : DecidableEq ι\nA : Matrix ι ι ℂ\nα δ : ℝ\nhα : 0 < α\nB : Matrix ι ι ℂ := ↑(1 / α) • A\nhB : B.IsHermitian\nhpos : ∀ x ∈ spectrum ℝ B, 0 < x\nhc : ContinuousOn (fun x ↦ x⁻¹) (spectrum ℝ B)\n⊢ cfc (fun x ↦ x⁻¹) B * B = cfc (fun x ↦ x⁻¹ * x) B\nPapers/arxiv_2602_10589/PDEApplications.lean:928:10: error: Invalid `⟨...⟩` notation: The expected type\n  QuantumInformation.IsBlockEncoding anc0 1 ε W (↑(δ * α) • A_bool⁻¹)\nis not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor\nPapers/arxiv_2602_10589/PDEApplications.lean:929:2: error: No goals to be solved\n",
+        "text": "private lemma cfc_reciprocal_normalized {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℂ) (α δ : ℝ) (hα : 0 < α) :\n    let B := ((1 / α : ℝ) : ℂ) • A\n    B.IsHermitian → (∀ x ∈ spectrum ℝ B, 0 < x) →\n      cfc (fun x : ℝ ↦ δ / x) B = ((δ * α : ℝ) : ℂ) • A⁻¹ := by\n  intro B hB hpos\n  have hc : ContinuousOn (fun x : ℝ ↦ x⁻¹) (spectrum ℝ B) :=\n    continuousOn_id.inv₀ fun x hx ↦ (hpos x hx).ne'\n  have hinv : A⁻¹ = ((1 / α : ℝ) : ℂ) • cfc (fun x : ℝ ↦ x⁻¹) B := by\n    apply Matrix.inv_eq_left_inv\n    rw [Matrix.smul_mul, ← Matrix.mul_smul]\n    calc\n      cfc (fun x : ℝ ↦ x⁻¹) B * B = cfc (fun x : ℝ ↦ x⁻¹ * x) B := by\n        rw [cfc_mul _ _ B hc continuousOn_id, cfc_id' ℝ B hB.isSelfAdjoint]\n      _ = cfc (fun _ : ℝ ↦ 1) B :=\n        cfc_congr fun x hx ↦ inv_mul_cancel₀ (hpos x hx).ne'\n      _ = 1 := cfc_const_one ℝ B hB.isSelfAdjoint\n  simp only [div_eq_mul_inv]\n  rw [cfc_const_mul δ _ B hc, hinv, smul_smul, ← Complex.ofReal_mul, mul_assoc,\n    mul_one_div_cancel hα.ne', mul_one]\n  exact RCLike.real_smul_eq_coe_smul (K := ℂ) _ _\n\nprivate lemma postSelectVec_error {κ ι : Type*} [Fintype ι] [DecidableEq ι]\n    {W : Matrix (κ × ι) (κ × ι) ℂ} {a : κ} {T : Matrix ι ι ℂ} {ε : ℝ}\n    (herr : open scoped Matrix.Norms.L2Operator in\n      ‖QuantumInformation.topLeftBlock a W - T‖ ≤ ε) (v : EuclideanSpace ℂ ι) :\n    ‖QuantumInformation.postSelectVec W a v - Matrix.toEuclideanLin T v‖ ≤ ε * ‖v‖ := by\n  rw [QuantumInformation.postSelectVec_eq_toEuclideanLin, ← LinearMap.sub_apply, ← map_sub]\n  exact ((QuantumInformation.topLeftBlock a W - T).l2_opNorm_mulVec v).trans\n    (mul_le_mul_of_nonneg_right herr (norm_nonneg v))\n\ntheorem ellipticFDMat_qsvt_inv_approx (n d : ℕ) (a₀ ω δ ε : ℝ) (hn : 2 ≤ n) (ha₀ : 1 < a₀)\n    (PREP : Matrix (Fin (2 ^ 2)) (Fin (2 ^ 2)) ℂ)\n    (hPREP : IsLcuPrep 2\n      ![1, 1 / (unitGridStep n) ^ 2, 1 / (unitGridStep n) ^ 2, 2 / (unitGridStep n) ^ 2 + a₀]\n      (1 + 4 / (unitGridStep n) ^ 2 + a₀) PREP)\n    (f : Polynomial ℝ) (hf_deg : f.natDegree ≤ d)\n    (hf_par : QuantumInformation.HasParity (f.map (algebraMap ℝ ℂ)) d)\n    (hq_exists : ∃ q : Polynomial ℂ,\n      (d = 0 → q = 0) ∧\n      (0 < d → q.natDegree ≤ d - 1 ∧ QuantumInformation.HasParity q (d - 1)) ∧\n      (∀ t : ℝ, |t| ≤ 1 →\n        f.eval t ^ 2 + (1 - t ^ 2) * ‖q.eval (t : ℂ)‖ ^ 2 = 1))\n    (happrox : ∀ x ∈ Set.Icc ((a₀ - 1) / (1 + 4 / (unitGridStep n) ^ 2 + a₀)) 1,\n      |f.eval x - δ / x| ≤ ε) :\n    let α := 1 + 4 / (unitGridStep n) ^ 2 + a₀\n    let U_A :=\n      (ellipticFDCircuit n ω PREP).reindex\n        (ellipticCircuitBoolEquiv (2 + 1) n).symm\n        (ellipticCircuitBoolEquiv (2 + 1) n).symm\n    let A_bool :=\n      (ellipticFDMatC n a₀ ω).reindex\n        (QuantumInformation.bitsFinEquiv n).symm\n        (QuantumInformation.bitsFinEquiv n).symm\n    ∃ Φ : Fin (d + 1) → ℝ,\n      let W :=\n        (QuantumInformation.qsvtHermitianCircuit (2 + 1) n U_A Φ).reindex\n          (Equiv.prodAssoc Bool (Fin (2 + 1) → Bool) (Fin n → Bool)).symm\n          (Equiv.prodAssoc Bool (Fin (2 + 1) → Bool) (Fin n → Bool)).symm\n      let anc0 : Bool × (Fin (2 + 1) → Bool) := (false, fun _ : Fin (2 + 1) ↦ false)\n      QuantumInformation.IsBlockEncoding anc0 1 ε W (((δ * α : ℝ) : ℂ) • A_bool⁻¹) ∧\n        (open scoped Matrix.Norms.L2Operator in\n          ‖QuantumInformation.topLeftBlock anc0 W - ((δ * α : ℝ) : ℂ) • A_bool⁻¹‖ ≤ ε) ∧\n        ∀ rhs : EuclideanSpace ℂ (Fin n → Bool),\n          ‖QuantumInformation.postSelectVec W anc0 rhs -\n            Matrix.toEuclideanLin (((δ * α : ℝ) : ℂ) • A_bool⁻¹) rhs‖ ≤ ε * ‖rhs‖ := by\n  intro α U_A A_bool\n  let B := ((1 / α : ℝ) : ℂ) • A_bool\n  have hB : B.IsHermitian := isHermitian_real_smul (1 / α)\n    ((ellipticFDMatC_isHermitian n a₀ ω).reindex (QuantumInformation.bitsFinEquiv n).symm)\n  have hα : 0 < α := by positivity\n  have hspec : spectrum ℝ B ⊆ Set.Icc ((a₀ - 1) / α) 1 :=\n    ellipticFDMatC_normed_spectrum_subset n a₀ ω hn ha₀\n  have hpos : ∀ x ∈ spectrum ℝ B, 0 < x := fun x hx ↦\n    lt_of_lt_of_le (div_pos (sub_pos.mpr ha₀) hα) (hspec hx).1\n  have hε : 0 ≤ ε := (abs_nonneg _).trans\n    (happrox _ (hspec (hB.eigenvalues_mem_spectrum_real (fun _ ↦ false))))\n  obtain ⟨Φ, hΦ⟩ := ellipticFDMat_qsvt_exists_realPoly_cfc n d a₀ ω hn PREP hPREP f\n    hf_deg hf_par hq_exists\n  refine ⟨Φ, ?_⟩\n  intro W anc0\n  have hblock : QuantumInformation.topLeftBlock anc0 W = cfc (fun x : ℝ ↦ f.eval x) B :=\n    Matrix.ext fun i j ↦ hΦ i j\n  open scoped Matrix.Norms.L2Operator in\n  have herr : ‖QuantumInformation.topLeftBlock anc0 W - ((δ * α : ℝ) : ℂ) • A_bool⁻¹‖ ≤ ε := by\n    have hfin : (spectrum ℝ B).Finite := by\n      rw [hB.spectrum_real_eq_range_eigenvalues]\n      exact Set.finite_range _\n    calc\n      _ = ‖cfc (fun x : ℝ ↦ f.eval x - δ / x) B‖ := by\n        rw [hblock, cfc_sub _ _ B (hfin.continuousOn _) (hfin.continuousOn _),\n          cfc_reciprocal_normalized A_bool α δ hα hB hpos]\n      _ ≤ ε := l2_opNorm_cfc_le hB hε fun x hx ↦ happrox x (hspec hx)\n  refine ⟨⟨zero_le_one, hε, ?_, ?_⟩, herr, postSelectVec_error herr⟩\n  · have hbe := (isBlockEncoding_iff (2 + 1) n α _ _).mp\n      (ellipticFDCircuit_isBlockEncoding n a₀ ω hn PREP hPREP)\n    have hU := (QuantumInformation.reindex_mem_unitaryGroup_iff\n      (ellipticCircuitBoolEquiv (2 + 1) n).symm _).mpr hbe.2.1\n    exact (QuantumInformation.reindex_mem_unitaryGroup_iff\n      (Equiv.prodAssoc Bool (Fin (2 + 1) → Bool) (Fin n → Bool)).symm _).mpr\n      (QuantumInformation.qsvtHermitianCircuit_mem_unitaryGroup _ _ hU Φ)\n  · rw [Complex.ofReal_one, one_smul, norm_sub_rev]\n    exact herr\n"
+      },
+      {
+        "stage": "final",
+        "code": 0,
+        "sec": 7.025,
+        "sha": "88729ddb2bc3b5cf7081c8cae62d463bca4561c14714679714393242d075f3f3",
+        "full": "2935b2ba3c134763210f3b1292464849b200e87e7d5787bad5406d17c573125a",
+        "n": 2,
+        "log": ""
+      }
+    ],
+    "success": 1,
+    "stage": "complete",
+    "sha": "88729ddb2bc3b5cf7081c8cae62d463bca4561c14714679714393242d075f3f3",
+    "full": "2935b2ba3c134763210f3b1292464849b200e87e7d5787bad5406d17c573125a",
+    "selected": 2,
+    "snippet": "private lemma cfc_reciprocal_normalized {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℂ) (α δ : ℝ) (hα : 0 < α) :\n    let B := ((1 / α : ℝ) : ℂ) • A\n    B.IsHermitian → (∀ x ∈ spectrum ℝ B, 0 < x) →\n      cfc (fun x : ℝ ↦ δ / x) B = ((δ * α : ℝ) : ℂ) • A⁻¹ := by\n  intro B hB hpos\n  have hc : ContinuousOn (fun x : ℝ ↦ x⁻¹) (spectrum ℝ B) :=\n    continuousOn_id.inv₀ fun x hx ↦ (hpos x hx).ne'\n  have hinv : A⁻¹ = ((1 / α : ℝ) : ℂ) • cfc (fun x : ℝ ↦ x⁻¹) B := by\n    apply Matrix.inv_eq_left_inv\n    rw [Matrix.smul_mul, ← Matrix.mul_smul]\n    calc\n      cfc (fun x : ℝ ↦ x⁻¹) B * B = cfc (fun x : ℝ ↦ x⁻¹ * x) B := by\n        rw [cfc_mul _ (fun x : ℝ ↦ x) B hc continuousOn_id,\n          cfc_id' ℝ B hB.isSelfAdjoint]\n      _ = cfc (fun _ : ℝ ↦ 1) B :=\n        cfc_congr fun x hx ↦ inv_mul_cancel₀ (hpos x hx).ne'\n      _ = 1 := cfc_const_one ℝ B hB.isSelfAdjoint\n  simp only [div_eq_mul_inv]\n  rw [cfc_const_mul δ _ B hc, hinv, smul_smul, ← Complex.ofReal_mul, mul_assoc,\n    mul_one_div_cancel hα.ne', mul_one]\n  exact RCLike.real_smul_eq_coe_smul (K := ℂ) _ _\n\nprivate lemma postSelectVec_error {κ ι : Type*} [Fintype ι] [DecidableEq ι]\n    {W : Matrix (κ × ι) (κ × ι) ℂ} {a : κ} {T : Matrix ι ι ℂ} {ε : ℝ}\n    (herr : open scoped Matrix.Norms.L2Operator in\n      ‖QuantumInformation.topLeftBlock a W - T‖ ≤ ε) (v : EuclideanSpace ℂ ι) :\n    ‖QuantumInformation.postSelectVec W a v - Matrix.toEuclideanLin T v‖ ≤ ε * ‖v‖ := by\n  rw [QuantumInformation.postSelectVec_eq_toEuclideanLin, ← LinearMap.sub_apply, ← map_sub]\n  exact ((QuantumInformation.topLeftBlock a W - T).l2_opNorm_mulVec v).trans\n    (mul_le_mul_of_nonneg_right herr (norm_nonneg v))\n\ntheorem ellipticFDMat_qsvt_inv_approx (n d : ℕ) (a₀ ω δ ε : ℝ) (hn : 2 ≤ n) (ha₀ : 1 < a₀)\n    (PREP : Matrix (Fin (2 ^ 2)) (Fin (2 ^ 2)) ℂ)\n    (hPREP : IsLcuPrep 2\n      ![1, 1 / (unitGridStep n) ^ 2, 1 / (unitGridStep n) ^ 2, 2 / (unitGridStep n) ^ 2 + a₀]\n      (1 + 4 / (unitGridStep n) ^ 2 + a₀) PREP)\n    (f : Polynomial ℝ) (hf_deg : f.natDegree ≤ d)\n    (hf_par : QuantumInformation.HasParity (f.map (algebraMap ℝ ℂ)) d)\n    (hq_exists : ∃ q : Polynomial ℂ,\n      (d = 0 → q = 0) ∧\n      (0 < d → q.natDegree ≤ d - 1 ∧ QuantumInformation.HasParity q (d - 1)) ∧\n      (∀ t : ℝ, |t| ≤ 1 →\n        f.eval t ^ 2 + (1 - t ^ 2) * ‖q.eval (t : ℂ)‖ ^ 2 = 1))\n    (happrox : ∀ x ∈ Set.Icc ((a₀ - 1) / (1 + 4 / (unitGridStep n) ^ 2 + a₀)) 1,\n      |f.eval x - δ / x| ≤ ε) :\n    let α := 1 + 4 / (unitGridStep n) ^ 2 + a₀\n    let U_A :=\n      (ellipticFDCircuit n ω PREP).reindex\n        (ellipticCircuitBoolEquiv (2 + 1) n).symm\n        (ellipticCircuitBoolEquiv (2 + 1) n).symm\n    let A_bool :=\n      (ellipticFDMatC n a₀ ω).reindex\n        (QuantumInformation.bitsFinEquiv n).symm\n        (QuantumInformation.bitsFinEquiv n).symm\n    ∃ Φ : Fin (d + 1) → ℝ,\n      let W :=\n        (QuantumInformation.qsvtHermitianCircuit (2 + 1) n U_A Φ).reindex\n          (Equiv.prodAssoc Bool (Fin (2 + 1) → Bool) (Fin n → Bool)).symm\n          (Equiv.prodAssoc Bool (Fin (2 + 1) → Bool) (Fin n → Bool)).symm\n      let anc0 : Bool × (Fin (2 + 1) → Bool) := (false, fun _ : Fin (2 + 1) ↦ false)\n      QuantumInformation.IsBlockEncoding anc0 1 ε W (((δ * α : ℝ) : ℂ) • A_bool⁻¹) ∧\n        (open scoped Matrix.Norms.L2Operator in\n          ‖QuantumInformation.topLeftBlock anc0 W - ((δ * α : ℝ) : ℂ) • A_bool⁻¹‖ ≤ ε) ∧\n        ∀ rhs : EuclideanSpace ℂ (Fin n → Bool),\n          ‖QuantumInformation.postSelectVec W anc0 rhs -\n            Matrix.toEuclideanLin (((δ * α : ℝ) : ℂ) • A_bool⁻¹) rhs‖ ≤ ε * ‖rhs‖ := by\n  intro α U_A A_bool\n  let B := ((1 / α : ℝ) : ℂ) • A_bool\n  have hB : B.IsHermitian := isHermitian_real_smul (1 / α)\n    ((ellipticFDMatC_isHermitian n a₀ ω).reindex (QuantumInformation.bitsFinEquiv n).symm)\n  have hα : 0 < α := by positivity\n  have hspec : spectrum ℝ B ⊆ Set.Icc ((a₀ - 1) / α) 1 :=\n    ellipticFDMatC_normed_spectrum_subset n a₀ ω hn ha₀\n  have hpos : ∀ x ∈ spectrum ℝ B, 0 < x := fun x hx ↦\n    lt_of_lt_of_le (div_pos (sub_pos.mpr ha₀) hα) (hspec hx).1\n  have hε : 0 ≤ ε := (abs_nonneg _).trans\n    (happrox _ (hspec (hB.eigenvalues_mem_spectrum_real (fun _ ↦ false))))\n  obtain ⟨Φ, hΦ⟩ := ellipticFDMat_qsvt_exists_realPoly_cfc n d a₀ ω hn PREP hPREP f\n    hf_deg hf_par hq_exists\n  refine ⟨Φ, ?_⟩\n  intro W anc0\n  have hblock : QuantumInformation.topLeftBlock anc0 W = cfc (fun x : ℝ ↦ f.eval x) B :=\n    Matrix.ext fun i j ↦ hΦ i j\n  open scoped Matrix.Norms.L2Operator in\n  have herr : ‖QuantumInformation.topLeftBlock anc0 W - ((δ * α : ℝ) : ℂ) • A_bool⁻¹‖ ≤ ε := by\n    have hfin : (spectrum ℝ B).Finite := by\n      rw [hB.spectrum_real_eq_range_eigenvalues]\n      exact Set.finite_range _\n    calc\n      _ = ‖cfc (fun x : ℝ ↦ f.eval x - δ / x) B‖ := by\n        rw [hblock, cfc_sub _ _ B (hfin.continuousOn _) (hfin.continuousOn _),\n          cfc_reciprocal_normalized A_bool α δ hα hB hpos]\n      _ ≤ ε := l2_opNorm_cfc_le hB hε fun x hx ↦ happrox x (hspec hx)\n  refine ⟨?_, herr, postSelectVec_error herr⟩\n  rw [QuantumInformation.isBlockEncoding_iff]\n  refine ⟨zero_le_one, hε, ?_, ?_⟩\n  · have hbe := (isBlockEncoding_iff (2 + 1) n α _ _).mp\n      (ellipticFDCircuit_isBlockEncoding n a₀ ω hn PREP hPREP)\n    have hU := (QuantumInformation.reindex_mem_unitaryGroup_iff\n      (ellipticCircuitBoolEquiv (2 + 1) n).symm _).mpr hbe.2.1\n    exact (QuantumInformation.reindex_mem_unitaryGroup_iff\n      (Equiv.prodAssoc Bool (Fin (2 + 1) → Bool) (Fin n → Bool)).symm _).mpr\n      (QuantumInformation.qsvtHermitianCircuit_mem_unitaryGroup _ _ hU Φ)\n  · rw [Complex.ofReal_one, one_smul, norm_sub_rev]\n    exact herr\n",
+    "decls": [
+      {
+        "name": "cfc_reciprocal_normalized",
+        "sig": "private lemma cfc_reciprocal_normalized {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (A : Matrix ι ι ℂ) (α δ : ℝ) (hα : 0 < α) :\n    let B := ((1 / α : ℝ) : ℂ) • A\n    B.IsHermitian → (∀ x ∈ spectrum ℝ B, 0 < x) →\n      cfc (fun x : ℝ ↦ δ / x) B = ((δ * α : ℝ) : ℂ) • A⁻¹",
+        "lines": 17,
+        "chars": 799,
+        "hb": 2059550,
+        "uses": [],
+        "depth": 0,
+        "arity": 7,
+        "ax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "calcs": 1,
+        "sourceLines": 22
+      },
+      {
+        "name": "postSelectVec_error",
+        "sig": "private lemma postSelectVec_error {κ ι : Type*} [Fintype ι] [DecidableEq ι]\n    {W : Matrix (κ × ι) (κ × ι) ℂ} {a : κ} {T : Matrix ι ι ℂ} {ε : ℝ}\n    (herr : open scoped Matrix.Norms.L2Operator in\n      ‖QuantumInformation.topLeftBlock a W - T‖ ≤ ε) (v : EuclideanSpace ℂ ι) :\n    ‖QuantumInformation.postSelectVec W a v - Matrix.toEuclideanLin T v‖ ≤ ε * ‖v‖",
+        "lines": 3,
+        "chars": 220,
+        "hb": 2638151,
+        "uses": [],
+        "depth": 0,
+        "arity": 10,
+        "ax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "calcs": 0,
+        "sourceLines": 8
+      },
+      {
+        "name": "ellipticFDMat_qsvt_inv_approx",
+        "sig": "theorem ellipticFDMat_qsvt_inv_approx (n d : ℕ) (a₀ ω δ ε : ℝ) (hn : 2 ≤ n) (ha₀ : 1 < a₀)\n    (PREP : Matrix (Fin (2 ^ 2)) (Fin (2 ^ 2)) ℂ)\n    (hPREP : IsLcuPrep 2\n      ![1, 1 / (unitGridStep n) ^ 2, 1 / (unitGridStep n) ^ 2, 2 / (unitGridStep n) ^ 2 + a₀]\n      (1 + 4 / (unitGridStep n) ^ 2 + a₀) PREP)\n    (f : Polynomial ℝ) (hf_deg : f.natDegree ≤ d)\n    (hf_par : QuantumInformation.HasParity (f.map (algebraMap ℝ ℂ)) d)\n    (hq_exists : ∃ q : Polynomial ℂ,\n      (d = 0 → q = 0) ∧\n      (0 < d → q.natDegree ≤ d - 1 ∧ QuantumInformation.HasParity q (d - 1)) ∧\n      (∀ t : ℝ, |t| ≤ 1 →\n        f.eval t ^ 2 + (1 - t ^ 2) * ‖q.eval (t : ℂ)‖ ^ 2 = 1))\n    (happrox : ∀ x ∈ Set.Icc ((a₀ - 1) / (1 + 4 / (unitGridStep n) ^ 2 + a₀)) 1,\n      |f.eval x - δ / x| ≤ ε) :\n    let α := 1 + 4 / (unitGridStep n) ^ 2 + a₀\n    let U_A :=\n      (ellipticFDCircuit n ω PREP).reindex\n        (ellipticCircuitBoolEquiv (2 + 1) n).symm\n        (ellipticCircuitBoolEquiv (2 + 1) n).symm\n    let A_bool :=\n      (ellipticFDMatC n a₀ ω).reindex\n        (QuantumInformation.bitsFinEquiv n).symm\n        (QuantumInformation.bitsFinEquiv n).symm\n    ∃ Φ : Fin (d + 1) → ℝ,\n      let W :=\n        (QuantumInformation.qsvtHermitianCircuit (2 + 1) n U_A Φ).reindex\n          (Equiv.prodAssoc Bool (Fin (2 + 1) → Bool) (Fin n → Bool)).symm\n          (Equiv.prodAssoc Bool (Fin (2 + 1) → Bool) (Fin n → Bool)).symm\n      let anc0 : Bool × (Fin (2 + 1) → Bool) := (false, fun _ : Fin (2 + 1) ↦ false)\n      QuantumInformation.IsBlockEncoding anc0 1 ε W (((δ * α : ℝ) : ℂ) • A_bool⁻¹) ∧\n        (open scoped Matrix.Norms.L2Operator in\n          ‖QuantumInformation.topLeftBlock anc0 W - ((δ * α : ℝ) : ℂ) • A_bool⁻¹‖ ≤ ε) ∧\n        ∀ rhs : EuclideanSpace ℂ (Fin n → Bool),\n          ‖QuantumInformation.postSelectVec W anc0 rhs -\n            Matrix.toEuclideanLin (((δ * α : ℝ) : ℂ) • A_bool⁻¹) rhs‖ ≤ ε * ‖rhs‖",
+        "lines": 39,
+        "chars": 2038,
+        "hb": 5891031,
+        "uses": [
+          "cfc_reciprocal_normalized",
+          "postSelectVec_error"
+        ],
+        "depth": 1,
+        "arity": 15,
+        "ax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "calcs": 1,
+        "sourceLines": 74
+      }
+    ],
+    "count": 2,
+    "main": 39,
+    "mc": 2038,
+    "peak": 39,
+    "total": 5602,
+    "bodylines": 59,
+    "visible": 84,
+    "shared": 0,
+    "depth": 1,
+    "multi": 0,
+    "direct": 2,
+    "hc": 629,
+    "hb": 10588732,
+    "mh": 5891031,
+    "hp": 5891031,
+    "calcs": 2,
+    "inmain": 1,
+    "hascalc": 1,
+    "steps": 5,
+    "chains": [
+      {
+        "decl": "cfc_reciprocal_normalized",
+        "main": false,
+        "src": "calc\n      cfc (fun x : ℝ ↦ x⁻¹) B * B = cfc (fun x : ℝ ↦ x⁻¹ * x) B := by\n        rw [cfc_mul _ (fun x : ℝ ↦ x) B hc continuousOn_id,\n          cfc_id' ℝ B hB.isSelfAdjoint]\n      _ = cfc (fun _ : ℝ ↦ 1) B :=\n        cfc_congr fun x hx ↦ inv_mul_cancel₀ (hpos x hx).ne'\n      _ = 1 := cfc_const_one ℝ B hB.isSelfAdjoint",
+        "steps": [
+          {
+            "expr": "cfc (fun x : ℝ ↦ x⁻¹) B * B = cfc (fun x : ℝ ↦ x⁻¹ * x) B",
+            "proof": "by\n        rw [cfc_mul _ (fun x : ℝ ↦ x) B hc continuousOn_id,\n          cfc_id' ℝ B hB.isSelfAdjoint]"
+          },
+          {
+            "expr": "_ = cfc (fun _ : ℝ ↦ 1) B",
+            "proof": "cfc_congr fun x hx ↦ inv_mul_cancel₀ (hpos x hx).ne'"
+          },
+          {
+            "expr": "_ = 1",
+            "proof": "cfc_const_one ℝ B hB.isSelfAdjoint"
+          }
+        ],
+        "start": 44045,
+        "end": 44395,
+        "line": 12
+      },
+      {
+        "decl": "ellipticFDMat_qsvt_inv_approx",
+        "main": true,
+        "src": "calc\n      _ = ‖cfc (fun x : ℝ ↦ f.eval x - δ / x) B‖ := by\n        rw [hblock, cfc_sub _ _ B (hfin.continuousOn _) (hfin.continuousOn _),\n          cfc_reciprocal_normalized A_bool α δ hα hB hpos]\n      _ ≤ ε := l2_opNorm_cfc_le hB hε fun x hx ↦ happrox x (hspec hx)",
+        "steps": [
+          {
+            "expr": "_ = ‖cfc (fun x : ℝ ↦ f.eval x - δ / x) B‖",
+            "proof": "by\n        rw [hblock, cfc_sub _ _ B (hfin.continuousOn _) (hfin.continuousOn _),\n          cfc_reciprocal_normalized A_bool α δ hα hB hpos]"
+          },
+          {
+            "expr": "_ ≤ ε",
+            "proof": "l2_opNorm_cfc_le hB hε fun x hx ↦ happrox x (hspec hx)"
+          }
+        ],
+        "start": 48588,
+        "end": 48873,
+        "line": 58
+      }
+    ],
+    "filelines": 1471,
+    "unused": [],
+    "locate": [
+      {
+        "who": "s3a",
+        "q": "5C",
+        "code": "C",
+        "decl": "ellipticFDMat_qsvt_inv_approx",
+        "why": "主定理 herr 的 calc 先改写为误差函数的 cfc 范数，再将谱上的 happrox 代入 l2_opNorm_cfc_le。"
+      },
+      {
+        "who": "s3b",
+        "q": "5D",
+        "code": "C",
+        "decl": "ellipticFDMat_qsvt_inv_approx",
+        "why": "主定理 herr 内的 calc 先将误差改写为差函数的演算范数，再用 happrox、hspec 和 l2_opNorm_cfc_le 得到上界。"
+      }
+    ],
+    "agree": 1,
+    "loc": "C",
+    "where": "ellipticFDMat_qsvt_inv_approx",
+    "H": 0,
+    "reader": "a32",
+    "pre": [
+      [
+        1,
+        "B=A_bool/α，取逆使比例变为α。hblock 给出左上块是 f(B)，cfc_reciprocal_normalized 在 hB、hpos 下给出 (δ/x)(B)=δα A_bool⁻¹。"
+      ],
+      [
+        1,
+        "hspec 将 happrox 限制到 B 的谱上。有限谱 hfin 保证连续，cfc_sub 将块之差写成误差函数的演算，再以 l2_opNorm_cfc_le 得范数≤ε。"
+      ]
+    ],
+    "post": [
+      [
+        1,
+        "B=A_bool/α，取逆使比例变为α。hblock 给出左上块是 f(B)，cfc_reciprocal_normalized 在 hB、hpos 下给出 (δ/x)(B)=δα A_bool⁻¹。"
+      ],
+      [
+        1,
+        "hspec 将 happrox 限制到 B 的谱上。有限谱 hfin 保证连续，cfc_sub 将块之差写成误差函数的演算，再以 l2_opNorm_cfc_le 得范数≤ε。"
+      ]
+    ],
+    "opened": [],
+    "opens": 0,
+    "extra": 0,
+    "enough": 2,
+    "a1": [
+      [
+        1,
+        "明确左上块 f(B)，逆的比例转为 α，缩放倒数为 δα 倍原逆。"
+      ],
+      [
+        1,
+        "由谱包含获得逐点界，将差合为误差函数的演算并取范数界。"
+      ]
+    ],
+    "a2": [
+      [
+        1,
+        "明确左上块 f(B)，逆的比例转为 α，缩放倒数为 δα 倍原逆。"
+      ],
+      [
+        1,
+        "由谱包含获得逐点界，将差合为误差函数的演算并取范数界。"
+      ]
+    ],
+    "grade1": 2,
+    "grade2": 2,
+    "firstN": 2,
+    "firstChains": 2,
+    "stableNames": 1,
+    "stableSig": 1,
+    "stableChain": 1,
+    "check": {
+      "exit": 0,
+      "diagnosticBytes": 0
+    }
+  },
+  {
+    "w": "c80",
+    "i": 6,
+    "m": "Regenerate",
+    "g": "B″C",
+    "r": 3,
+    "tests": 1,
+    "fails": 0,
+    "fulltests": 1,
+    "fullfails": 0,
+    "sktries": 0,
+    "skfirst": 0,
+    "skpass": 0,
+    "firstFull": 1,
+    "at": 1,
+    "attempts": [
+      {
+        "stage": "final",
+        "code": 0,
+        "sec": 6.648,
+        "sha": "8fd7013785407c07063e61e4a5d68a8c52b2a56e8764f91d198e319558209084",
+        "full": "6706abaa87f683ca5b1fa0b7258588ea741700463ba01041b7ba6ad722812ec3",
+        "n": 1,
+        "log": ""
+      }
+    ],
+    "success": 1,
+    "stage": "complete",
+    "sha": "8fd7013785407c07063e61e4a5d68a8c52b2a56e8764f91d198e319558209084",
+    "full": "6706abaa87f683ca5b1fa0b7258588ea741700463ba01041b7ba6ad722812ec3",
+    "selected": 1,
+    "snippet": "private lemma signed_branch_contribution {n : ℕ} (r : ℝ)\n    {M : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ}\n    {U : Matrix (Fin (2 ^ (1 + n))) (Fin (2 ^ (1 + n))) ℂ}\n    (h : IsBlockEncoding 1 n 1 M U) :\n    ∃ A, IsBlockEncoding 1 n 1 A (if 0 ≤ r then U else -U) ∧\n      ((|r| : ℝ) : ℂ) • A = (r : ℂ) • M := by\n  refine ⟨if 0 ≤ r then M else -M, ?_, abs_smul_sign_ite r M⟩\n  split_ifs\n  · exact h\n  · exact isBlockEncoding_neg h\n\nprivate lemma paired_lcu_isBlockEncoding (K n : ℕ) {α : ℝ}\n    {w : Fin (2 ^ Nat.clog 2 (2 * K + 1)) → ℝ}\n    {PREP : Matrix (Fin (2 ^ Nat.clog 2 (2 * K + 1))) (Fin (2 ^ Nat.clog 2 (2 * K + 1))) ℂ}\n    {W : Fin (2 ^ Nat.clog 2 (2 * K + 1)) →\n      Matrix (Fin (2 ^ (1 + n))) (Fin (2 ^ (1 + n))) ℂ}\n    (C : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)\n    (X Y : ℕ → Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)\n    (hprep : IsLcuPrep (Nat.clog 2 (2 * K + 1)) w α PREP)\n    (hbranch : ∀ j, ∃ A, IsBlockEncoding 1 n 1 A (W j) ∧ (w j : ℂ) • A =\n      if j.val = 0 then C else if j.val < 2 * K + 1 then\n        if (j.val - 1) % 2 = 0 then X ((j.val - 1) / 2) else Y ((j.val - 1) / 2)\n      else 0) :\n    IsBlockEncoding (Nat.clog 2 (2 * K + 1) + 1) n α (C + ∑ m ∈ Finset.range K, (X m + Y m))\n      (Matrix.reindex (finCongr (by rw [add_assoc])).symm (finCongr (by rw [add_assoc])).symm\n        (lcuOperator (Nat.clog 2 (2 * K + 1)) (1 + n) PREP W)) := by\n  choose A hA hw using hbranch\n  let F (k : ℕ) :=\n    if k = 0 then C else if k < 2 * K + 1 then\n      if (k - 1) % 2 = 0 then X ((k - 1) / 2) else Y ((k - 1) / 2)\n    else 0\n  have hzero (k : ℕ) (hk : 2 * K + 1 ≤ k) : F k = 0 := by\n    simp only [F, show k ≠ 0 by omega, not_lt.mpr hk, ↓reduceIte]\n  have hsum : (∑ j, (w j : ℂ) • A j) = C + ∑ m ∈ Finset.range K, (X m + Y m) := by\n    calc\n      _ = ∑ j : Fin (2 ^ Nat.clog 2 (2 * K + 1)), F j.val :=\n        Finset.sum_congr rfl fun j _ ↦ hw j\n      _ = F 0 + ∑ m ∈ Finset.range K, (F (2 * m + 1) + F (2 * m + 2)) :=\n        sum_fin_clog_two_mul_add_one K F hzero\n      _ = _ := by\n        congr 1\n        refine Finset.sum_congr rfl fun m hm ↦ ?_\n        have := Finset.mem_range.mp hm\n        simp only [F, show 2 * m + 1 ≠ 0 by omega, show 2 * m + 2 ≠ 0 by omega,\n          show 2 * m + 1 < 2 * K + 1 by omega, show 2 * m + 2 < 2 * K + 1 by omega,\n          show (2 * m + 1 - 1) % 2 = 0 by omega, show (2 * m + 2 - 1) % 2 ≠ 0 by omega,\n          show (2 * m + 1 - 1) / 2 = m by omega, show (2 * m + 2 - 1) / 2 = m by omega,\n          ↓reduceIte]\n  rw [← hsum]\n  exact isBlockEncoding_lcuBlockEncodings _ 1 n hprep hA\n\ntheorem fourierTruncCircuit_isBlockEncoding (n : ℕ) (T Δx a₀ : ℝ) (a b : ℕ → ℝ) (K : ℕ)\n    (PREP : Matrix (Fin (2 ^ Nat.clog 2 (2 * K + 1)))\n      (Fin (2 ^ Nat.clog 2 (2 * K + 1))) ℂ)\n    (hPREP : IsLcuPrep (Nat.clog 2 (2 * K + 1)) (fourierTruncWeights a₀ a b K)\n      (|a₀ / 2| + ∑ m ∈ Finset.range K, (|a (m + 1)| + |b (m + 1)|)) PREP) :\n    IsBlockEncoding (Nat.clog 2 (2 * K + 1) + 1) n\n      (|a₀ / 2| + ∑ m ∈ Finset.range K, (|a (m + 1)| + |b (m + 1)|))\n      (fourierTruncDiag n T Δx a₀ a b K)\n      (fourierTruncCircuit n T Δx a₀ a b K PREP) := by\n  let ω (m : ℕ) := 2 * Real.pi / T * ((m + 1 : ℕ) : ℝ) * Δx\n  rw [fourierTruncDiag_eq_lcu, fourierTruncCircuit]\n  refine paired_lcu_isBlockEncoding K n ((↑(a₀ / 2) : ℂ) • 1)\n    (fun m ↦ (a (m + 1) : ℂ) • cosDiagMatC n (ω m) 0)\n    (fun m ↦ (b (m + 1) : ℂ) • sinDiagMatC n (ω m) 0) hPREP ?_\n  intro j\n  let m := (j.val - 1) / 2\n  dsimp only [fourierTruncBranches, fourierTruncWeights]\n  by_cases h₀ : j.val = 0\n  · simp only [h₀, ↓reduceIte]\n    exact signed_branch_contribution (a₀ / 2) (isBlockEncoding_one_one n)\n  by_cases hk : j.val < 2 * K + 1\n  · by_cases he : (j.val - 1) % 2 = 0\n    · simp only [h₀, hk, he, ↓reduceIte]\n      exact signed_branch_contribution (a (m + 1))\n        (cosBlockEncodingCircuit_isBlockEncoding n (ω m))\n    · simp only [h₀, hk, he, ↓reduceIte]\n      exact signed_branch_contribution (b (m + 1))\n        (sinBlockEncodingCircuit_isBlockEncoding n (ω m) 0)\n  · simp only [h₀, hk, ↓reduceIte]\n    exact ⟨1, isBlockEncoding_one_one n, by simp⟩\n",
+    "decls": [
+      {
+        "name": "signed_branch_contribution",
+        "sig": "private lemma signed_branch_contribution {n : ℕ} (r : ℝ)\n    {M : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ}\n    {U : Matrix (Fin (2 ^ (1 + n))) (Fin (2 ^ (1 + n))) ℂ}\n    (h : IsBlockEncoding 1 n 1 M U) :\n    ∃ A, IsBlockEncoding 1 n 1 A (if 0 ≤ r then U else -U) ∧\n      ((|r| : ℝ) : ℂ) • A = (r : ℂ) • M",
+        "lines": 4,
+        "chars": 115,
+        "hb": 199072,
+        "uses": [],
+        "depth": 0,
+        "arity": 5,
+        "ax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "calcs": 0,
+        "sourceLines": 10
+      },
+      {
+        "name": "paired_lcu_isBlockEncoding",
+        "sig": "private lemma paired_lcu_isBlockEncoding (K n : ℕ) {α : ℝ}\n    {w : Fin (2 ^ Nat.clog 2 (2 * K + 1)) → ℝ}\n    {PREP : Matrix (Fin (2 ^ Nat.clog 2 (2 * K + 1))) (Fin (2 ^ Nat.clog 2 (2 * K + 1))) ℂ}\n    {W : Fin (2 ^ Nat.clog 2 (2 * K + 1)) →\n      Matrix (Fin (2 ^ (1 + n))) (Fin (2 ^ (1 + n))) ℂ}\n    (C : Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)\n    (X Y : ℕ → Matrix (Fin (2 ^ n)) (Fin (2 ^ n)) ℂ)\n    (hprep : IsLcuPrep (Nat.clog 2 (2 * K + 1)) w α PREP)\n    (hbranch : ∀ j, ∃ A, IsBlockEncoding 1 n 1 A (W j) ∧ (w j : ℂ) • A =\n      if j.val = 0 then C else if j.val < 2 * K + 1 then\n        if (j.val - 1) % 2 = 0 then X ((j.val - 1) / 2) else Y ((j.val - 1) / 2)\n      else 0) :\n    IsBlockEncoding (Nat.clog 2 (2 * K + 1) + 1) n α (C + ∑ m ∈ Finset.range K, (X m + Y m))\n      (Matrix.reindex (finCongr (by rw [add_assoc])).symm (finCongr (by rw [add_assoc])).symm\n        (lcuOperator (Nat.clog 2 (2 * K + 1)) (1 + n) PREP W))",
+        "lines": 24,
+        "chars": 1169,
+        "hb": 2703245,
+        "uses": [],
+        "depth": 0,
+        "arity": 11,
+        "ax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "calcs": 1,
+        "sourceLines": 39
+      },
+      {
+        "name": "fourierTruncCircuit_isBlockEncoding",
+        "sig": "theorem fourierTruncCircuit_isBlockEncoding (n : ℕ) (T Δx a₀ : ℝ) (a b : ℕ → ℝ) (K : ℕ)\n    (PREP : Matrix (Fin (2 ^ Nat.clog 2 (2 * K + 1)))\n      (Fin (2 ^ Nat.clog 2 (2 * K + 1))) ℂ)\n    (hPREP : IsLcuPrep (Nat.clog 2 (2 * K + 1)) (fourierTruncWeights a₀ a b K)\n      (|a₀ / 2| + ∑ m ∈ Finset.range K, (|a (m + 1)| + |b (m + 1)|)) PREP) :\n    IsBlockEncoding (Nat.clog 2 (2 * K + 1) + 1) n\n      (|a₀ / 2| + ∑ m ∈ Finset.range K, (|a (m + 1)| + |b (m + 1)|))\n      (fourierTruncDiag n T Δx a₀ a b K)\n      (fourierTruncCircuit n T Δx a₀ a b K PREP)",
+        "lines": 21,
+        "chars": 972,
+        "hb": 995293,
+        "uses": [
+          "signed_branch_contribution",
+          "paired_lcu_isBlockEncoding"
+        ],
+        "depth": 1,
+        "arity": 9,
+        "ax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "calcs": 0,
+        "sourceLines": 30
+      }
+    ],
+    "count": 2,
+    "main": 21,
+    "mc": 972,
+    "peak": 24,
+    "total": 4067,
+    "bodylines": 49,
+    "visible": 51,
+    "shared": 0,
+    "depth": 1,
+    "multi": 0,
+    "direct": 2,
+    "hc": 1233,
+    "hb": 3897610,
+    "mh": 995293,
+    "hp": 2703245,
+    "calcs": 1,
+    "inmain": 0,
+    "hascalc": 1,
+    "steps": 3,
+    "chains": [
+      {
+        "decl": "paired_lcu_isBlockEncoding",
+        "main": false,
+        "src": "calc\n      _ = ∑ j : Fin (2 ^ Nat.clog 2 (2 * K + 1)), F j.val :=\n        Finset.sum_congr rfl fun j _ ↦ hw j\n      _ = F 0 + ∑ m ∈ Finset.range K, (F (2 * m + 1) + F (2 * m + 2)) :=\n        sum_fin_clog_two_mul_add_one K F hzero\n      _ = _ := by\n        congr 1\n        refine Finset.sum_congr rfl fun m hm ↦ ?_\n        have := Finset.mem_range.mp hm\n        simp only [F, show 2 * m + 1 ≠ 0 by omega, show 2 * m + 2 ≠ 0 by omega,\n          show 2 * m + 1 < 2 * K + 1 by omega, show 2 * m + 2 < 2 * K + 1 by omega,\n          show (2 * m + 1 - 1) % 2 = 0 by omega, show (2 * m + 2 - 1) % 2 ≠ 0 by omega,\n          show (2 * m + 1 - 1) / 2 = m by omega, show (2 * m + 2 - 1) / 2 = m by omega,\n          ↓reduceIte]",
+        "steps": [
+          {
+            "expr": "_ = ∑ j : Fin (2 ^ Nat.clog 2 (2 * K + 1)), F j.val",
+            "proof": "Finset.sum_congr rfl fun j _ ↦ hw j"
+          },
+          {
+            "expr": "_ = F 0 + ∑ m ∈ Finset.range K, (F (2 * m + 1) + F (2 * m + 2))",
+            "proof": "sum_fin_clog_two_mul_add_one K F hzero"
+          },
+          {
+            "expr": "_ = _",
+            "proof": "by\n        congr 1\n        refine Finset.sum_congr rfl fun m hm ↦ ?_\n        have := Finset.mem_range.mp hm\n        simp only [F, show 2 * m + 1 ≠ 0 by omega, show 2 * m + 2 ≠ 0 by omega,\n          show 2 * m + 1 < 2 * K + 1 by omega, show 2 * m + 2 < 2 * K + 1 by omega,\n          show (2 * m + 1 - 1) % 2 = 0 by omega, show (2 * m + 2 - 1) % 2 ≠ 0 by omega,\n          show (2 * m + 1 - 1) / 2 = m by omega, show (2 * m + 2 - 1) / 2 = m by omega,\n          ↓reduceIte]"
+          }
+        ],
+        "start": 37879,
+        "end": 38611,
+        "line": 24
+      }
+    ],
+    "filelines": 1370,
+    "unused": [],
+    "locate": [
+      {
+        "who": "s3a",
+        "q": "6C",
+        "code": "M",
+        "decl": "fourierTruncCircuit_isBlockEncoding",
+        "why": "配对引理把 hbranch 当作前提，主定理在 intro j 后按零、范围及奇偶分支证明它。"
+      },
+      {
+        "who": "s3b",
+        "q": "6D",
+        "code": "M",
+        "decl": "fourierTruncCircuit_isBlockEncoding",
+        "why": "辅助引理只假设 hbranch。主定理在 intro j 后按 h₀、hk、he 分支，逐一证明编码与加权贡献。"
+      }
+    ],
+    "agree": 1,
+    "loc": "M",
+    "where": "fourierTruncCircuit_isBlockEncoding",
+    "H": 0,
+    "reader": "a30",
+    "pre": [
+      [
+        1,
+        "signed_branch_contribution 对 r≥0 选 U，r<0 选 −U，使编码块 A 满足 |r|A=rM；主证明分别对 a₀/2、a(m+1)、b(m+1) 应用。"
+      ],
+      [
+        1,
+        "按 paired_lcu_isBlockEncoding，j=0 给 (a₀/2)I，j=2m+1、2m+2 给第 m+1 阶带权余弦、正弦，m<K。填充项为零，配对求和即截断式。"
+      ]
+    ],
+    "post": [
+      [
+        1,
+        "signed_branch_contribution 对 r≥0 选 U，r<0 选 −U，使编码块 A 满足 |r|A=rM；主证明分别对 a₀/2、a(m+1)、b(m+1) 应用。"
+      ],
+      [
+        1,
+        "按 paired_lcu_isBlockEncoding，j=0 给 (a₀/2)I，j=2m+1、2m+2 给第 m+1 阶带权余弦、正弦，m<K。填充项为零，配对求和即截断式。"
+      ]
+    ],
+    "opened": [],
+    "opens": 0,
+    "extra": 0,
+    "enough": 2,
+    "a1": [
+      [
+        1,
+        "根据系数正负选电路并说明加权后恢复原项。"
+      ],
+      [
+        1,
+        "列明常数、两类带权谐波的索引及填充项。"
+      ]
+    ],
+    "a2": [
+      [
+        1,
+        "根据系数正负选电路并说明加权后恢复原项。"
+      ],
+      [
+        1,
+        "列明常数、两类带权谐波的索引及填充项。"
+      ]
+    ],
+    "grade1": 2,
+    "grade2": 2,
+    "firstN": 2,
+    "firstChains": 1,
+    "stableNames": 1,
+    "stableSig": 1,
+    "stableChain": 1,
+    "check": {
+      "exit": 0,
+      "diagnosticBytes": 0
+    }
+  },
+  {
+    "w": "c80",
+    "i": 7,
+    "m": "Regenerate",
+    "g": "B″C",
+    "r": 3,
+    "tests": 1,
+    "fails": 0,
+    "fulltests": 1,
+    "fullfails": 0,
+    "sktries": 0,
+    "skfirst": 0,
+    "skpass": 0,
+    "firstFull": 1,
+    "at": 1,
+    "attempts": [
+      {
+        "stage": "final",
+        "code": 0,
+        "sec": 1.134,
+        "sha": "55662bd397f6b75529764780180759c3b1a9f16d76b3afe95843a7f35ed8ad96",
+        "full": "bb23c4d6f3c91b03ad004861c148a850af95c429c8ad9abca5dbf5366181945c",
+        "n": 1,
+        "log": ""
+      }
+    ],
+    "success": 1,
+    "stage": "complete",
+    "sha": "55662bd397f6b75529764780180759c3b1a9f16d76b3afe95843a7f35ed8ad96",
+    "full": "bb23c4d6f3c91b03ad004861c148a850af95c429c8ad9abca5dbf5366181945c",
+    "selected": 1,
+    "snippet": "private lemma abs_mulVec_le_sup_of_row {ι : Type*} [Fintype ι] [Nonempty ι]\n    (A : Matrix ι ι ℝ) (v : ι → ℝ) (i : ι) (hpos : ∀ j, 0 ≤ A i j)\n    (hsum : ∑ j, A i j ≤ 1) :\n    |(A *ᵥ v) i| ≤ Finset.univ.sup' Finset.univ_nonempty fun j ↦ |v j| := by\n  let s := Finset.univ.sup' Finset.univ_nonempty fun j ↦ |v j|\n  have hv (j : ι) : |v j| ≤ s := Finset.le_sup' (fun k ↦ |v k|) (Finset.mem_univ j)\n  calc\n    |∑ j, A i j * v j| ≤ ∑ j, |A i j * v j| := Finset.abs_sum_le_sum_abs _ _\n    _ ≤ (∑ j, A i j) * s := by\n      rw [Finset.sum_mul]\n      refine Finset.sum_le_sum fun j _ ↦ ?_\n      rw [abs_mul, abs_of_nonneg (hpos j)]\n      exact mul_le_mul_of_nonneg_left (hv j) (hpos j)\n    _ ≤ s := mul_le_of_le_one_left ((abs_nonneg _).trans (hv i)) hsum\n\nprivate lemma adrReactionEuler_row_sum {n : ℕ} (hn : 2 ≤ n)\n    (L D c a₀ ω dt : ℝ) (i : Fin (2 ^ n)) :\n    ∑ j, adrReactionEulerMat n L D c a₀ ω dt i j =\n      1 - dt * (a₀ + Real.cos ((i.val : ℝ) * (ω * domainGridStep n L))) := by\n  have hs := fin_pow_two_ne_add_one (n := n) (by omega) i\n  have hp := fin_pow_two_ne_sub_one (n := n) (by omega) i\n  have hsp := fin_pow_two_succ_ne_pred hn i\n  rw [tridiag_row_sum_eq hn]\n  · simp only [adrReactionEulerMat, Matrix.add_apply, Matrix.one_apply, Matrix.smul_apply,\n      smul_eq_mul, adrReactionMat, Matrix.of_apply, hs, hp, hsp.symm, sub_add_cancel, ↓reduceIte]\n    ring\n  · intro j hj hs' hp'\n    have h : i ≠ j + 1 := fun he ↦ hp' (by rw [he, add_sub_cancel_right])\n    simp [adrReactionEulerMat, adrReactionMat, hj.symm, hs', h]\n\ntheorem adrReactionEuler_cfl_linfty_contraction (n : ℕ) (L D c a₀ ω dt : ℝ)\n    (hn : 2 ≤ n) (hL : 0 < L) (ha₀ : 1 < a₀) (hdt : 0 ≤ dt)\n    (hpeclet : |c| * domainGridStep n L ≤ 2 * D)\n    (hcfl : dt * (2 * D / (domainGridStep n L) ^ 2 + a₀ + 1) ≤ 1)\n    (v : Fin (2 ^ n) → ℝ) :\n    ∀ i : Fin (2 ^ n),\n      |(adrReactionEulerMat n L D c a₀ ω dt *ᵥ v) i| ≤\n        Finset.univ.sup' Finset.univ_nonempty fun j ↦ |v j| := by\n  intro i\n  let θ := (i.val : ℝ) * (ω * domainGridStep n L)\n  apply abs_mulVec_le_sup_of_row\n  · intro j\n    simp only [adrReactionEulerMat, Matrix.add_apply, Matrix.one_apply, Matrix.smul_apply,\n      smul_eq_mul, adrReactionMat, Matrix.of_apply]\n    by_cases hij : i = j\n    · simp only [hij, ↓reduceIte]\n      subst j\n      linarith [mul_le_mul_of_nonneg_left (Real.cos_le_one θ) hdt]\n    · obtain ⟨hp, hs⟩ := advection_diffusion_weights_nonneg (domainGridStep_pos n hL) hpeclet\n      simp only [hij, ↓reduceIte, zero_add]\n      apply mul_nonneg hdt\n      split_ifs\n      · exact hs\n      · exact hp\n      · exact le_rfl\n  · rw [adrReactionEuler_row_sum hn]\n    exact sub_le_self _ (mul_nonneg hdt (by linarith [Real.neg_one_le_cos θ]))\n",
+    "decls": [
+      {
+        "name": "abs_mulVec_le_sup_of_row",
+        "sig": "private lemma abs_mulVec_le_sup_of_row {ι : Type*} [Fintype ι] [Nonempty ι]\n    (A : Matrix ι ι ℝ) (v : ι → ℝ) (i : ι) (hpos : ∀ j, 0 ≤ A i j)\n    (hsum : ∑ j, A i j ≤ 1) :\n    |(A *ᵥ v) i| ≤ Finset.univ.sup' Finset.univ_nonempty fun j ↦ |v j|",
+        "lines": 10,
+        "chars": 496,
+        "hb": 601082,
+        "uses": [],
+        "depth": 0,
+        "arity": 8,
+        "ax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "calcs": 1,
+        "sourceLines": 14
+      },
+      {
+        "name": "adrReactionEuler_row_sum",
+        "sig": "private lemma adrReactionEuler_row_sum {n : ℕ} (hn : 2 ≤ n)\n    (L D c a₀ ω dt : ℝ) (i : Fin (2 ^ n)) :\n    ∑ j, adrReactionEulerMat n L D c a₀ ω dt i j =\n      1 - dt * (a₀ + Real.cos ((i.val : ℝ) * (ω * domainGridStep n L)))",
+        "lines": 10,
+        "chars": 545,
+        "hb": 2424881,
+        "uses": [],
+        "depth": 0,
+        "arity": 9,
+        "ax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "calcs": 0,
+        "sourceLines": 14
+      },
+      {
+        "name": "adrReactionEuler_cfl_linfty_contraction",
+        "sig": "theorem adrReactionEuler_cfl_linfty_contraction (n : ℕ) (L D c a₀ ω dt : ℝ)\n    (hn : 2 ≤ n) (hL : 0 < L) (ha₀ : 1 < a₀) (hdt : 0 ≤ dt)\n    (hpeclet : |c| * domainGridStep n L ≤ 2 * D)\n    (hcfl : dt * (2 * D / (domainGridStep n L) ^ 2 + a₀ + 1) ≤ 1)\n    (v : Fin (2 ^ n) → ℝ) :\n    ∀ i : Fin (2 ^ n),\n      |(adrReactionEulerMat n L D c a₀ ω dt *ᵥ v) i| ≤\n        Finset.univ.sup' Finset.univ_nonempty fun j ↦ |v j|",
+        "lines": 19,
+        "chars": 737,
+        "hb": 1745906,
+        "uses": [
+          "abs_mulVec_le_sup_of_row",
+          "adrReactionEuler_row_sum"
+        ],
+        "depth": 1,
+        "arity": 15,
+        "ax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "calcs": 0,
+        "sourceLines": 27
+      }
+    ],
+    "count": 2,
+    "main": 19,
+    "mc": 737,
+    "peak": 19,
+    "total": 2690,
+    "bodylines": 39,
+    "visible": 35,
+    "shared": 0,
+    "depth": 1,
+    "multi": 0,
+    "direct": 2,
+    "hc": 469,
+    "hb": 4771869,
+    "mh": 1745906,
+    "hp": 2424881,
+    "calcs": 1,
+    "inmain": 0,
+    "hascalc": 1,
+    "steps": 3,
+    "chains": [
+      {
+        "decl": "abs_mulVec_le_sup_of_row",
+        "main": false,
+        "src": "calc\n    |∑ j, A i j * v j| ≤ ∑ j, |A i j * v j| := Finset.abs_sum_le_sum_abs _ _\n    _ ≤ (∑ j, A i j) * s := by\n      rw [Finset.sum_mul]\n      refine Finset.sum_le_sum fun j _ ↦ ?_\n      rw [abs_mul, abs_of_nonneg (hpos j)]\n      exact mul_le_mul_of_nonneg_left (hv j) (hpos j)\n    _ ≤ s := mul_le_of_le_one_left ((abs_nonneg _).trans (hv i)) hsum",
+        "steps": [
+          {
+            "expr": "|∑ j, A i j * v j| ≤ ∑ j, |A i j * v j|",
+            "proof": "Finset.abs_sum_le_sum_abs _ _"
+          },
+          {
+            "expr": "_ ≤ (∑ j, A i j) * s",
+            "proof": "by\n      rw [Finset.sum_mul]\n      refine Finset.sum_le_sum fun j _ ↦ ?_\n      rw [abs_mul, abs_of_nonneg (hpos j)]\n      exact mul_le_mul_of_nonneg_left (hv j) (hpos j)"
+          },
+          {
+            "expr": "_ ≤ s",
+            "proof": "mul_le_of_le_one_left ((abs_nonneg _).trans (hv i)) hsum"
+          }
+        ],
+        "start": 76002,
+        "end": 76365,
+        "line": 7
+      }
+    ],
+    "filelines": 1478,
+    "unused": [],
+    "locate": [
+      {
+        "who": "s3a",
+        "q": "7C",
+        "code": "M",
+        "decl": "adrReactionEuler_cfl_linfty_contraction",
+        "why": "主定理应用行界后，在首个子目标中用 by_cases hij 逐项证明对角与非对角元素非负。"
+      },
+      {
+        "who": "s3b",
+        "q": "7D",
+        "code": "M",
+        "decl": "adrReactionEuler_cfl_linfty_contraction",
+        "why": "主定理应用行估计引理后，在首个子目标中按 i = j 与否证明非负，再细分非对角项。"
+      }
+    ],
+    "agree": 1,
+    "loc": "M",
+    "where": "adrReactionEuler_cfl_linfty_contraction",
+    "H": 0,
+    "reader": "a33",
+    "pre": [
+      [
+        1,
+        "非对角项由 hL 保证步长为正，hpeclet 给出权重非负（hp、hs），再乘非负 dt。对角项用 hdt、cos θ ≤ 1 和 hcfl 保证非负。"
+      ],
+      [
+        1,
+        "由 adrReactionEuler_row_sum，行和为 1−dt(a₀+cos θ)。ha₀、cos θ ≥ −1 和 hdt 使其 ≤ 1，结合行非负用 abs_mulVec_le_sup_of_row 得界。"
+      ]
+    ],
+    "post": [
+      [
+        1,
+        "非对角项由 hL 保证步长为正，hpeclet 给出权重非负（hp、hs），再乘非负 dt。对角项用 hdt、cos θ ≤ 1 和 hcfl 保证非负。"
+      ],
+      [
+        1,
+        "由 adrReactionEuler_row_sum，行和为 1−dt(a₀+cos θ)。ha₀、cos θ ≥ −1 和 hdt 使其 ≤ 1，结合行非负用 abs_mulVec_le_sup_of_row 得界。"
+      ]
+    ],
+    "opened": [],
+    "opens": 0,
+    "extra": 0,
+    "enough": 2,
+    "a1": [
+      [
+        1,
+        "区分 Péclet 对邻项与 CFL 及余弦上界对对角项的作用，并使用非负时间步。"
+      ],
+      [
+        1,
+        "给出行和界并将非负性用于矩阵向量乘积的绝对值上确界引理。"
+      ]
+    ],
+    "a2": [
+      [
+        1,
+        "区分 Péclet 对邻项与 CFL 及余弦上界对对角项的作用，并使用非负时间步。"
+      ],
+      [
+        1,
+        "给出行和界并将非负性用于矩阵向量乘积的绝对值上确界引理。"
+      ]
+    ],
+    "grade1": 2,
+    "grade2": 2,
+    "firstN": 2,
+    "firstChains": 1,
+    "stableNames": 1,
+    "stableSig": 1,
+    "stableChain": 1,
+    "check": {
+      "exit": 0,
+      "diagnosticBytes": 0
+    }
+  },
+  {
+    "w": "c80",
+    "i": 8,
+    "m": "Regenerate",
+    "g": "B″C",
+    "r": 3,
+    "tests": 2,
+    "fails": 1,
+    "fulltests": 2,
+    "fullfails": 1,
+    "sktries": 0,
+    "skfirst": 0,
+    "skpass": 0,
+    "firstFull": 0,
+    "at": 2,
+    "attempts": [
+      {
+        "stage": "final",
+        "code": 1,
+        "sec": 8.196,
+        "sha": "2a6e316a4bd5a22580a17fbea064e9f47e11b2c3b7cff6e7164ec9af3060412b",
+        "full": "73e753d5adf12eb631a731a185f7873828e81338e24e4d47e55be7dce13b7998",
+        "n": 1,
+        "log": "Papers/arxiv_2602_10589/FourierDiagonal.lean:521:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 1\nwhere\n a := ↑j\n b := ↑i\nPapers/arxiv_2602_10589/FourierDiagonal.lean:524:33: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 0\n  a + c ≤ -1\nwhere\n a := ↑P.natDegree\n b := ↑j\n c := (fun j ↦ ↑j) j\nPapers/arxiv_2602_10589/FourierDiagonal.lean:524:43: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  b ≥ 0\n  a ≥ 0\n  a - b ≥ 0\n  a - c ≤ -1\nwhere\n a := ↑P.natDegree\n b := ↑j\n c := (fun j ↦ ↑j) j\nPapers/arxiv_2602_10589/FourierDiagonal.lean:530:8: error: `if_neg` has been deprecated: Use `ite_eq_right` instead\n\nHint: Replace the deprecated name:\n  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲\n",
+        "text": "private lemma eval_as_laurent_sum (P : Polynomial ℂ) (z : ℂ) :\n    P.eval z = ∑ j ∈ Finset.Icc (-(P.natDegree : ℤ)) P.natDegree,\n      (if 0 ≤ j then P.coeff j.toNat else 0) * z ^ j := by\n  rw [Polynomial.eval_eq_sum_range]\n  refine Finset.sum_of_injOn (fun j : ℕ ↦ (j : ℤ)) ?_ ?_ ?_ ?_\n  · intro i _ j _ hij\n    omega\n  · intro j hj\n    have := Finset.mem_range.mp hj\n    exact Finset.mem_Icc.mpr ⟨by omega, by omega⟩\n  · intro j hj hmiss\n    have hneg : ¬ 0 ≤ j := by\n      intro h\n      have := (Finset.mem_Icc.mp hj).2\n      exact hmiss ⟨j.toNat, Finset.mem_range.mpr (by omega), Int.toNat_of_nonneg h⟩\n    rw [if_neg hneg, zero_mul]\n  · intro j _\n    simp\n\ntheorem gqsp_poly_natDegree_ge (n : ℕ) (hn : 1 ≤ n) (P : Polynomial ℂ)\n    (hP : Polynomial.aeval (diagPhaseUnitMat n (rootOfUnityFreq n) 0) P =\n      cosDiagMatC n (gqspCounterexampleFreq n) 0) :\n    2 ^ (n - 1) ≤ P.natDegree := by\n  by_contra! hd\n  apply gqsp_laurent_degree_lower_bound n P.natDegree hn hd\n    (fun j ↦ if 0 ≤ j then P.coeff j.toNat else 0)\n  intro k\n  rw [← eval_as_laurent_sum]\n  simpa only [diagPhaseUnitMat, aeval_diagonal_apply, cosDiagMatC_apply, ↓reduceIte, add_zero]\n    using congr_fun (congr_fun hP k) k\n"
+      },
+      {
+        "stage": "final",
+        "code": 0,
+        "sec": 8.069,
+        "sha": "b06b56a0fafc403950ceff450947193c8c849d52d2d4ba4d05e9db0c9511c457",
+        "full": "0a47be55175cb6ed2c47e43ce59fcd701741a7c2a4691063367e87d95f3a0ac5",
+        "n": 2,
+        "log": ""
+      }
+    ],
+    "success": 1,
+    "stage": "complete",
+    "sha": "b06b56a0fafc403950ceff450947193c8c849d52d2d4ba4d05e9db0c9511c457",
+    "full": "0a47be55175cb6ed2c47e43ce59fcd701741a7c2a4691063367e87d95f3a0ac5",
+    "selected": 2,
+    "snippet": "private lemma eval_as_laurent_sum (P : Polynomial ℂ) (z : ℂ) :\n    P.eval z = ∑ j ∈ Finset.Icc (-(P.natDegree : ℤ)) P.natDegree,\n      (if 0 ≤ j then P.coeff j.toNat else 0) * z ^ j := by\n  rw [Polynomial.eval_eq_sum_range]\n  refine Finset.sum_of_injOn (fun j : ℕ ↦ (j : ℤ)) ?_ ?_ ?_ ?_\n  · intro i _ j _ hij\n    exact Int.ofNat_injective hij\n  · intro j hj\n    have := Finset.mem_range.mp hj\n    apply Finset.mem_Icc.mpr\n    dsimp only\n    constructor <;> omega\n  · intro j hj hmiss\n    have hneg : ¬ 0 ≤ j := by\n      intro h\n      have := (Finset.mem_Icc.mp hj).2\n      exact hmiss ⟨j.toNat, Finset.mem_range.mpr (by omega), Int.toNat_of_nonneg h⟩\n    rw [ite_eq_right hneg, zero_mul]\n  · intro j _\n    simp\n\ntheorem gqsp_poly_natDegree_ge (n : ℕ) (hn : 1 ≤ n) (P : Polynomial ℂ)\n    (hP : Polynomial.aeval (diagPhaseUnitMat n (rootOfUnityFreq n) 0) P =\n      cosDiagMatC n (gqspCounterexampleFreq n) 0) :\n    2 ^ (n - 1) ≤ P.natDegree := by\n  by_contra! hd\n  apply gqsp_laurent_degree_lower_bound n P.natDegree hn hd\n    (fun j ↦ if 0 ≤ j then P.coeff j.toNat else 0)\n  intro k\n  rw [← eval_as_laurent_sum]\n  simpa only [diagPhaseUnitMat, aeval_diagonal_apply, cosDiagMatC_apply, ↓reduceIte, add_zero]\n    using congr_fun (congr_fun hP k) k\n",
+    "decls": [
+      {
+        "name": "eval_as_laurent_sum",
+        "sig": "private lemma eval_as_laurent_sum (P : Polynomial ℂ) (z : ℂ) :\n    P.eval z = ∑ j ∈ Finset.Icc (-(P.natDegree : ℤ)) P.natDegree,\n      (if 0 ≤ j then P.coeff j.toNat else 0) * z ^ j",
+        "lines": 17,
+        "chars": 520,
+        "hb": 573800,
+        "uses": [],
+        "depth": 0,
+        "arity": 2,
+        "ax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "calcs": 0,
+        "sourceLines": 20
+      },
+      {
+        "name": "gqsp_poly_natDegree_ge",
+        "sig": "theorem gqsp_poly_natDegree_ge (n : ℕ) (hn : 1 ≤ n) (P : Polynomial ℂ)\n    (hP : Polynomial.aeval (diagPhaseUnitMat n (rootOfUnityFreq n) 0) P =\n      cosDiagMatC n (gqspCounterexampleFreq n) 0) :\n    2 ^ (n - 1) ≤ P.natDegree",
+        "lines": 7,
+        "chars": 297,
+        "hb": 213099,
+        "uses": [
+          "eval_as_laurent_sum"
+        ],
+        "depth": 1,
+        "arity": 4,
+        "ax": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "calcs": 0,
+        "sourceLines": 11
+      }
+    ],
+    "count": 1,
+    "main": 7,
+    "mc": 297,
+    "peak": 17,
+    "total": 1242,
+    "bodylines": 24,
+    "visible": 14,
+    "shared": 0,
+    "depth": 1,
+    "multi": 0,
+    "direct": 1,
+    "hc": 181,
+    "hb": 786899,
+    "mh": 213099,
+    "hp": 573800,
+    "calcs": 0,
+    "inmain": 0,
+    "hascalc": 0,
+    "steps": 0,
+    "chains": [],
+    "filelines": 1357,
+    "unused": [],
+    "locate": [
+      {
+        "who": "s3a",
+        "q": "8C",
+        "code": "M",
+        "decl": "gqsp_poly_natDegree_ge",
+        "why": "主定理改写 Laurent 和后，直接对两次 congr_fun 取得的对角等式用 simpa 完成标量约束。"
+      },
+      {
+        "who": "s3b",
+        "q": "8B",
+        "code": "M",
+        "decl": "gqsp_poly_natDegree_ge",
+        "why": "主定理先把 Laurent 和改写为求值，再以两次 congr_fun 取 hP 的对角项，用 simpa 得到逐点余弦等式。"
+      }
+    ],
+    "agree": 1,
+    "loc": "M",
+    "where": "gqsp_poly_natDegree_ge",
+    "H": 0,
+    "reader": "a31",
+    "pre": [
+      [
+        1,
+        "对任意 k，用两次 congr_fun 在 hP 两边取 (k,k) 元，以 aeval_diagonal_apply 和 cosDiagMatC_apply 化简，得到该相位处 P 的取值条件。"
+      ],
+      [
+        1,
+        "反设 hd，以 P.natDegree 为阶，非负 j 用 P.coeff j.toNat，负 j 置零。由 eval_as_laurent_sum 将对称 Laurent 和改写为 P.eval，套用 gqsp_laurent_degree_lower_bound。"
+      ]
+    ],
+    "post": [
+      [
+        1,
+        "对任意 k，用两次 congr_fun 在 hP 两边取 (k,k) 元，以 aeval_diagonal_apply 和 cosDiagMatC_apply 化简，得到该相位处 P 的取值条件。"
+      ],
+      [
+        1,
+        "反设 hd，以 P.natDegree 为阶，非负 j 用 P.coeff j.toNat，负 j 置零。由 eval_as_laurent_sum 将对称 Laurent 和改写为 P.eval，套用 gqsp_laurent_degree_lower_bound。"
+      ]
+    ],
+    "opened": [],
+    "opens": 0,
+    "extra": 0,
+    "enough": 2,
+    "a1": [
+      [
+        1,
+        "取 (k,k) 元，再以对角矩阵的多项式求值化简。"
+      ],
+      [
+        1,
+        "明确负次补零、非负次取原系数，按求值等式接入 Laurent 下界。"
+      ]
+    ],
+    "a2": [
+      [
+        1,
+        "取 (k,k) 元，再以对角矩阵的多项式求值化简。"
+      ],
+      [
+        1,
+        "明确负次补零、非负次取原系数，按求值等式接入 Laurent 下界。"
+      ]
+    ],
+    "grade1": 2,
+    "grade2": 2,
+    "firstN": 1,
+    "firstChains": 0,
+    "stableNames": 1,
+    "stableSig": 1,
+    "stableChain": 1,
+    "check": {
+      "exit": 0,
+      "diagnosticBytes": 0
+    }
+  }
+]

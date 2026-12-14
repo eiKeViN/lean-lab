@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>证明的层次 · 02　指导文与证明流程</title>
+<style>
+:root{--ink:#142f40;--sub:#506574;--line:#d6e0e4;--paper:#fff;--bg:#f3f6f6;--sea:#006757;--base:#0f3042;--blue:#185ead;--c:#773b9a;--sans:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"SFMono-Regular","DejaVu Sans Mono",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 var(--sans);font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.65rem,2.2vw,2.1rem);line-height:1.38;letter-spacing:.025em;font-weight:690}h2{font-size:1.18rem;line-height:1.45}h3{font-size:1.02rem}a{color:var(--sea);text-underline-offset:3px}small,.muted,.hint{font-size:.875rem;color:var(--sub)}.hint{margin-top:10px}.muted{font-weight:400}
+header{background:var(--base);color:white;border-top:4px solid #8cd8c4}header a{color:#c5f4e7}header .subtitle{color:#bad0dc;font-size:.94rem;margin-top:3px}.page{width:min(94%,1540px);margin:0 auto}.top{padding:24px 0 14px}.kicker{font-size:.8rem;color:#a7e2d1;font-weight:650;letter-spacing:.15em;margin-bottom:5px}main{padding:20px 0 42px}
+.row,.spread,nav,.segments{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.spread{justify-content:space-between}.tight{gap:5px}.gap{margin:13px 0}.center{align-items:center}
+button,select{border:1px solid #c9d6db;background:white;color:var(--ink);font:550 .91rem/1.5 var(--sans);padding:7px 13px;border-radius:7px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:#679b99;background-color:#edf7f5}button:disabled{cursor:default;opacity:.5}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #008c7f;outline-offset:3px}
+select{appearance:none;padding-right:37px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23264559' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center/16px}label{cursor:pointer;font-size:.91rem}input{accent-color:var(--sea);height:16px;width:16px;margin:0 5px;vertical-align:-2px}
+.ghost{border-color:#678391;background:transparent;color:white}.ghost:hover{background:#25495f}.mint{background:#b5f0dd;border-color:#b5f0dd;color:#0d3a38}.mint:hover{background:#dbfff4}nav{gap:clamp(12px,2vw,35px);margin-top:5px;overflow:auto;flex-wrap:nowrap;scrollbar-width:thin}nav button{color:#c5d6df;background:none;border:none;border-bottom:3px solid transparent;border-radius:0;padding:11px 0;white-space:nowrap;font-size:1rem}nav button:hover{background:none;color:white}nav .active{color:white;border-color:#9ae4ce}.segments{gap:0;border-radius:8px}.segments button{border-radius:0;margin:0 0 0 -1px}.segments button:first-child{border-radius:7px 0 0 7px;margin:0}.segments button:last-child{border-radius:0 7px 7px 0}.segments .on,.on{color:white;background:#165366;border-color:#165366}.link{background:none;color:var(--sea);border:0;padding:0;text-align:left;font:inherit;font-weight:570}.link:hover{text-decoration:underline;background:none}.link.sp{padding:5px 9px;border-radius:5px;background:#eaf4f1;font-weight:600}
+section,.panel,article{background:white;border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin:0 0 16px;min-width:0}
+.toolbar{margin:2px 0 15px}.toolbar h2{font-size:1.32rem}.note{background:#e3f3ee;border-left:4px solid #36937f;color:#154940;padding:14px 17px;margin:0 0 16px;border-radius:1px 7px 7px 1px}.warn{background:#fff2dc;border-color:#c5913e;color:#73471b}.note .link{margin-left:.5em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:17px 19px}.card h2{font:650 1.23rem/1.32 var(--sans)}.tally{font:650 1.6rem/1.2 var(--sans);letter-spacing:-.025em}.subrow{margin:6px 0 11px;color:var(--sub);font-size:.9rem}.tag{color:var(--tag);background:color-mix(in srgb,var(--tag) 7%,white);border:1px solid color-mix(in srgb,var(--tag) 20%,white);border-radius:5px;padding:2px 7px;font-weight:680;font-size:.94rem;white-space:nowrap}.pill{color:var(--sea);font-size:.875rem;padding:2px 7px;background:#e9f6f0;border-radius:5px;display:inline-block}.bad{color:#933d29;background:#fff0e9}.sline{display:grid;grid-template-columns:52px minmax(60px,1fr) 70px;gap:12px;align-items:center;margin:9px 0}.sline strong{text-align:right;font-size:1.02rem}.sline>div{border-radius:3px;background:#ecf0f3;overflow:hidden;height:9px}.sline i{display:block;border-radius:3px;background:var(--tag);height:100%}.num{font:500 .88rem var(--mono);color:var(--sub)}.fold{display:flex;flex-wrap:wrap;gap:7px}
+.scroll,.compare{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:.92rem;margin-top:11px}th,td{padding:10px 13px;border-bottom:1px solid #e6ebee}th{text-align:inherit;font-weight:570;background:#f3f7f8;color:#445d69;font-size:.875rem}td:first-child,th:first-child{text-align:left;padding-left:10px}td:last-child,th:last-child{padding-right:10px}td:first-child{font-weight:580}tr:last-child td{border-bottom:none}tbody tr:hover{background:#f5faf9}.duo tbody tr:nth-child(2n+3){border-top:2px solid #ccd9df}.duo th:nth-child(2),.duo td:nth-child(2){text-align:left}.hot{color:var(--sea);font-weight:650}.paper{margin-top:10px}
+.compare{display:grid;grid-template-columns:repeat(var(--cols),minmax(408px,1fr));align-items:start;gap:14px;padding-bottom:10px}.panel{padding:0;border-top:4px solid var(--tag);overflow:hidden}.pad{padding:13px 16px}.pad+.pad{border-top:1px solid var(--line)}.panel .title{font-size:1.1rem;font-weight:630}.name,code{font-family:var(--mono);font-size:.88rem;overflow-wrap:anywhere}.qlabel{font-family:var(--mono);font-size:.96rem;overflow-wrap:anywhere;font-weight:650}.tree{font: .875rem/1.7 var(--mono);padding:0 12px}ul{margin:3px 0;padding-left:19px}.tree ul{border-left:1px solid #cfdfdf;margin-left:6px;list-style:none}
+pre{white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;font: .875rem/1.6 var(--mono);padding:12px 16px;margin:0;background:#f8fafb;border-radius:0;color:#182e3b;font-variant-ligatures:none;tab-size:2}.nowrap pre{white-space:pre;overflow-wrap:normal}pre b{color:#85421b;font-weight:570}pre .cm{color:#527370}pre mark{background:#d8f2ea;color:#085447;font-weight:650;border-radius:3px}summary{cursor:pointer;font-size:.92rem;padding:11px 14px;background:#fbfcfc;color:#18495e;overflow-wrap:anywhere}summary:hover{background:#f2f7f7}details{border-top:1px solid var(--line);margin:0}section>details{margin-top:12px}details details{margin:1px 10px 5px}details[open]>summary{background:#eff5f6}summary span.name{white-space:pre-wrap}summary .tag{margin-right:8px}details:target{scroll-margin-top:10px}.hl{background:#e9f7f1;color:#055847}.red{background:#fff1ec;color:#8b432f}.qnum{display:inline-block;color:#64808b;font:500 .83rem var(--mono);margin-right:10px}.hist{font-family:var(--mono);font-size:.88rem}.hist span{display:inline-block;margin:0 4px 4px 0;padding:4px 7px;border-radius:5px}.hist span.ok{background:#e2f3ec;color:#105848}.hist span.fail{background:#fae8e5;color:#8e392b}.selectbox{display:flex;gap:5px;align-items:center;font-size:.875rem;background:white;padding:5px 8px 5px 3px;border-radius:7px;border:1px solid var(--line)}.selectbox input{margin-right:1px}.selectbox button{font-size:.81rem;padding:0 3px}.selgrid{padding-bottom:6px}.prose{max-width:1060px;margin:auto;padding:24px 26px}.prose p{margin:.7em 0 1.1em}.prose h3{margin:18px 0 6px}.prose pre{margin:7px 0;border-left:3px solid #68ae99}.foot{border-top:1px solid var(--line);padding:17px 0 4px;margin-top:15px;color:var(--sub);font-size:.875rem}.answers{border-top:1px solid var(--line);padding:12px 16px}.answers p{margin:4px 0}.blank{padding:15px}.votes{display:flex;height:9px;width:135px;overflow:hidden;border-radius:3px;background:#eef0f2}.votes i{height:100%}.votes i:nth-child(1){background:var(--blue)}.votes i:nth-child(2){background:#d0ddde}.votes i:nth-child(3){background:var(--c)}
+@media(max-width:1070px){.grid:not(.three){grid-template-columns:1fr;gap:0}.three{gap:9px}.card{padding:14px}.sline{gap:7px;grid-template-columns:50px minmax(45px,1fr) 60px}.sline strong{font-size:.95rem}.card h2{font-size:1.08rem}}
+@media(max-width:780px){.page{width:93%}.top{padding:15px 0 8px}nav button{font-size:.92rem}.three{grid-template-columns:1fr;gap:0}section,article{padding:14px 13px}.card{margin-bottom:10px}.compare{grid-template-columns:1fr;gap:0}.prose{padding:17px 14px}.row{gap:7px}th,td{padding:9px}pre{font-size:.84rem}.segments button{font-size:.85rem;padding:7px 9px}}
+</style></head>
+<body>
+<header><div class="page">
+<div class="top spread"><div><div class="kicker">LEAN 4　/　PROOF EXPERIMENT　·　02</div><h1>证明的层次</h1><div class="subtitle">两种指导文与三种证明流程　·　arXiv 2602.10589</div></div>
+<div class="row"><a style="color:#b3efdc;margin-right:10px" href="round-1.html">第 1 轮</a><a style="color:#b3efdc;margin-right:10px" href="round-3.html">第 3 轮</a><button class="ghost" onclick="saveHtml()">下载独立 HTML</button></div></div>
+<nav id="nav" aria-label="实验内容"></nav></div></header>
+<main class="page"><div id="app"></div><div class="foot spread"><span>Lean 4.36.0　·　Google DeepMind / formal-papers-2026　·　b2d9128</span><a href="https://arxiv.org/abs/2602.10589" target="_blank" rel="noopener">原论文</a></div></main>
+<script id="data" type="application/json">%%DATA%%</script>
+<script>
+const $=id=>document.getElementById(id),D=JSON.parse($('data').textContent),A=D.rows,M=['Direct','Skeleton-first','Regenerate'],G=['B″','B″C'],Gclr=['#185ead','#783795','#526675'],kinds=['综览','证明对照','提交与补证','匿名评阅','实验设计'],routes=['summary','proof','stages','blind','about'];
+const all=M.flatMap(m=>G.map(g=>[m,g])),escapeText=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),css=g=>'style="--tag:'+Gclr[g==='原稿'?2:G.indexOf(g)]+'"',tag=g=>'<span class="tag" '+css(g)+'>'+g+'</span>',pill=(s,warn=false)=>'<span class="pill '+(warn?'bad':'')+'">'+s+'</span>';
+let tab=0,q=2,r=1,filter=0,common=true,flow=0,view=0,selected=[1,3,5],historyChoice=3,blindTab=0,wrap=true,metric='main',left=3,right=1;
+const sp=(a,b,c='')=>'<div class="spread '+c+'">'+a+b+'</div>',hint=s=>'<p class="hint">'+s+'</p>',note=(s,warn=false)=>'<div class="note '+(warn?'warn':'')+'">'+s+'</div>',pad=s=>'<div class="pad">'+s+'</div>',btn=(t,cmd,c='')=>'<button class="'+c+'" onclick="'+cmd+'">'+t+'</button>',link=(t,cmd)=>btn(t,cmd,'link'),drop=(label,items,value,cmd)=>'<select aria-label="'+label+'" onchange="'+cmd+'">'+items.map(([v,t])=>'<option value="'+v+'" '+(value===v?'selected':'')+'>'+t+'</option>').join('')+'</select>',segs=(arr,value,cmd)=>'<div class="segments">'+arr.map((x,i)=>btn(x,cmd.replaceAll('@',i),value===i?'on':'')).join('')+'</div>',tbl=(head,rows,c='')=>'<div class="scroll"><table class="'+c+'"><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>',details=(label,body,opened=false,id='')=>'<details '+(opened?'open ':'')+(id?'id="'+id+'"':'')+'><summary>'+label+'</summary>'+body+'</details>';
+const high=s=>escapeText(s).replace(/(--[^\n]*|\b(?:private|lemma|theorem|by|have|obtain|refine|exact|apply|intro|let|calc|fun|show|induction|rcases|cases|rw|simp|simpa|rwa|sorry)\b)/g,t=>t.startsWith('--')?'<span class="cm">'+t+'</span>':t==='calc'?'<mark>calc</mark>':t==='sorry'?'<span class="red">sorry</span>':'<b>'+t+'</b>'),code=s=>'<pre>'+high(s)+'</pre>',num=x=>Number(x).toLocaleString('en-US'),total=(a,k)=>a.reduce((s,x)=>s+x[k],0),mean=(a,k,d=1)=>a.length?(total(a,k)/a.length).toFixed(d):'—',frac=(n,x)=>x?n+'/'+x:'—',fmt=(n,k)=>n===undefined||n===null?'—':k==='hb'||k==='mh'||k==='hp'?(n/1e6).toFixed(3):num(n),qq=i=>'<span class="qnum">0'+i+'</span>'+D.q[i-1][0],labels=['原稿',...all.map(([m,g])=>m+' · '+g)];
+const key=x=>x.r+':'+x.i,study=A.filter(x=>x.success),cross=new Set(A.filter(x=>study.filter(y=>key(x)===key(y)).length===6).map(key)),caseSet=()=>A.filter(x=>!filter||x.r===filter),matched=()=>caseSet().filter(x=>x.success&&(!common||cross.has(key(x)))),cond=(a,j)=>a.filter(x=>x.m===all[j][0]&&x.g===all[j][1]),pick=(j,i=q,rep=r)=>j===6?D.orig[i-1]:cond(A,j).find(x=>x.i===i&&x.r===rep),pickName=j=>j===6?'原稿':labels[j+1],dropNames=all.map((_,j)=>[j,pickName(j)]),activeCounts=()=>new Set(matched().map(key)).size;
+const keys={main:'主证明行数',count:'新增引理',peak:'最长单条证明行数',total:'全部声明字符',mc:'主证明字符',visible:'初读可见行数',depth:'最长依赖深度',direct:'主证明直接使用引理',calcs:'calc 段数',inmain:'主证明内 calc',steps:'calc 步数',hb:'全部检查量 / M',mh:'主声明检查量 / M',hp:'峰值检查量 / M',tests:'提交次数',fails:'失败次数',grade1:'初读答对',grade2:'展开后答对',opens:'展开引理数'};
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function saveHtml(){let root=document.documentElement.cloneNode(true);for(let id of ['nav','app'])root.querySelector('#'+id).innerHTML='';download(new Blob(['<!doctype html>'+root.outerHTML],{type:'text/html;charset=utf-8'}),'lean-proof-experiment-02.html')}
+function saveLean(j){let x=pick(j);download(new Blob([D.attr+x.snippet],{type:'text/plain;charset=utf-8'}),'Q'+q+'-'+x.w+(x.success?'':'-incomplete')+'.lean')}
+function goto(t,i=q,b=r){tab=t;q=i;r=b;draw();scrollTo(0,0)}
+function locate(id){let e=$(id);if(e){if(e.tagName==='DETAILS')e.open=true;e.scrollIntoView({block:'start',behavior:'smooth'})}}
+function inspect(j,i,b){historyChoice=j;goto(2,i,b)}
+function preset(ids){selected=ids;view=0;goto(1)}
+function jumpQ(i,b,ids){selected=ids;view=0;goto(1,i,b)}
+function formgrid(i,b){return 'jumpQ('+i+','+b+',['+left+','+right+'])'}
+function casebar(extra=''){
+ let opts=D.q.map((z,j)=>[j+1,'0'+(j+1)+'　'+z[0]]);
+ let task=D.tasks[q];
+ return sp('<div class="row">'+drop('选择题目',opts,q,'goto(tab,+this.value,r)')+btn('上一题','goto(tab,q===1?8:q-1)')+btn('下一题','goto(tab,q===8?1:q+1)')+drop('重复批次',[[1,'第 1 批'],[2,'第 2 批']],r,'goto(tab,q,+this.value)')+'</div>',extra,'toolbar')+sp('<h2 class="qlabel">'+task.n+'</h2>','<a class="name" target="_blank" rel="noopener" href="'+D.base+task.m+'.lean#L'+(task.a+1)+'-L'+task.b+'">'+task.m+'.lean　L'+(task.a+1)+'–'+task.b+'</a>','toolbar');
+}
+function groupHdr(j){return [link(all[j][0],'jumpQ(q,(tab===0&&filter)||r,['+((j>>1)*2)+','+((j>>1)*2+1)+'])'),tag(all[j][1])]}
+function summary(){
+ let cases=caseSet(),valid=matched(),per=cases.length/6,succ=cases.filter(x=>x.success),a=all.map((_,j)=>cond(cases,j)),v=all.map((_,j)=>cond(valid,j));
+ let head=sp('<h2>六组对照</h2>',segs(['两批合计','第 1 批','第 2 批'],filter,'filter=@;draw()'),'toolbar');
+ let intro=['看原稿，自由重构','看原稿，先验主证明，再补引理','隐藏八个目标的原证明，重新生成'];
+ let peak=Math.max(1,...a.map(z=>total(z,'tests')/z.length));
+ let cards=M.map((m,j)=>'<article class="card">'+sp('<h2>'+m+'</h2>',link('看证明','jumpQ(2,filter||1,['+2*j+','+(2*j+1)+'])'))+'<div class="subrow">'+intro[j]+'</div>'+G.map((g,k)=>{let b=a[2*j+k];return '<div class="sline" '+css(g)+'>'+tag(g)+'<div><i style="width:'+(total(b,'tests')/b.length/peak*100)+'%"></i></div><strong>'+mean(b,'tests',2)+' 次</strong></div>'}).join('')+hint('每题平均提交次数，含骨架检查')+'</article>').join('');
+ let s=head+'<div class="grid three">'+cards+'</div>'+note('<b>'+succ.length+' / '+cases.length+' 份通过独立复查</b>　每题共用六次 Lean 反馈预算。首次完整稿通过 '+total(cases,'firstFull')+' 份。'+btn('追踪提交与补证','inspect(3,2,filter||1)','link'),succ.length!==cases.length);
+ s+='<section><h2>完成率与提交成本</h2>'+tbl(['流程','指导文','完成','首份完整稿通过','≤ 2 次完成','≤ 3 次完成','骨架提交','完整稿提交','失败次数','提交合计'],a.map((b,j)=>[...groupHdr(j),frac(total(b,'success'),per),frac(total(b,'firstFull'),per),frac(b.filter(x=>x.at&&x.at<=2).length,per),frac(b.filter(x=>x.at&&x.at<=3).length,per),total(b,'sktries'),total(b,'fulltests'),total(b,'fails'),total(b,'tests')]),'duo')+hint('分母为全部分配题次。首份完整稿指首次不含占位的完整提交。失败次数包括两个阶段，提交合计也含通过后的改稿。独立复查和检查量测量另行运行。')+'</section>';
+ s+='<section>'+sp('<h2>主证明与补证分开看</h2>',link('核对首稿与反馈','inspect(3,5,filter||1)'))+tbl(['两种指导合并','首稿骨架可通过','首份完整稿通过','骨架检查','完整稿检查','总提交次数'],M.map(m=>{let b=cases.filter(x=>x.m===m);return [m,frac(total(b,'frontOK'),b.length),frac(total(b,'firstFull'),b.length),total(b,'sktries'),total(b,'fulltests'),total(b,'tests')]}))+hint('首稿骨架可通过包括事后复核。对 Direct 与 Regenerate 的第一次提交，临时抽去新增引理的证明体，再检查原主证明。这项额外验证未向生成者反馈，不计入提交次数。')+'</section>';
+
+ s+='<section>'+sp('<h2>终稿结构</h2>','<label><input type="checkbox" '+(common?'checked':'')+' onchange="common=this.checked;draw()">只取六组全部完成的同题同批组合</label>')+tbl(['流程','指导文','份数','新增引理','主证明行','最长证明 / 份','使用 calc','主证明中 calc','calc 总段数','全部字符','检查量 / M'],v.map((b,j)=>[...groupHdr(j),b.length,total(b,'count'),total(b,'main'),mean(b,'peak'),frac(total(b,'hascalc'),b.length),total(b,'inmain'),total(b,'calcs'),num(total(b,'total')),fmt(total(b,'hb'),'hb')]),'duo')+hint('除最长证明取每份平均值外，行数、字符、引理、推导段数和检查量均为合计。M 为百万原始 heartbeats。勾选范围也适用于下方均值表。')+details('查看全部指标的每份均值',tbl(['指标',...dropNames.map(z=>z[1])],Object.entries(keys).map(([k,t])=>[t,...v.map(b=>['hb','mh','hp'].includes(k)?(b.length?fmt(total(b,k)/b.length,k):'—'):mean(b,k,2))])))+'</section>';
+ let opts=Object.entries(keys);
+ s+='<section>'+sp('<h2>同题同批，任选两组</h2>','<div class="row">'+drop('左侧实验组',dropNames,left,'left=+this.value;if(left===right)right=(left+1)%6;draw()')+drop('右侧实验组',dropNames,right,'right=+this.value;if(left===right)left=(right+1)%6;draw()')+'</div>')+
+ tbl(['数值比较','左侧较小','相同','左侧较大','有效对数'],['tests','fails','main','count','peak','calcs','hb','grade1'].map(k=>{let z=[0,0,0];for(let x of a[left]){let y=a[right].find(u=>key(u)===key(x));if(['tests','fails'].includes(k)||(x.success&&y.success))z[1+Math.sign(x[k]-y[k])]++}return[keys[k],...z,z.reduce((s,n)=>s+n,0)]}))+hint('仅比较所选两组。提交和失败统计包含未完成题次，其余逐对剔除缺失。两批是独立重复，同批编号用于对齐，数值大小不代表优劣。')+'</section>';
+ s+='<section>'+sp('<h2>逐题结果</h2>',drop('选择指标',opts,metric,'metric=this.value;draw()'))+
+ tbl(['题目',...dropNames.map(z=>z[1])],D.q.map((z,i)=>[link(qq(i+1),formgrid(i+1,filter||1)),...a.map((b,j)=>b.filter(x=>x.i===i+1).map(x=>link(fmt(x[metric],metric),'inspect('+j+','+x.i+','+x.r+')')).join('　/　'))]))+hint('点击题名并排查看上面选中的两组。点击数值查看对应提交。两批合计时依次显示第一批和第二批。')+'</section>';
+ return s
+}
+function toggles(){
+ let use=selected.filter(j=>j!==6||tab!==3);return '<div class="row selgrid">'+[...use,...[0,1,2,3,4,5,6].filter(j=>(j!==6||tab!==3)&&!selected.includes(j))].map(j=>'<div class="selectbox"><label><input type="checkbox" '+(selected.includes(j)?'checked':'')+' '+(selected.includes(j)&&use.length===1?'disabled':'')+' onchange="toggle('+j+')">'+pickName(j)+'</label>'+(selected.indexOf(j)>0?btn('左移','move('+j+')'):'')+'</div>').join('')+'</div>'
+}
+function toggle(j){selected=selected.includes(j)?selected.filter(k=>k!==j):[...selected,j];draw()}
+function move(j){let k=selected.indexOf(j);[selected[k-1],selected[k]]=[j,selected[k-1]];draw()}
+function panel(j,body){
+ let x=pick(j);
+ return '<div class="panel" '+css(x.g)+'>'+pad(sp('<div class="row">'+tag(x.g)+'<span class="title">'+(j===6?'原始证明':x.m)+'</span></div>',j!==6?link('看提交','inspect('+j+',q,r)'):'')+(x.success?'<div class="hint">主证明 '+x.main+' 行　·　'+x.count+' 条引理　·　'+x.calcs+' 段 calc<br>全部 '+num(x.total)+' 字符　·　'+fmt(x.hb,'hb')+' M</div>':pill('未完成',true)))+(x.success?body(x,j):pad('本题未交出通过复查的终稿。请在提交记录中查看最后一次尝试。'))+'</div>'
+}
+function proof(x,j){
+ let a=x.decls,main=a.at(-1),hs=a.slice(0,-1),id=d=>'d-'+j+'-'+a.indexOf(d);
+ function tree(d){return '<li>'+link(escapeText(d.name),'locate(\''+id(d)+'\')')+(d.uses.length?'<ul>'+d.uses.map(n=>tree(a.find(u=>u.name===n))).join('')+'</ul>':'')+'</li>'}
+ if(view===0)return (hs.length?details('依赖树 · 点击名称查看声明','<div class="tree"><ul>'+tree(main)+'</ul></div>'):'')+[main,...hs].map((d,k)=>details('<span class="name">'+(k?'引理 '+k+'　':'主证明　')+escapeText(d.name)+'</span><br><small>'+d.lines+' 行　·　'+d.calcs+' 段 calc　·　'+fmt(d.hb,'hb')+' M</small>',code(d.src),k===0,id(d))).join('');
+ if(view===1)return code(hs.map(d=>d.sig+' := ⟨折叠⟩\n').join('\n')+'\n'+main.src);
+ if(view===2)return x.chains.length?x.chains.map(c=>pad('<b>'+(c.main?'主证明':'引理')+'</b>　<span class="name">'+escapeText(c.decl)+'</span>')+(c.first?code(c.first):'')+c.steps.map((z,k)=>details('<span class="qnum">'+(k+1)+'</span><span class="name">'+escapeText(z.expr)+'</span>',code(z.proof))).join('')+details('所在声明',code(a.find(d=>d.name===c.decl).src))).join(''):pad('没有使用 calc。以下为主证明。')+code(main.src);
+ return pad(link('下载 Lean 片段','saveLean('+j+')'))+code(x.snippet)
+}
+function grid(ids,render){return '<div class="compare '+(!wrap?'nowrap':'')+'" style="--cols:'+ids.length+'">'+ids.map(j=>panel(j,render)).join('')+'</div>'}
+function compare(){
+ let presets=['固定 B″','固定 B″C','Direct','Skeleton-first','Regenerate'],sets=[[0,2,4],[1,3,5],[0,1],[2,3],[4,5]];
+ return casebar(link('看匿名评语','blindTab=1;goto(3)'))+'<section><div class="row toolbar"><b>快速选择</b>'+presets.map((v,k)=>btn(v,'selected=['+sets[k]+'];draw()')).join('')+'</div>'+toggles()+'</section>'+sp(segs(['主证明与依赖','盲读视图','calc 分步','完整片段'],view,'view=@;draw()'),'<label><input type="checkbox" '+(wrap?'checked':'')+' onchange="wrap=this.checked;draw()">自动换行</label>','toolbar')+grid(selected,proof)+hint('主证明与依赖视图隐藏注释和空行。完整片段保留排版。多列时可横向滚动。点击「看提交」可核对骨架、修订经过和 Lean 反馈。')
+}
+function timeline(x){
+ return '<div class="hist">'+x.attempts.map(a=>'<span class="'+(a.code?'fail':'ok')+'">'+a.n+' '+(a.stage==='skeleton'?'骨架':'完整稿')+(a.code?' ×':' ✓')+'</span>').join('')+'</div>'
+}
+function signature(z){return z.replace(/\s+/g,' ').trim()}
+function diffblock(x){
+ let old=x.skeleton,ds=x.decls,orig=x.initialMain,now=ds.at(-1).src;
+ return sp('<h2>首次通过的骨架与终稿</h2>','<div class="row">'+pill(x.mainSame?'主证明未改':'主证明有修改',!x.mainSame)+pill(x.sigSame?'引理接口未改':'引理接口有修改',!x.sigSame)+'</div>','toolbar')+
+ (!x.skVisibility?note('该骨架的目标声明曾漏写 private，完整稿已恢复。下方稳定性只比较主证明体与新增引理签名。',true):'')+
+ '<div class="grid"><section><h3>骨架 · '+x.initialN+' 条引理</h3>'+hint('验证时暂留辅助证明。')+code(orig)+details('展开原始骨架',code(old))+'</section><section><h3>终稿 · '+x.count+' 条引理</h3>'+hint('保留最初 '+x.keptN+' 条引理签名。')+code(now)+details('展开完整片段',code(x.snippet))+'</section></div>'
+}
+function stages(){
+ let z=A.filter(x=>x.m===M[1]),g=G.map(t=>z.filter(x=>x.g===t)),x=pick(historyChoice);
+ let s='<section><h2>先验骨架，补证时改了多少？</h2>'+tbl(['两批合计','提交过骨架','骨架首次通过','骨架最终通过','完整稿首次通过','主证明未改','引理接口未改','两项均未改'],g.map((b,j)=>{
+  let k=b.filter(y=>y.sktries),c=k.filter(y=>y.success&&y.skpass);
+  return[tag(G[j]),frac(k.length,b.length),frac(total(k,'skfirst'),k.length),frac(total(k,'skpass'),k.length),frac(total(k,'firstFull'),k.length),frac(total(c,'mainSame'),c.length),frac(total(c,'sigSame'),c.length),frac(c.filter(y=>y.mainSame&&y.sigSame).length,c.length)]
+ }))+hint('取首次通过的骨架和最终通过稿，忽略注释、空行和连续空白。引理接口包含新增引理的名称、顺序及完整签名。后三列仅计有骨架且已完成的题次。')+'</section>';
+ s+='<section><h2>如果首稿只检查主证明，会通过吗？</h2>'+tbl(['两批合计','指导文','首次骨架可通过','实际首次提交通过','首稿未过但骨架可过','骨架也未过'],all.map((_,j)=>{let b=cond(A,j);return [...groupHdr(j),frac(total(b,'frontOK'),b.length),frac(b.filter(t=>!t.attempts[0].code).length,b.length),b.filter(t=>t.attempts[0].code&&t.frontOK).length,b.filter(t=>!t.frontOK).length]}),'duo')+hint('事后诊断。对 Direct 与 Regenerate 首份完整稿，保留主证明及所有新增引理的签名，暂时抽去辅助证明，重新交给 Lean。Skeleton-first 直接采用首次骨架结果。该项不占用自测预算，未向生成者反馈。')+'</section>';
+ s+=casebar(drop('查看组别',dropNames,historyChoice,'historyChoice=+this.value;draw()'));
+ s+='<section><h2>同题的六条提交记录</h2>'+tbl(['点组别查看','指导文','各次提交，✓ 表示对应阶段通过','首次完成','终稿引理','主证明行数'],all.map(([m,g],j)=>{let y=pick(j);return[btn(m,'historyChoice='+j+';draw();locate(\'trail\')',j===historyChoice?'link sp':'link'),tag(g),timeline(y),y.at?'第 '+y.at+' 次':'未完成',y.count??'—',y.main??'—']}),'duo')+'</section>';
+ s+='<div id="trail">'+sp('<div class="row"><h2>'+x.m+'</h2>'+tag(x.g)+'<span class="muted">第 '+r+' 批 · Q'+q+' · '+x.w+'</span></div>',link('查看终稿对照','preset(['+((historyChoice>>1)*2)+','+((historyChoice>>1)*2+1)+'])'),'toolbar')+'</div>';
+ if(x.success&&x.skpass)s+=diffblock(x);
+ else if(x.skpass)s+=details('已通过的骨架，仍缺完整终稿',code(x.skeleton),true);
+ s+='<section><h2>首稿的骨架复核</h2>'+hint(x.frontActual?'首稿即骨架或没有新增引理，沿用当时提交结果。':'保留首稿的主证明、引理名称和签名。辅助证明仅为这项检查暂留占位。')+details('查看首稿骨架　'+pill(x.frontOK?'通过':'未通过',!x.frontOK),(x.frontLog?'<pre class="red">'+escapeText(x.frontLog)+'</pre>':pad('Lean 无诊断。'))+code(x.frontSrc))+'</section>';
+ s+='<section><h2>逐次提交与 Lean 反馈</h2>'+hint('按时间顺序列出。自测可加载增量快照，终稿另行从完整模块复查。耗时受并发与缓存影响。')+x.attempts.map(y=>details('<span class="qnum">0'+y.n+'</span>'+(y.stage==='skeleton'?'骨架':'完整稿')+'　'+pill(y.code?'未通过':'通过',!!y.code)+(x.selected===y.n?'　选用终稿':'')+'　<small>'+y.sec+' 秒</small>',(y.log?'<pre class="red">'+escapeText(y.log)+'</pre>':pad('Lean 无诊断。'))+code(y.text||x.snippet))).join('')+'</section>';
+ return s
+}
+function answers(x){
+ return x.pre.map((z,i)=>'<div class="answers"><b>'+('AB'[i])+' · '+(z[0]?'自报有据':'自报缺信息')+'</b><p>'+escapeText(z[1])+'</p>'+hint('核分 '+x.a1[i][0]+'/1　'+escapeText(x.a1[i][1]))+(z[1]===x.post[i][1]?'':'<p><b>复答</b>　'+escapeText(x.post[i][1])+'</p>'+hint('核分 '+x.a2[i][0]+'/1　'+escapeText(x.a2[i][1])))+'</div>').join('')+pad('读者 '+x.reader.toUpperCase()+'　·　增读 '+x.extra+' 行'+hint('展开的引理　'+(x.opened.map(escapeText).join('，')||'无')))
+}
+function reading(){
+ if(!selected.some(j=>j!==6))selected=[1,3,5];
+ let a=all.map((_,j)=>cond(study,j)),t=D.q[q-1];
+ return '<section><h2>从主证明和引理签名能看懂多少？</h2>'+tbl(['流程','指导文','可见行 / 份','自报有据','初答核分','展开的题次','展开引理数','增读行 / 份','复答核分'],a.map((b,j)=>[...groupHdr(j),mean(b,'visible'),frac(total(b,'enough'),2*b.length),frac(total(b,'grade1'),2*b.length),frac(b.filter(x=>x.opens).length,b.length),total(b,'opens'),mean(b,'extra'),frac(total(b,'grade2'),2*b.length)]),'duo')+hint('两批合计，按通过复查的稿件计。每题两问。匿名读者先交初答，只有自报信息不足时才允许展开。每份答案由对应题目的独立评分者核分。分数反映本组问题的表现，行数是可见材料量。')+'</section>'+casebar(link('核对主证明','view=1;goto(1)'))+'<section><h3>本题的两个预设问题</h3><p>A　'+escapeText(t[1])+'</p><p>B　'+escapeText(t[3])+'</p>'+details('查看参考要点',pad('A　'+escapeText(t[2])+'<br>B　'+escapeText(t[4])))+'<div class="gap">'+toggles()+'</div></section>'+grid(selected.filter(j=>j!==6),answers)
+}
+function votes(z,k){
+ let vals=[G[0],'持平',G[1]].map(g=>z.filter(x=>x[k]===g).length),by={};
+ z.forEach(x=>(by[key(x)+x.m]??=[]).push(x[k]));
+ return [...vals,'<div class="votes">'+vals.map(v=>'<i style="width:'+(100*v/(z.length||1))+'%"></i>').join('')+'</div>',frac(Object.values(by).filter(t=>t[0]===t[1]).length,z.length/2)]
+}
+function pair(){
+ const tableRows=[...M,'合计'].flatMap(m=>{
+  let z=D.pairs.filter(x=>x.m===m||m==='合计');
+  return [['math','数学操作'],['unit','步骤划分']].map(([k,s])=>[m,s,...votes(z,k)])
+ });
+ let b=D.pairs.filter(x=>x.i===q&&x.r===r),j=flow;
+ let render=x=>'<div class="answers">'+sp('<div class="row"><b>'+x.reviewer.toUpperCase()+'</b><span class="muted">L 为 '+D.plan[x.order[0]].guide+'，R 为 '+D.plan[x.order[1]].guide+'</span></div>','<div class="row">数学操作 '+(x.math==='持平'?'持平':tag(x.math))+'　步骤划分 '+(x.unit==='持平'?'持平':tag(x.unit))+'</div>')+'<p>'+escapeText(x.why)+'</p></div>';
+ return '<section><h2>固定流程，哪种指导文的局部推导更清楚？</h2>'+tbl(['流程','维度',G[0]+' 较好','持平',G[1]+' 较好','票数分布','两人同判'],tableRows,'duo')+hint('两批合计。按同题同批配对，每对两名独立模型评阅者，左右互换。数学操作考察关键变换与中间结果的可追踪性，步骤划分考察实质操作的边界和机械计算的紧凑程度。同判包括同判持平。')+'</section>'+casebar(segs(M,flow,'flow=@;draw()'))+'<section>'+sp('<h2>'+M[j]+' · 原始评语</h2>',link('查看两份证明','preset(['+2*j+','+(2*j+1)+'])'))+(b.some(x=>x.m===M[j])?b.filter(x=>x.m===M[j]).map(render).join(''):hint('有版本未完成，未纳入本项配对。'))+'</section>'+grid([2*j,2*j+1],(x,j)=>code(x.decls.at(-1).src))
+}
+function triotab(){
+ let rows=[];
+ for(let g of [...G,'合计']){
+  let b=D.trios.filter(x=>x.g===g||g==='合计');
+  for(let [l,k] of [[1,0],[2,0],[1,2]]){
+   let z=[0,0,0],same={};
+   for(let x of b){let v=Math.sign(x.pos[M[l]]-x.pos[M[k]]);z[1+v]++;(same[key(x)+x.g]??=[]).push(v)}
+   rows.push([g==='合计'?g:tag(g),M[l]+'　与　'+M[k],...z,frac(Object.values(same).filter(v=>v[0]===v[1]).length,b.length/2)])
+  }
+ }
+ let b=D.trios.filter(x=>x.i===q&&x.r===r);
+ function block(x){
+  let legend=x.order.map((w,j)=>'ABC'[j]+' 为 '+D.plan[w].method).join('　');
+  let actual=x.rank.split('>').map(t=>t.split('=').map(k=>D.plan[x.order['ABC'.indexOf(k)]].method).join(' = ')).join(' ＞ ');
+  return '<div class="answers">'+sp('<b>'+x.reviewer.toUpperCase()+'　'+actual+'</b>','<span class="muted">'+legend+'</span>')+'<p>'+escapeText(x.why)+'</p></div>'
+ }
+ return '<section><h2>固定指导文，哪个流程的论证结构更好读？</h2>'+tbl(['指导文','前者　与　后者','前者较好','持平','后者较好','两人同判'],rows)+hint('每次匿名阅读同一指导文下的三份完整代码，按论证结构给出允许并列的排序。表中三行由同一组排序拆出，不能当作三次独立判断。每组三份代码由两人各评一次，展示位置循环替换。')+'</section>'+casebar()+G.map((g,j)=>'<section>'+sp('<div class="row">'+tag(g)+'<h2>三种流程的评语</h2></div>',link('并排看三稿','preset(['+[j,j+2,j+4]+'])'))+(b.some(x=>x.g===g)?b.filter(x=>x.g===g).map(block).join(''):hint('有版本未完成，本题未做三稿比较。'))+'</section>').join('')
+}
+function blind(){return sp('<h2>三种匿名评阅</h2>',segs(['签名盲读','指导文对读','流程三稿排序'],blindTab,'blindTab=@;draw()'),'toolbar')+[reading,pair,triotab][blindTab]()}
+function about(){
+ return '<article class="prose"><h2>这次比较了什么</h2><p>在同一批长证明里，换指导文与换流程各会改变什么？六个组合各运行两批。每个组合每批使用一个无前序对话的独立模型上下文，负责原来的八题，共 12 个生成上下文和 96 个计划题次。所有稿件重新生成，第一轮的重构稿不计入本轮。未开展跨题的引理治理。</p>'+
+ '<h3>两种指导原文</h3>'+G.map((g,j)=>'<div class="gap">'+tag(g)+'</div><pre>'+escapeText(D.prompts[j])+'</pre>').join('')+
+ '<h3>三种流程</h3><p><b>Direct</b> 拿到目标原稿和项目源码，直接重构，不指定书写顺序。<br><b>Skeleton-first</b> 同样可见原稿。提交主证明时，所有新增引理只给签名，证明暂用 <code>by sorry</code>，只在骨架阶段关闭这项警告。主证明通过后才补证，允许后续改动。没有新增引理可以直接提交完整稿。<br><b>Regenerate</b> 八个目标的证明体从项目副本中全部移除，提供定理声明、上下文和其他现有证明，从头生成，不规定书写顺序。其他题的声明依旧可用，原文档可能包含数学线索。</p>'+
+ '<p>其余约束相同。每题单独放回未修改的原模块，保持目标签名、名称、可见性和文档。只允许在目标前增加私有辅助引理。每题最多 6 次自测，含骨架检查，提交顺序自定。不同题之间可共享同一上下文的经验。材料隔离依靠独立上下文、脱敏副本和读取范围约束，同一工作区并非物理隔离。两批没有共享随机种子。各组合实际指令如下。</p>'+
+ all.map(([m,g],j)=>details(m+' · '+g,code(D.rules[j]))).join('')+
+ '<h3>验证与例外</h3><p>使用项目锁定的 Lean 4.36.0、mathlib、PaperLib 和 TauCeti，沿用原 lakefile 的检查和 linter 选项。自测可使用未改前缀的增量快照。终稿复查单独从完整模块运行，拒绝警告、占位与越界公理。逐声明公理限于 propext、Classical.choice 和 Quot.sound。终稿按题独立验证，未合并为整篇论文的单一新版本。</p>'+
+ '<p>第一批 Skeleton-first · B″C 的第 4 题骨架遗漏了目标的 private，首次骨架 Lean 通过，最终完整稿已恢复。保留这次骨架提交，并从发现起在提交前自动核对签名文本。纯格式预检不提供 Lean 反馈，不计次数。稳定性比较仅针对主证明体和新增引理接口。</p>'+
+ '<h3>统计口径</h3><p>主证明行数只计原目标证明体，去除注释、空行与声明签名。全部字符包含各声明的签名与证明，按 Unicode 码点计。最长单条证明取主证明及所有新增引理的行数最大值。依赖来自 Lean 常量引用和源码显式调用，深度从主定理起算，只统计本题新增引理。calc 由语法节点识别，每个有证明的关系式计一步。</p>'+
+ '<p>检查量在单独的插桩模块中关闭异步 elaboration 后，按各声明的 IO.getNumHeartbeats 前后差计量，含签名和证明，不含导入、失败稿、骨架提交与审计。M 为百万原始 heartbeats。它衡量 Lean 终稿检查工作量。未取得模型推理 token 数据，提交次数也不能直接换算推理成本。</p>'+
+ '<h3>匿名评阅与解释边界</h3><p>沿用第一轮预设的 16 问。12 名匿名模型读者每题最多只看到一个版本，先交初答，按需展开再答。4 名独立模型评分者各评两个题号的乱序匿名答案，复答未改的内容沿用初答得分。每份答案只由其中一位评分。</p>'+
+ '<p>另外 12 个上下文完成同流程的指导文成对对读，8 个上下文完成同指导文的流程三稿排序。评阅者只看去注释完整证明，没有版本名和提示词，代码风格和语法仍然可见。两次评阅在题内交换或轮换位置。相同题目、上下文与排序派生的判断存在相关性。判断只适用于这八题的模型评阅，不能推出人类阅读偏好或任一因素的独立因果作用。</p>'+
+ '<h3>来源和授权</h3><p><a href="'+D.base+'" target="_blank" rel="noopener">Google DeepMind · 固定源码</a>　源项目采用 Apache-2.0。实验基于其 Lean 形式化改编，原论文 <a href="https://arxiv.org/abs/2602.10589" target="_blank" rel="noopener">Block encoding of sparse matrices with a periodic diagonal structure</a> 采用 CC BY 4.0。署名及许可证见仓库中的项目说明。未表示原作者背书。</p><p>本页自带实验数据，可离线打开。复核方法见仓库中的项目说明。</p></article>'
+}
+function hash(){return '#'+routes[tab]+'-'+q+'-'+r+'-'+(tab===3?blindTab:tab===2?historyChoice:tab===1?selected.join(''):filter)+'-'+(tab===3?flow:view)}
+function applyRoute(){
+ let [k,i,b,m,f]=location.hash.slice(1).split('-');
+ tab=Math.max(0,routes.indexOf(k));
+ if(+i>=1&&+i<=8&&Number.isInteger(+i))q=+i;
+ if(+b===1||+b===2)r=+b;
+ if(tab===3){if(/^[012]$/.test(m))blindTab=+m;if(/^[012]$/.test(f))flow=+f}
+ if(tab===2&&/^[0-5]$/.test(m))historyChoice=+m;
+ if(tab===1){if(/^[0-6]{1,7}$/.test(m))selected=[...new Set([...m].map(Number))];if(/^[0-3]$/.test(f))view=+f}
+ if(tab===0&&/^[012]$/.test(m))filter=+m;
+ draw()
+}
+function draw(){
+ $('nav').innerHTML=kinds.map((s,i)=>btn(s,'goto('+i+')',i===tab?'active':'')).join('');
+ $('app').innerHTML=[summary,compare,stages,blind,about][tab]();
+ if(hash()!==location.hash)try{history.replaceState(null,'',location.pathname+location.search+hash())}catch(e){}
+}
+if(typeof window!=='undefined')window.addEventListener('hashchange',()=>{applyRoute();scrollTo(0,0)});
+applyRoute()
+
+</script></body></html>

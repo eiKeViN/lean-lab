@@ -1,0 +1,1500 @@
+{
+  "hist": [
+    {
+      "w": "v29",
+      "i": 3,
+      "sha": "c2398d6ac73229d0eb573924465e465f76f28bdbedc12042aab6d52cd1c7a1f0",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "3C",
+          "code": "H",
+          "decl": "hadamard_mix",
+          "why": "引理结论写明两个 Hadamard 元素乘积加权后，辅助位相同时取和的一半，不同时取差的一半。"
+        },
+        {
+          "who": "s0b",
+          "q": "3A",
+          "code": "H",
+          "decl": "hadamard_mix",
+          "why": "结论对任意 x、y 给出两项加权和，a=b 时为 (x+y)/2，否则为 (x−y)/2。"
+        }
+      ],
+      "agree": 1,
+      "loc": "H",
+      "where": "hadamard_mix",
+      "H": 1
+    },
+    {
+      "w": "v29",
+      "i": 5,
+      "sha": "7b3e30bd620b9a46b7332eded7f9e96677be0eac2e3c38fad78240c5b7b56d73",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "5A",
+          "code": "H",
+          "decl": "cfc_inverse_error",
+          "why": "引理以谱上的 |f x − δ/x| ≤ ε 为假设，结论直接给出 cfc f B 与缩放逆之差的算子范数上界 ε。"
+        },
+        {
+          "who": "s0b",
+          "q": "5B",
+          "code": "H",
+          "decl": "cfc_inverse_error",
+          "why": "引理以谱上逐点误差界 hf 为假设，结论直接给出 cfc f B 与缩放逆矩阵之差的算子范数界。"
+        }
+      ],
+      "agree": 1,
+      "loc": "H",
+      "where": "cfc_inverse_error",
+      "H": 1
+    },
+    {
+      "w": "v29",
+      "i": 6,
+      "sha": "f41572c0a53f1dbf07f48d4587fc0845eb0717807a379dfecfdb6f64cc79076c",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "6C",
+          "code": "F",
+          "decl": "fourierTruncBranches_targets",
+          "why": "引理结论只给出各分支编码及加权总和，逐个编号的常数、余弦、正弦和越界贡献在证明内的 hbranch 中给出。"
+        },
+        {
+          "who": "s0b",
+          "q": "6B",
+          "code": "F",
+          "decl": "fourierTruncBranches_targets",
+          "why": "引理结论给出逐项编码与加权总和，单个编号对应的常数、余弦、正弦或零贡献在证明体的 hbranch 中确定。"
+        }
+      ],
+      "agree": 1,
+      "loc": "F",
+      "where": "fourierTruncBranches_targets",
+      "H": 0
+    },
+    {
+      "w": "v29",
+      "i": 7,
+      "sha": "1505e7f76722f39c971804f946a87e693ec0d4dfc07777e1e721023b353b5341",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "7B",
+          "code": "H",
+          "decl": "adrReactionEuler_nonneg",
+          "why": "引理结论是欧拉矩阵逐项非负，证明对角项用余弦上界和 CFL 条件，非对角项用权重非负或零。"
+        },
+        {
+          "who": "s0b",
+          "q": "7C",
+          "code": "H",
+          "decl": "adrReactionEuler_nonneg",
+          "why": "引理结论是任意 i、j 处欧拉矩阵元素非负，分别用余弦上界和相邻项权重处理各分支。"
+        }
+      ],
+      "agree": 1,
+      "loc": "H",
+      "where": "adrReactionEuler_nonneg",
+      "H": 1
+    },
+    {
+      "w": "v29",
+      "i": 8,
+      "sha": "f4e40361a86f045f2b987e7b4420667a512d3de4810b95d3d7df3765330c534c",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "8B",
+          "code": "M",
+          "decl": "gqsp_poly_natDegree_ge",
+          "why": "主定理用两次 congr_fun 从 hP 取出 (k,k) 元得 hk，再用 simpa 化为标量求值等于余弦。"
+        },
+        {
+          "who": "s0b",
+          "q": "8C",
+          "code": "M",
+          "decl": "gqsp_poly_natDegree_ge",
+          "why": "主定理用两次 congr_fun 取 hP 的第 (k,k) 项得到 hk，再用 simpa 化成逐点标量等式。"
+        }
+      ],
+      "agree": 1,
+      "loc": "M",
+      "where": "gqsp_poly_natDegree_ge",
+      "H": 0
+    },
+    {
+      "w": "u84",
+      "i": 3,
+      "sha": "d95d07b3d2cf93891deb0d257a9f86d0eb42b063d9f68302c350efc15a1e6c2b",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "3A",
+          "code": "H",
+          "decl": "hadamard_block_coefficients",
+          "why": "引理结论将两项权重之和按 a = b 分成 (x+y)/2 与 (x−y)/2，主定理的 calc 末步直接引用。"
+        },
+        {
+          "who": "s0b",
+          "q": "3C",
+          "code": "H",
+          "decl": "hadamard_block_coefficients",
+          "why": "引理结论按 a=b 给出 1/2 倍的和或差，主定理先展开投影夹乘，最后调用该引理。"
+        }
+      ],
+      "agree": 1,
+      "loc": "H",
+      "where": "hadamard_block_coefficients",
+      "H": 1
+    },
+    {
+      "w": "u84",
+      "i": 5,
+      "sha": "e72c183605ccdc9e2ecb175bba95621f4d73c25238acc0e2adc5b49a2d5ffbb3",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "5D",
+          "code": "C",
+          "decl": "ellipticFDMat_qsvt_inv_approx",
+          "why": "herr 中的 calc 先得到 N 上误差函数的 cfc 范数，末步用 happrox x (hs hx) 推出范数不超过 ε。"
+        },
+        {
+          "who": "s0b",
+          "q": "5A",
+          "code": "C",
+          "decl": "ellipticFDMat_qsvt_inv_approx",
+          "why": "主定理的 herr 内用 calc 将误差改写为差函数的 cfc 范数，再由 happrox 和谱包含关系推出上界。"
+        }
+      ],
+      "agree": 1,
+      "loc": "C",
+      "where": "ellipticFDMat_qsvt_inv_approx",
+      "H": 0
+    },
+    {
+      "w": "u84",
+      "i": 6,
+      "sha": "75fa108f3f3df4f712839ce911af6fb04ec27b7ec541f64dd65c3b9b85005bf5",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "6B",
+          "code": "M",
+          "decl": "fourierTruncCircuit_isBlockEncoding",
+          "why": "主定理内的 hbranch 依次按零号、范围与奇偶分支证明编码和各项贡献，后面的 calc 只用于求和。"
+        },
+        {
+          "who": "s0b",
+          "q": "6A",
+          "code": "M",
+          "decl": "fourierTruncCircuit_isBlockEncoding",
+          "why": "主定理的 hbranch 按零号、有效编号的奇偶和越界分支证明编码及逐项贡献，hsum 的 calc 仅使用所得结论。"
+        }
+      ],
+      "agree": 1,
+      "loc": "M",
+      "where": "fourierTruncCircuit_isBlockEncoding",
+      "H": 0
+    },
+    {
+      "w": "u84",
+      "i": 7,
+      "sha": "539e9440f77bc33a7abe9bb4a763e45bf9e469613d15f8275cf89a66a16789d4",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "7C",
+          "code": "M",
+          "decl": "adrReactionEuler_cfl_linfty_contraction",
+          "why": "主定理应用行收缩引理后的首个子目标按 i = j 分情况证明元素非负，另一子目标中的 calc 只估计行和。"
+        },
+        {
+          "who": "s0b",
+          "q": "7D",
+          "code": "M",
+          "decl": "adrReactionEuler_cfl_linfty_contraction",
+          "why": "主定理首个子目标按 i=j 证明对角与非对角项非负，后一子目标的 calc 只估计行和。"
+        }
+      ],
+      "agree": 1,
+      "loc": "M",
+      "where": "adrReactionEuler_cfl_linfty_contraction",
+      "H": 0
+    },
+    {
+      "w": "u84",
+      "i": 8,
+      "sha": "9a985c5685edf091673c2fe32b4c137dea5957b78f27553b4800fc97351627c1",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "8C",
+          "code": "C",
+          "decl": "gqsp_poly_natDegree_ge",
+          "why": "主定理 calc 后两步把 P.eval 识别为矩阵多项式的 (k,k) 元，并由 hP 化为该点余弦。"
+        },
+        {
+          "who": "s0b",
+          "q": "8D",
+          "code": "C",
+          "decl": "gqsp_poly_natDegree_ge",
+          "why": "主定理的 calc 后两步把标量求值写成矩阵对角元，随后用 hP 改写并算出该点余弦。"
+        }
+      ],
+      "agree": 1,
+      "loc": "C",
+      "where": "gqsp_poly_natDegree_ge",
+      "H": 0
+    },
+    {
+      "w": "t60",
+      "i": 3,
+      "sha": "ac4887cabaee40b92e20d054d4951315256b654441894aa5f57b79b47a400104",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "3B",
+          "code": "H",
+          "decl": "hadamard_weighted_sum",
+          "why": "引理直接给出任意 x、y 的加权和，首项系数为 1/2，次项系数随 a、b 是否相等取正负。"
+        },
+        {
+          "who": "s0b",
+          "q": "3D",
+          "code": "H",
+          "decl": "hadamard_weighted_sum",
+          "why": "引理结论中第一项权重为 1/2，第二项在 a=b 时为 1/2，否则为 −1/2。"
+        }
+      ],
+      "agree": 1,
+      "loc": "H",
+      "where": "hadamard_weighted_sum",
+      "H": 1
+    },
+    {
+      "w": "t60",
+      "i": 5,
+      "sha": "c7d7463526f6efab34d16e91e34a716aedd2e1cba5bd29d6964dbe675c9dbe08",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "5B",
+          "code": "H",
+          "decl": "spectral_inverse_error",
+          "why": "引理将区间上的标量误差界和谱包含关系合用，结论是 cfc f B 与缩放逆的算子范数误差界。"
+        },
+        {
+          "who": "s0b",
+          "q": "5C",
+          "code": "H",
+          "decl": "spectral_inverse_error",
+          "why": "引理结论在谱被区间包含时给出 cfc 与缩放逆的算子范数误差界，标量误差由 happrox 提供。"
+        }
+      ],
+      "agree": 1,
+      "loc": "H",
+      "where": "spectral_inverse_error",
+      "H": 1
+    },
+    {
+      "w": "t60",
+      "i": 6,
+      "sha": "7ddcfe04fc753e7a365304ae154018207165d38d9c0d61c3598615773e779133",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "6A",
+          "code": "H",
+          "decl": "fourier_branch_term",
+          "why": "引理对任意 j 给出编码目标 B，且在结论中分常数、余弦、正弦、越界零项写出加权贡献。"
+        },
+        {
+          "who": "s0b",
+          "q": "6D",
+          "code": "H",
+          "decl": "fourier_branch_term",
+          "why": "引理对任意 j 同时陈述分支编码和加权贡献，按零号、范围与奇偶列出常数、余弦、正弦、零四种情况。"
+        }
+      ],
+      "agree": 1,
+      "loc": "H",
+      "where": "fourier_branch_term",
+      "H": 1
+    },
+    {
+      "w": "t60",
+      "i": 7,
+      "sha": "b310a234df7fdd2b76f127588bbeb885ae35f42f300e68f921da322f1f6317ff",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "7A",
+          "code": "H",
+          "decl": "reaction_euler_entry_nonneg",
+          "why": "引理直接断言任意 i、j 的欧拉矩阵元素非负，证明用 split_ifs 分出对角、相邻及其余项。"
+        },
+        {
+          "who": "s0b",
+          "q": "7B",
+          "code": "H",
+          "decl": "reaction_euler_entry_nonneg",
+          "why": "引理结论逐项断言欧拉矩阵的第 i 行第 j 列非负，证明中 split_ifs 分开对角、相邻及其余项。"
+        }
+      ],
+      "agree": 1,
+      "loc": "H",
+      "where": "reaction_euler_entry_nonneg",
+      "H": 1
+    },
+    {
+      "w": "t60",
+      "i": 8,
+      "sha": "7ca85dba8df2ccf7a01dfe2e7f80bddbc96418d2c1b99adafaea958ad52a49fd",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "8D",
+          "code": "H",
+          "decl": "phase_polynomial_on_grid",
+          "why": "引理以矩阵多项式等式为假设，结论对任意频率 ω、ν 及网格编号 k 直接给出标量求值与余弦的等式。"
+        },
+        {
+          "who": "s0b",
+          "q": "8A",
+          "code": "H",
+          "decl": "phase_polynomial_on_grid",
+          "why": "引理以矩阵多项式等式为假设，结论对任意频率和网格编号 k 给出相位点的多项式求值等于余弦。"
+        }
+      ],
+      "agree": 1,
+      "loc": "H",
+      "where": "phase_polynomial_on_grid",
+      "H": 1
+    },
+    {
+      "w": "w13",
+      "i": 3,
+      "sha": "f59bbf846c47455f701b71fe0d0668988109200c89ed341860306b8a0d8313b3",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "3D",
+          "code": "H",
+          "decl": "hadamard_block_coefficients",
+          "why": "引理签名直接给出 a = b 时的半和与 a ≠ b 时的半差，主定理的 calc 最后调用它。"
+        },
+        {
+          "who": "s0b",
+          "q": "3B",
+          "code": "H",
+          "decl": "hadamard_block_coefficients",
+          "why": "引理结论直接将两项 Hadamard 乘积加权和化成半和或半差，主定理的 calc 末步调用它。"
+        }
+      ],
+      "agree": 1,
+      "loc": "H",
+      "where": "hadamard_block_coefficients",
+      "H": 1
+    },
+    {
+      "w": "w13",
+      "i": 5,
+      "sha": "955aa1da5708679f03255b793851548353e6cf5fcd2e2db6b3b1958fc723ceb2",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "5C",
+          "code": "C",
+          "decl": "ellipticFDMat_qsvt_inv_approx",
+          "why": "局部 herr 的 calc 先改写成误差函数的 cfc 范数，再用 l2_opNorm_cfc_le 和谱上界完成估计。"
+        },
+        {
+          "who": "s0b",
+          "q": "5D",
+          "code": "C",
+          "decl": "ellipticFDMat_qsvt_inv_approx",
+          "why": "主定理的 herr 内用 calc 改写为差函数的 cfc 范数，末步将 happrox 限于谱上并用 l2_opNorm_cfc_le。"
+        }
+      ],
+      "agree": 1,
+      "loc": "C",
+      "where": "ellipticFDMat_qsvt_inv_approx",
+      "H": 0
+    },
+    {
+      "w": "w13",
+      "i": 6,
+      "sha": "e5a4160805f1c7e1e6a1cca36c4a34c7f4a5465f9f51a7f05c84f57dad0ef6da",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "6D",
+          "code": "M",
+          "decl": "fourierTruncCircuit_isBlockEncoding",
+          "why": "主定理的 hbranch 用 h₀、hK、he 分情况证明编码目标与加权贡献，hsum 中的 calc 才将它们相加。"
+        },
+        {
+          "who": "s0b",
+          "q": "6C",
+          "code": "M",
+          "decl": "fourierTruncCircuit_isBlockEncoding",
+          "why": "主定理的 hbranch 逐类构造编码并证明加权贡献为 u、f、g 或零，后面的 calc 用 hcoeff 求和。"
+        }
+      ],
+      "agree": 1,
+      "loc": "M",
+      "where": "fourierTruncCircuit_isBlockEncoding",
+      "H": 0
+    },
+    {
+      "w": "w13",
+      "i": 7,
+      "sha": "26578f8b1c44574929a415ca17e024093f5de6506e71b7255e212cd34602f3bd",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "7D",
+          "code": "M",
+          "decl": "adrReactionEuler_cfl_linfty_contraction",
+          "why": "主定理首个子目标用 by_cases hij 区分对角与非对角，分别由 CFL 条件和 hm、hp 或零得非负。"
+        },
+        {
+          "who": "s0b",
+          "q": "7A",
+          "code": "M",
+          "decl": "adrReactionEuler_cfl_linfty_contraction",
+          "why": "主定理应用行界引理后的首个子目标按 i=j 分支，用 CFL 条件和余弦界证明对角非负，非对角用 hm、hp 或零。"
+        }
+      ],
+      "agree": 1,
+      "loc": "M",
+      "where": "adrReactionEuler_cfl_linfty_contraction",
+      "H": 0
+    },
+    {
+      "w": "w13",
+      "i": 8,
+      "sha": "089038132db904dd53d0aff468ecae19a2cdc7f772922eff1b544b4919a6fd5e",
+      "locate": [
+        {
+          "who": "s0a",
+          "q": "8A",
+          "code": "C",
+          "decl": "gqsp_poly_natDegree_ge",
+          "why": "主定理改写 Laurent 和后，calc 将标量求值换成矩阵的 (k,k) 元，再用 hP 和余弦对角公式得到逐点约束。"
+        },
+        {
+          "who": "s0b",
+          "q": "8B",
+          "code": "C",
+          "decl": "gqsp_poly_natDegree_ge",
+          "why": "主定理的 calc 将标量求值写成矩阵多项式的第 (k,k) 项，再用 hP 和余弦对角元公式得到等式。"
+        }
+      ],
+      "agree": 1,
+      "loc": "C",
+      "where": "gqsp_poly_natDegree_ge",
+      "H": 0
+    }
+  ],
+  "reviews": [
+    {
+      "who": "j1a",
+      "i": 3,
+      "r": 1,
+      "order": [
+        "k58",
+        "m27",
+        "d62",
+        "a93"
+      ],
+      "why": "A把分块识别、夹乘公式、系数计算逐步接上，主证明直接写出两项和。D在主证明核对分块，C用左右乘引理把双和压成单和，也很清楚。B的张量积展开与投影化简连在一起，须自己还原两项和。局部A、D明确投影贡献，C明确非对角项为何消失。",
+      "global": {
+        "B″C": 0,
+        "B″L": 1,
+        "B″LC": 1,
+        "B″": 2
+      },
+      "globalRaw": "A>C=D>B",
+      "local": {
+        "B″C": 0,
+        "B″L": 0,
+        "B″LC": 0,
+        "B″": 1
+      },
+      "localRaw": "A=C=D>B"
+    },
+    {
+      "who": "j1a",
+      "i": 5,
+      "r": 1,
+      "order": [
+        "m27",
+        "a93",
+        "k58",
+        "d62"
+      ],
+      "why": "A、D把正区间上的逼近直接提升为算子误差，主证明只需接上电路和后选择。B、C把谱非零及ε非负留在主证明。局部C明确写出函数差的范数和误差矩阵作用于向量的两步界。A直接用逆元恒等式，B逐谱点消去倒数，均易追踪。D须先辨认cfcUnits的逆元再做多次改写。",
+      "global": {
+        "B″": 0,
+        "B″L": 0,
+        "B″LC": 1,
+        "B″C": 1
+      },
+      "globalRaw": "A=D>B=C",
+      "local": {
+        "B″C": 0,
+        "B″": 1,
+        "B″LC": 1,
+        "B″L": 2
+      },
+      "localRaw": "C>A=B>D"
+    },
+    {
+      "who": "j1a",
+      "i": 6,
+      "r": 1,
+      "order": [
+        "m27",
+        "a93",
+        "k58",
+        "d62"
+      ],
+      "why": "A、B以加权分解直接衔接LCU，C把单支贡献与配对求和在主证明中接起来，同样突出思路。D在收束时重复展开两个频率公式。局部B用F串起单支、总和及谐波和，最易跟踪。A靠改写衔接总和，C逐项列出较多下标算术，D分支紧凑但合并时需对照长式。",
+      "global": {
+        "B″": 0,
+        "B″LC": 0,
+        "B″C": 0,
+        "B″L": 1
+      },
+      "globalRaw": "A=B=C>D",
+      "local": {
+        "B″LC": 0,
+        "B″": 1,
+        "B″C": 1,
+        "B″L": 1
+      },
+      "localRaw": "B>A=C=D"
+    },
+    {
+      "who": "j1a",
+      "i": 7,
+      "r": 1,
+      "order": [
+        "d62",
+        "a93",
+        "m27",
+        "k58"
+      ],
+      "why": "A、C的通用引理直接给出上确界控制，主证明集中验证非负性和行和。B、D采用任意上界，主证明还要代入上确界并验证条件。局部B、D列出提取公因子后的行和乘积，明确对角项用到的CFL条件和两侧权重。A的行和展开较繁，C由自动匹配选取权重。",
+      "global": {
+        "B″L": 0,
+        "B″": 0,
+        "B″LC": 1,
+        "B″C": 1
+      },
+      "globalRaw": "A=C>B=D",
+      "local": {
+        "B″LC": 0,
+        "B″C": 0,
+        "B″L": 1,
+        "B″": 1
+      },
+      "localRaw": "B=D>A=C"
+    },
+    {
+      "who": "j1a",
+      "i": 8,
+      "r": 1,
+      "order": [
+        "d62",
+        "a93",
+        "m27",
+        "k58"
+      ],
+      "why": "A用两个引理分别给出洛朗展开与相位点求值，主证明直接把两者接到次数下界。其余三版在主证明内取对角元。局部A用单射一次处理补零且求值式明确，B分步去负次项并直接取(k,k)元，D列出相位点中间式。C的补零同样紧凑，但求值式隐在两次函数取值和化简中。",
+      "global": {
+        "B″L": 0,
+        "B″LC": 1,
+        "B″": 1,
+        "B″C": 1
+      },
+      "globalRaw": "A>B=C=D",
+      "local": {
+        "B″L": 0,
+        "B″LC": 0,
+        "B″C": 0,
+        "B″": 1
+      },
+      "localRaw": "A=B=D>C"
+    },
+    {
+      "who": "j1b",
+      "i": 3,
+      "r": 1,
+      "order": [
+        "a93",
+        "k58",
+        "m27",
+        "d62"
+      ],
+      "why": "B把分块识别、夹乘和系数化简分开，主证明直接展示两项加权和。A在主证明识别控制门，D从左右乘求和式消去非对角项，两条路线都连贯。局部看，A的投影公式、B的加权和与D的单项消去都好跟踪。C把张量展开留在主证明，从单个投影到两项系数要自行还原。",
+      "global": {
+        "B″C": 0,
+        "B″LC": 1,
+        "B″L": 1,
+        "B″": 2
+      },
+      "globalRaw": "B>A=D>C",
+      "local": {
+        "B″LC": 0,
+        "B″C": 0,
+        "B″L": 0,
+        "B″": 1
+      },
+      "localRaw": "A=B=D>C"
+    },
+    {
+      "who": "j1b",
+      "i": 5,
+      "r": 1,
+      "order": [
+        "k58",
+        "d62",
+        "m27",
+        "a93"
+      ],
+      "why": "B、C把区间逼近到算子误差的推导独立出来，D先用谱上误差引理，再把酉性留到验证块编码时，主线同样清楚。A把谱条件和函数演算细节留在主证明，但逐项展示误差等式。A、D显式验右逆，C从可逆性转到矩阵逆，均易追踪。B要从cfcUnits的字段和类型改写读出逆元等式。",
+      "global": {
+        "B″L": 0,
+        "B″": 0,
+        "B″LC": 0,
+        "B″C": 1
+      },
+      "globalRaw": "B=C=D>A",
+      "local": {
+        "B″C": 0,
+        "B″": 0,
+        "B″LC": 0,
+        "B″L": 1
+      },
+      "localRaw": "A=C=D>B"
+    },
+    {
+      "who": "j1b",
+      "i": 6,
+      "r": 1,
+      "order": [
+        "d62",
+        "m27",
+        "a93",
+        "k58"
+      ],
+      "why": "B、C把分支编码和加权和合成可直接套用LCU的分解，D在主证明用命名的谐波项串起同一过程。A在套用配对引理时重写两遍频率式，遮住了配对关系。局部看，B明确标出每支系数和频率，C用F贯穿分支与求和。A需从占位符回推参数，D展开了多处重复的奇偶和界限计算。",
+      "global": {
+        "B″": 0,
+        "B″LC": 0,
+        "B″C": 0,
+        "B″L": 1
+      },
+      "globalRaw": "B=C=D>A",
+      "local": {
+        "B″": 0,
+        "B″LC": 0,
+        "B″L": 1,
+        "B″C": 1
+      },
+      "localRaw": "B=C>A=D"
+    },
+    {
+      "who": "j1b",
+      "i": 7,
+      "r": 1,
+      "order": [
+        "a93",
+        "m27",
+        "k58",
+        "d62"
+      ],
+      "why": "B、D分别按单行和全矩阵直接给出上确界估计，主证明只需核实非负与行和。A、C使用任意上界，还要在主证明衔接上确界。局部看，C、D先分对角与非对角，再逐一对应两侧权重。A把几类条目一并拆开，B靠自动选取假设完成权重匹配，分支依据稍隐。",
+      "global": {
+        "B″": 0,
+        "B″L": 0,
+        "B″LC": 1,
+        "B″C": 1
+      },
+      "globalRaw": "B=D>A=C",
+      "local": {
+        "B″C": 0,
+        "B″L": 0,
+        "B″LC": 1,
+        "B″": 1
+      },
+      "localRaw": "C=D>A=B"
+    },
+    {
+      "who": "j1b",
+      "i": 8,
+      "r": 1,
+      "order": [
+        "a93",
+        "m27",
+        "k58",
+        "d62"
+      ],
+      "why": "D将洛朗展开与对角取值得到的标量等式直接串接。A、B以展开的存在性衔接下界，C显式给出补零系数，三者都在主证明化简对角元。局部看，A先删负指标再换元，B、C、D用单射处理补零，都清楚。C、D还明确写出相位点的多项式取值，A、B需从改写推知。",
+      "global": {
+        "B″L": 0,
+        "B″LC": 1,
+        "B″": 1,
+        "B″C": 1
+      },
+      "globalRaw": "D>A=B=C",
+      "local": {
+        "B″C": 0,
+        "B″L": 0,
+        "B″LC": 1,
+        "B″": 1
+      },
+      "localRaw": "C=D>A=B"
+    },
+    {
+      "who": "j2a",
+      "i": 3,
+      "r": 2,
+      "order": [
+        "p20",
+        "h97",
+        "x41",
+        "n16"
+      ],
+      "why": "A把识别受控门、得到两块加权和、化为半和或半差串成主线。B、C、D按单个投影展开，需合看两项。局部上A写出中间和，B分步代入权重，D直接套用加权对公式，C把分块、投影和代系数并在一次改写中，较难跟踪。",
+      "global": {
+        "B″LC": 0,
+        "B″L": 1,
+        "B″": 1,
+        "B″C": 1
+      },
+      "globalRaw": "A>B=C=D",
+      "local": {
+        "B″LC": 0,
+        "B″L": 0,
+        "B″C": 0,
+        "B″": 1
+      },
+      "localRaw": "A=B=D>C"
+    },
+    {
+      "who": "j2a",
+      "i": 5,
+      "r": 2,
+      "order": [
+        "h97",
+        "p20",
+        "x41",
+        "n16"
+      ],
+      "why": "C把三项结论归结为酉性和块误差，A、B也独立处理谱误差，但在主证明中组装结论。D把酉性论证分置在谱估计两侧。局部上D明示左逆、缩放与误差函数的范数，A列出乘积为一，B直接用可逆元，C把消去缩放和谱上相消嵌在求逆步骤中，稍难跟踪。",
+      "global": {
+        "B″": 0,
+        "B″L": 1,
+        "B″LC": 1,
+        "B″C": 2
+      },
+      "globalRaw": "C>A=B>D",
+      "local": {
+        "B″C": 0,
+        "B″L": 1,
+        "B″LC": 1,
+        "B″": 2
+      },
+      "localRaw": "D>A=B>C"
+    },
+    {
+      "who": "j2a",
+      "i": 6,
+      "r": 2,
+      "order": [
+        "h97",
+        "x41",
+        "p20",
+        "n16"
+      ],
+      "why": "C在主证明中写出常数项加余弦、正弦配对和，直观衔接加权分支与傅里叶对角阵。A、B由逐项公式套求和引理，D反向把目标化成逐支验证，衔接也自然。局部上A、B、C分别标明奇偶两项的取值，D合并处理两组界、余数和商，较难逐项核对。",
+      "global": {
+        "B″LC": 0,
+        "B″L": 1,
+        "B″": 1,
+        "B″C": 1
+      },
+      "globalRaw": "C>A=B=D",
+      "local": {
+        "B″L": 0,
+        "B″": 0,
+        "B″LC": 0,
+        "B″C": 1
+      },
+      "localRaw": "A=B=C>D"
+    },
+    {
+      "who": "j2a",
+      "i": 7,
+      "r": 2,
+      "order": [
+        "n16",
+        "p20",
+        "h97",
+        "x41"
+      ],
+      "why": "四版都以元素非负和行和不超过一推出上确界估计。B对整矩阵陈述判据，其余逐行使用，论证同样直接。A先说明三对角外为零，其余在化简行和时补证。非对角元用条件式非负或按位置分支，权重与余弦界均易追踪。",
+      "global": {
+        "B″C": 0,
+        "B″LC": 0,
+        "B″L": 0,
+        "B″": 0
+      },
+      "globalRaw": "A=B=C=D",
+      "local": {
+        "B″C": 0,
+        "B″LC": 0,
+        "B″L": 0,
+        "B″": 0
+      },
+      "localRaw": "A=B=C=D"
+    },
+    {
+      "who": "j2a",
+      "i": 8,
+      "r": 2,
+      "order": [
+        "x41",
+        "h97",
+        "n16",
+        "p20"
+      ],
+      "why": "B用引理陈述相位处的求值等于余弦，D在主证明中写出经矩阵对角元的等式链，均清楚连接洛朗展开与次数下界。A、C取对角元后直接化简，标量求值关系隐在目标中。局部上B、D还直接复用自然数嵌入的单射性，A、C另作转换证明。",
+      "global": {
+        "B″L": 0,
+        "B″LC": 0,
+        "B″": 1,
+        "B″C": 1
+      },
+      "globalRaw": "B=D>A=C",
+      "local": {
+        "B″L": 0,
+        "B″LC": 0,
+        "B″": 1,
+        "B″C": 1
+      },
+      "localRaw": "B=D>A=C"
+    },
+    {
+      "who": "j2b",
+      "i": 3,
+      "r": 2,
+      "order": [
+        "h97",
+        "x41",
+        "n16",
+        "p20"
+      ],
+      "why": "D把一般控制门夹乘化为两项加权和，再代入Hadamard，主线最清楚。C也单列加权和公式，A、B只列两系数，和差留到主证明。局部前三者都直接用四个块等式，D虽显式写出加权和，却在四种取值上逐一展开条件判断。",
+      "global": {
+        "B″LC": 0,
+        "B″C": 1,
+        "B″L": 2,
+        "B″": 2
+      },
+      "globalRaw": "D>C>A=B",
+      "local": {
+        "B″L": 0,
+        "B″": 0,
+        "B″C": 0,
+        "B″LC": 1
+      },
+      "localRaw": "A=B=C>D"
+    },
+    {
+      "who": "j2b",
+      "i": 5,
+      "r": 2,
+      "order": [
+        "n16",
+        "h97",
+        "p20",
+        "x41"
+      ],
+      "why": "D由酉性与块误差统一推出三个结论。B、C也独立给出谱逼近到范数界的引理，A在主证明中穿插谱估计和电路酉性。局部A、B明确写出倒数乘积为一，C用cfcUnits直接取得，D则将缩放、乘积及常函数等式串在左逆证明里，需自行还原中间式。",
+      "global": {
+        "B″": 0,
+        "B″L": 1,
+        "B″LC": 1,
+        "B″C": 2
+      },
+      "globalRaw": "D>B=C>A",
+      "local": {
+        "B″C": 0,
+        "B″L": 0,
+        "B″LC": 0,
+        "B″": 1
+      },
+      "localRaw": "A=B=C>D"
+    },
+    {
+      "who": "j2b",
+      "i": 6,
+      "r": 2,
+      "order": [
+        "x41",
+        "p20",
+        "n16",
+        "h97"
+      ],
+      "why": "B显列加权和到常数项与各频率的正余弦之和的等式，D让求和引理直接接收分支等式，A需先在求和号下逐项改写。C抽取一般LCU组合，主证明仍要逐支检查下标。局部A、B、D分列奇偶位对应的两式，C把两组界、余数与商同时化简，对应关系较难跟踪。",
+      "global": {
+        "B″LC": 0,
+        "B″L": 0,
+        "B″": 1,
+        "B″C": 2
+      },
+      "globalRaw": "B=D>A>C",
+      "local": {
+        "B″": 0,
+        "B″LC": 0,
+        "B″L": 0,
+        "B″C": 1
+      },
+      "localRaw": "A=B=D>C"
+    },
+    {
+      "who": "j2b",
+      "i": 7,
+      "r": 2,
+      "order": [
+        "x41",
+        "n16",
+        "p20",
+        "h97"
+      ],
+      "why": "四者都由元素非负及行和公式归结到一般收缩估计，C对整矩阵陈述，其余逐行，逻辑同样清楚。B先明确三对角外为零，又展示乘向量展开及提取上界。C、D也显示行和乘上界，且统一处理非对角项。A按分支重复乘非负，提取上界一步较隐。",
+      "global": {
+        "B″": 0,
+        "B″C": 0,
+        "B″LC": 0,
+        "B″L": 0
+      },
+      "globalRaw": "A=B=C=D",
+      "local": {
+        "B″C": 0,
+        "B″LC": 1,
+        "B″L": 1,
+        "B″": 2
+      },
+      "localRaw": "B>C=D>A"
+    },
+    {
+      "who": "j2b",
+      "i": 8,
+      "r": 2,
+      "order": [
+        "n16",
+        "p20",
+        "x41",
+        "h97"
+      ],
+      "why": "D用引理写明从对角矩阵到相位点求值，B在主证明显列同一桥梁。C将引理给出的系数直接用于下界定理，A需再次写出补零公式，两者的标量等式都藏在化简中。局部B、D直接用强制转换的单射性，A、C另行验证，四者对遗漏的下标为负的论证相近。",
+      "global": {
+        "B″LC": 0,
+        "B″L": 0,
+        "B″": 1,
+        "B″C": 2
+      },
+      "globalRaw": "B=D>C>A",
+      "local": {
+        "B″LC": 0,
+        "B″L": 0,
+        "B″C": 1,
+        "B″": 1
+      },
+      "localRaw": "B=D>A=C"
+    },
+    {
+      "who": "j3a",
+      "i": 3,
+      "r": 3,
+      "order": [
+        "z34",
+        "f18",
+        "v52",
+        "c80"
+      ],
+      "why": "B的分块求和引理直接衔接权重公式，D在主证写出同一单和。A还在主证换指标，C先展开两重和，消去非对角项的思路稍隐。局部A、D逐次锁定求和指标且归零紧凑，B逐项展开乘零，C左右乘清楚但靠末步化简合并。",
+      "global": {
+        "B″LC": 0,
+        "B″C": 0,
+        "B″L": 1,
+        "B″": 2
+      },
+      "globalRaw": "B=D>A>C",
+      "local": {
+        "B″L": 0,
+        "B″C": 0,
+        "B″LC": 1,
+        "B″": 1
+      },
+      "localRaw": "A=D>B=C"
+    },
+    {
+      "who": "j3a",
+      "i": 5,
+      "r": 3,
+      "order": [
+        "v52",
+        "f18",
+        "c80",
+        "z34"
+      ],
+      "why": "A、D把谱区间到逆矩阵误差封装完整，B把倒数恒等式和一般误差界在块上接合，同样清楚。C在主证中穿插谱有限性。局部B明确写出提取δ和块误差，A用左逆简洁但需跟踪误差改写，C逐步展示逆元乘积，D在矩阵逆、环逆和行列式之间转换较多。",
+      "global": {
+        "B″": 0,
+        "B″LC": 0,
+        "B″L": 0,
+        "B″C": 1
+      },
+      "globalRaw": "A=B=D>C",
+      "local": {
+        "B″LC": 0,
+        "B″": 1,
+        "B″C": 1,
+        "B″L": 2
+      },
+      "localRaw": "B>A=C>D"
+    },
+    {
+      "who": "j3a",
+      "i": 6,
+      "r": 3,
+      "order": [
+        "v52",
+        "c80",
+        "z34",
+        "f18"
+      ],
+      "why": "D的分解引理直接给出各支编码与加权和，恰接LCU。A、C分开逐支贡献和配对求和，在主证组装。B把配对和重编号电路合在复杂接口中。局部D命名常数和两类谐波，逐式追踪总和。A奇偶化简紧凑但频率重复，B求和分步却混排奇偶算术，C频率清楚但拆出许多算术事实。",
+      "global": {
+        "B″LC": 0,
+        "B″": 1,
+        "B″L": 1,
+        "B″C": 2
+      },
+      "globalRaw": "D>A=C>B",
+      "local": {
+        "B″LC": 0,
+        "B″": 1,
+        "B″C": 1,
+        "B″L": 1
+      },
+      "localRaw": "D>A=B=C"
+    },
+    {
+      "who": "j3a",
+      "i": 7,
+      "r": 3,
+      "order": [
+        "v52",
+        "z34",
+        "c80",
+        "f18"
+      ],
+      "why": "A、B、D将非负性、行和公式与一般收缩界分开，C在主证展开矩阵判号。局部D先明列三对角外为零，又分开对角与邻项，行和乘上界也写全。A用常向量消去差分，B直接求三项和且标明CFL的用途，C共用角度但行和展开较繁，各有长处。",
+      "global": {
+        "B″": 0,
+        "B″L": 0,
+        "B″LC": 0,
+        "B″C": 1
+      },
+      "globalRaw": "A=B=D>C",
+      "local": {
+        "B″LC": 0,
+        "B″": 1,
+        "B″L": 1,
+        "B″C": 1
+      },
+      "localRaw": "D>A=B=C"
+    },
+    {
+      "who": "j3a",
+      "i": 8,
+      "r": 3,
+      "order": [
+        "c80",
+        "v52",
+        "z34",
+        "f18"
+      ],
+      "why": "B分别陈述Laurent展开与从矩阵等式得到的标量采样式，主证可直接对照下界条件。A明给补零系数，C、D取存在见证，三者均在结尾直接抽取对角元。局部D先滤掉负指标再作双射，索引范围直观。A、B、C均以单射和未命中项必为负完成，步骤相近。",
+      "global": {
+        "B″": 0,
+        "B″C": 1,
+        "B″L": 1,
+        "B″LC": 1
+      },
+      "globalRaw": "B>A=C=D",
+      "local": {
+        "B″LC": 0,
+        "B″C": 1,
+        "B″": 1,
+        "B″L": 1
+      },
+      "localRaw": "D>A=B=C"
+    },
+    {
+      "who": "j3b",
+      "i": 3,
+      "r": 3,
+      "order": [
+        "v52",
+        "c80",
+        "z34",
+        "f18"
+      ],
+      "why": "B在主证明写出对角单和，C、D以一般夹乘公式揭示同一化简，A先展开两重二项和，对角性靠化简体现。局部B分开左右乘法并明确指出只剩指标c，C、D连续消去几个指标，A需自行还原哪些项为零。",
+      "global": {
+        "B″C": 0,
+        "B″L": 0,
+        "B″LC": 0,
+        "B″": 1
+      },
+      "globalRaw": "B=C=D>A",
+      "local": {
+        "B″C": 0,
+        "B″L": 1,
+        "B″LC": 1,
+        "B″": 2
+      },
+      "localRaw": "B>C=D>A"
+    },
+    {
+      "who": "j3b",
+      "i": 5,
+      "r": 3,
+      "order": [
+        "z34",
+        "v52",
+        "f18",
+        "c80"
+      ],
+      "why": "A、B把区间逼近转为逆矩阵误差，C分出通用谱误差界，三者都让主证明聚焦电路。D在主证明内还原谱有限性及差的范数。局部C、D明列块误差和求逆等式，B改写已有误差但谱界清楚，A另证谱有限且两处推得ε非负。",
+      "global": {
+        "B″L": 0,
+        "B″": 0,
+        "B″LC": 0,
+        "B″C": 1
+      },
+      "globalRaw": "A=B=C>D",
+      "local": {
+        "B″LC": 0,
+        "B″C": 0,
+        "B″": 1,
+        "B″L": 2
+      },
+      "localRaw": "C=D>B>A"
+    },
+    {
+      "who": "j3b",
+      "i": 6,
+      "r": 3,
+      "order": [
+        "z34",
+        "f18",
+        "v52",
+        "c80"
+      ],
+      "why": "B把逐支编码与加权和合成恰供LCU使用的分解。A、C分出单支贡献，在主证明配对求和。D把配对和电路重编号放进同一引理。局部B用常数、余弦、正弦三项逐步展示求和，索引化简紧凑。A、C分列奇偶算术，D合并计算但写清求和中间式。",
+      "global": {
+        "B″LC": 0,
+        "B″L": 1,
+        "B″": 1,
+        "B″C": 2
+      },
+      "globalRaw": "B>A=C>D",
+      "local": {
+        "B″LC": 0,
+        "B″L": 1,
+        "B″": 1,
+        "B″C": 1
+      },
+      "localRaw": "B>A=C=D"
+    },
+    {
+      "who": "j3b",
+      "i": 7,
+      "r": 3,
+      "order": [
+        "f18",
+        "v52",
+        "z34",
+        "c80"
+      ],
+      "why": "A、B、C都将非负性、行和与一般收缩界分开，D把元素分类留在主证明。局部B用常向量差分为零求行和，C直接化简三对角行，两者均逐支列出权重。A在非对角支试配权重，D重复化简对角条件。",
+      "global": {
+        "B″LC": 0,
+        "B″": 0,
+        "B″L": 0,
+        "B″C": 1
+      },
+      "globalRaw": "A=B=C>D",
+      "local": {
+        "B″": 0,
+        "B″L": 0,
+        "B″LC": 1,
+        "B″C": 1
+      },
+      "localRaw": "B=C>A=D"
+    },
+    {
+      "who": "j3b",
+      "i": 8,
+      "r": 3,
+      "order": [
+        "v52",
+        "z34",
+        "f18",
+        "c80"
+      ],
+      "why": "A把矩阵等式推出的逐点相位取值也写成独立命题，与洛朗展开共同支撑反证。B、C、D在主证明末尾直接取对角元。局部A、B、D证明嵌入像外系数为零，C先滤掉负指标再建双射，范围与求值的对应都清楚。",
+      "global": {
+        "B″": 0,
+        "B″L": 1,
+        "B″LC": 1,
+        "B″C": 1
+      },
+      "globalRaw": "A>B=C=D",
+      "local": {
+        "B″": 0,
+        "B″L": 0,
+        "B″LC": 0,
+        "B″C": 0
+      },
+      "localRaw": "A=B=C=D"
+    }
+  ],
+  "plan": {
+    "m27": {
+      "method": "Regenerate",
+      "guide": "B″",
+      "round": 1,
+      "order": "35678"
+    },
+    "k58": {
+      "method": "Regenerate",
+      "guide": "B″C",
+      "round": 1,
+      "order": "35678"
+    },
+    "d62": {
+      "method": "Regenerate",
+      "guide": "B″L",
+      "round": 1,
+      "order": "35678"
+    },
+    "a93": {
+      "method": "Regenerate",
+      "guide": "B″LC",
+      "round": 1,
+      "order": "35678"
+    },
+    "x41": {
+      "method": "Regenerate",
+      "guide": "B″",
+      "round": 2,
+      "order": "76835"
+    },
+    "n16": {
+      "method": "Regenerate",
+      "guide": "B″C",
+      "round": 2,
+      "order": "76835"
+    },
+    "h97": {
+      "method": "Regenerate",
+      "guide": "B″L",
+      "round": 2,
+      "order": "76835"
+    },
+    "p20": {
+      "method": "Regenerate",
+      "guide": "B″LC",
+      "round": 2,
+      "order": "76835"
+    },
+    "v52": {
+      "method": "Regenerate",
+      "guide": "B″",
+      "round": 3,
+      "order": "58376"
+    },
+    "c80": {
+      "method": "Regenerate",
+      "guide": "B″C",
+      "round": 3,
+      "order": "58376"
+    },
+    "z34": {
+      "method": "Regenerate",
+      "guide": "B″L",
+      "round": 3,
+      "order": "58376"
+    },
+    "f18": {
+      "method": "Regenerate",
+      "guide": "B″LC",
+      "round": 3,
+      "order": "58376"
+    }
+  },
+  "q": [
+    [
+      "循环移位与进位",
+      "作用于基向量时，部分门序列实现了什么变换？",
+      "低 m 位模 2^m 加一，高位不变。也可给出等价的索引公式。",
+      "如何判定何时向下一位进位？",
+      "低 m 位全为 1，等价于余数为 2^m−1。"
+    ],
+    [
+      "余弦电路修复",
+      "原有的多余相位在哪里，如何消除？",
+      "第二个对角块含正的 (2^n−1)ω 相位，辅助位的负相位使两指数相消。",
+      "中间层的哪两个块怎样合成目标？",
+      "两个块是 V(ω) 和 V(−ω)，Hadamard 夹乘的左上块取平均得到余弦。"
+    ],
+    [
+      "Hadamard 夹乘",
+      "矩阵乘法中，哪些索引可消掉，最后对什么求和？",
+      "工作寄存器的指标由单位矩阵固定，块对角性只留下同一辅助位的两项。",
+      "两项系数的大小与符号如何确定？",
+      "两个 1/√2 给出 1/2，第二项的符号由两个辅助位是否相等决定。"
+    ],
+    [
+      "受控相位中间层",
+      "辅助位为零时，相位参数怎样合成？",
+      "负参数与两倍正参数相加，两个参数均回到正值。",
+      "另外的对角块与非对角块分别为什么是该结果？",
+      "乘单位块保留负参数，乘零块清零，或等价的块对角乘法。"
+    ],
+    [
+      "QSVT 逆算子逼近",
+      "归一化怎样影响逆算子，函数演算与哪个矩阵对应？",
+      "归一化矩阵的逆是 α 倍原矩阵的逆，δ/x 对应 δα 倍原逆。",
+      "标量误差如何变成算子误差？",
+      "谱位于逼近区间内，利用 Hermitian 连续函数演算对差函数取范数上界。"
+    ],
+    [
+      "傅里叶截断电路",
+      "如何在采用非负权重时恢复有符号系数？",
+      "权重取绝对值，正负号放入各目标分支，乘回后恢复系数。",
+      "如何把寄存器求和变成截断傅里叶和？",
+      "第零项是常数，奇偶位置成对放余弦与正弦，超出 2K+1 个有效位置的项为零。"
+    ],
+    [
+      "CFL 收缩",
+      "哪些条件分别控制非对角项和对角项的符号？",
+      "Péclet 不等式控制两侧项，CFL 配合 cos 的上界控制对角项，时间步非负。",
+      "行和界如何给出最终估计？",
+      "非负行的加权绝对值和至多为行和乘最大绝对值，行和不超过 1。"
+    ],
+    [
+      "GQSP 次数下界",
+      "如何把矩阵等式转换成逐点条件？",
+      "在对角相位矩阵上计算多项式，读取第 k 个对角元，得到相应相位处的标量等式。",
+      "如何把普通多项式接到所用的次数障碍？",
+      "负整数系数补零，非负指标对应自然数 0 到 d，应用 Laurent 下界得到矛盾。"
+    ]
+  ],
+  "tasks": {
+    "3": {
+      "m": "SinusoidalDiagonal",
+      "n": "hadamard_sandwich_block",
+      "a": 851,
+      "b": 1004,
+      "start": 848
+    },
+    "5": {
+      "m": "PDEApplications",
+      "n": "ellipticFDMat_qsvt_inv_approx",
+      "a": 834,
+      "b": 954,
+      "start": 827
+    },
+    "6": {
+      "m": "FourierDiagonal",
+      "n": "fourierTruncCircuit_isBlockEncoding",
+      "a": 712,
+      "b": 802,
+      "start": 710
+    },
+    "7": {
+      "m": "PDEApplications",
+      "n": "adrReactionEuler_cfl_linfty_contraction",
+      "a": 1419,
+      "b": 1483,
+      "start": 1413
+    },
+    "8": {
+      "m": "FourierDiagonal",
+      "n": "gqsp_poly_natDegree_ge",
+      "a": 516,
+      "b": 570,
+      "start": 514
+    }
+  },
+  "base": "https://github.com/google-deepmind/formal-papers-2026/blob/b2d9128b4da902729bf0aec3df36784667cc8305/arxiv/2602.10589/Papers/arxiv_2602_10589/",
+  "ref": "b2d9128b4da902729bf0aec3df36784667cc8305",
+  "attr": "/- Source paper attribution (adapted work):\n   Adapted (AI-generated Lean 4 formalization) from: Alessandro Andrea Zecchi, Claudio Sanavio,\n   Luca Cappelli, Simona Perotto, Alessandro Roggero, Sauro Succi, \"Block encoding of sparse\n   matrices with a periodic diagonal structure\", arXiv:2602.10589 (v1),\n   https://arxiv.org/abs/2602.10589v1. Original paper copyright (c) 2026 the author(s), licensed\n   under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), provided without warranties\n   (see https://creativecommons.org/licenses/by/4.0/legalcode). Modifications: mathematical\n   statements and proofs translated and formalized in Lean 4; no endorsement by the original\n   authors is implied. See README.md.\n-/\n-- Modified for the Lean proof refactoring experiment, December 2026.\n-- Apache-2.0. Source: https://github.com/google-deepmind/formal-papers-2026/blob/b2d9128b4da902729bf0aec3df36784667cc8305/arxiv/2602.10589/Papers/arxiv_2602_10589/\n",
+  "names": [
+    "B″",
+    "B″C",
+    "B″L",
+    "B″LC"
+  ],
+  "facts": {
+    "3": "Hadamard 两项权重的求值，得到 1/2 及随辅助位是否相等而变化的符号。只看系数的确定，不把一般投影夹乘的展开算作这一步。",
+    "5": "从谱上标量误差界推出连续函数演算的算子范数误差界。仅给出归一化逆的恒等式、一般库定理的调用或后选择推论不算单列这一步。",
+    "6": "证明任意编号的傅里叶分支所编码的目标与其加权贡献，处理常数、奇偶、无效编号。可分成几个声明共同表达。仅一般带符号系数引理或交错求和引理不算。",
+    "7": "证明欧拉矩阵的各元素非负，分辨对角与非对角项。仅一般次随机矩阵收缩性、行和或相邻项权重非负不算。",
+    "8": "由矩阵多项式等式得到网格上每一点的标量约束，即标量多项式求值等于该点的余弦。仅 Laurent 和转普通求值或一般对角求值公式不算。"
+  },
+  "prompts": [
+    "优先让主证明直接呈现数学论证的骨架，积极将可以独立陈述的推理步骤提炼为辅助引理。",
+    "优先让主证明直接呈现数学论证的骨架，积极将可以独立陈述的推理步骤提炼为辅助引理。\n\n### calc\n\n特别地，当证明或其中一段由可传递关系的连续推导构成，且显式展示中间表达式有助于理解证明思路、辨认关键数学操作或控制局部证明时，优先考虑使用 `calc`。每个步骤宜对应一个相对完整的数学操作、服务于同一操作的机械改写与常规计算合并在该步骤内部。",
+    "优先让主证明直接呈现数学论证的骨架，积极将可以独立陈述的推理步骤提炼为辅助引理。\n\n先依据各段推理在数学论证中承担的任务，决定哪些结论应当独立提炼，再为主证明和各辅助引理分别选择推导的表达方式。",
+    "优先让主证明直接呈现数学论证的骨架，积极将可以独立陈述的推理步骤提炼为辅助引理。\n\n先依据各段推理在数学论证中承担的任务，决定哪些结论应当独立提炼，再为主证明和各辅助引理分别选择推导的表达方式。\n\n### calc\n\n特别地，当证明或其中一段由可传递关系的连续推导构成，且显式展示中间表达式有助于理解证明思路、辨认关键数学操作或控制局部证明时，优先考虑使用 `calc`。每个步骤宜对应一个相对完整的数学操作、服务于同一操作的机械改写与常规计算合并在该步骤内部。"
+  ],
+  "B": "优先让主证明直接呈现数学论证的骨架，积极将可以独立陈述的推理步骤提炼为辅助引理。",
+  "C": "### calc\n\n特别地，当证明或其中一段由可传递关系的连续推导构成，且显式展示中间表达式有助于理解证明思路、辨认关键数学操作或控制局部证明时，优先考虑使用 `calc`。每个步骤宜对应一个相对完整的数学操作、服务于同一操作的机械改写与常规计算合并在该步骤内部。",
+  "L": "先依据各段推理在数学论证中承担的任务，决定哪些结论应当独立提炼，再为主证明和各辅助引理分别选择推导的表达方式。",
+  "orders": [
+    "35678",
+    "76835",
+    "58376"
+  ],
+  "rules": "请为分配目录中的五个 Lean 定理从头撰写证明。目标原证明均已隐藏，目录内的 sorry 只是初始空位。五题独立，每题均以原始模块为环境，不累积到下一题。\n\n优先让主证明直接呈现数学论证的骨架，积极将可以独立陈述的推理步骤提炼为辅助引理。\n\n先依据各段推理在数学论证中承担的任务，决定哪些结论应当独立提炼，再为主证明和各辅助引理分别选择推导的表达方式。\n\n### calc\n\n特别地，当证明或其中一段由可传递关系的连续推导构成，且显式展示中间表达式有助于理解证明思路、辨认关键数学操作或控制局部证明时，优先考虑使用 `calc`。每个步骤宜对应一个相对完整的数学操作、服务于同一操作的机械改写与常规计算合并在该步骤内部。\n\n直接编辑分配目录里的 3.lean、5.lean、6.lean、7.lean、8.lean，每题为一个替换片段。项目模块只查阅 ../masked/ 中的 Lean 文件，文件名及行号在 ../tasks.json。可读 <PaperLib>/、<TauCeti>/、<mathlib>/ 和 Lean 4.36 标准库内的 Lean 源文件。只可在分配目录内写文件，可写批量编辑脚本。不要浏览其它目录、读取校验脚本或构建产物、运行其他 Lean、访问网络、寻找其他答案或调用子 agent。\n\n保持原定理签名文本、名称、可见性不变，定义、导入和其他原声明不变。在片段中只可在原定理前增加供本题使用的 private lemma 或 private theorem。声明从行首写，证明使用 := by 或原有的方程写法。不要重写原定理的文档注释，拼装时自动恢复。终稿禁止任何占位、公理、额外选项、放宽配置或规避验证的手段。遵守项目 linter，单行最多 100 字符，合并后原模块 1500 行上限（3、5、6、7、8 题的片段分别最多 186、134、210、78、174 行）。没有其他数量要求。\n\n请按题号 3、5、6、7、8 的顺序开始各题，首次提交也保持此顺序，后续修改可交错进行。用 python ../submit.py final 题号 检查完整稿，可一次给多个题号按顺序检查，也可后台检查。每题合计最多 6 次有 Lean 反馈的提交（所有阶段合计），可检查不同题目，不要同时提交同一题。保留已通过的最佳稿，已过后不必反复验证。测试日志保存在 tests/题号/，Lean 错误行数对应合并后的文件。若用尽预算仍无法完成，保留尽力稿并如实报告。所有题做完后向主 agent 汇报，不向用户提问。",
+  "contexts": [
+    "m27",
+    "k58",
+    "d62",
+    "a93",
+    "x41",
+    "n16",
+    "h97",
+    "p20",
+    "v52",
+    "c80",
+    "z34",
+    "f18"
+  ]
+}

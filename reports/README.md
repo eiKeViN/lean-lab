@@ -25,6 +25,13 @@ Return to the [multi-project workspace index](../README.md).
   [compilation, public types and axiom evidence](../experiments/measurement-api/evidence/acceptance.json),
   and [independent exercises and same-task follow-up](../experiments/measurement-api/Usability/RESULTS.md).
 
+## Proof engineering studies
+
+- [Proof structure and `calc`](../experiments/proof-structure/REPORT.md)
+  covers 220 final proofs across refactoring and regeneration workflows.
+  The [archive guide](../experiments/proof-structure/README.md) explains how
+  to inspect the anonymous reviews and reconstruct individual modules.
+
 ## Earlier KL rounds and retained evidence
 
 The [module-boundary archive](boundary-archive.md) preserves pinned diagnostic

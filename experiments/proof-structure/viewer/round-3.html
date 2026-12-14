@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>证明的层次 · 03　从零生成时的引理与 calc</title>
+<style>
+:root{--ink:#142f40;--sub:#506574;--line:#d6e0e4;--paper:#fff;--bg:#f3f6f6;--sea:#006757;--base:#0f3042;--blue:#185ead;--c:#773b9a;--sans:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--mono:ui-monospace,"SFMono-Regular","DejaVu Sans Mono",Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 var(--sans);font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.65rem,2.2vw,2.1rem);line-height:1.38;letter-spacing:.025em;font-weight:690}h2{font-size:1.18rem;line-height:1.45}h3{font-size:1.02rem}a{color:var(--sea);text-underline-offset:3px}small,.muted,.hint{font-size:.875rem;color:var(--sub)}.hint{margin-top:10px}.muted{font-weight:400}
+header{background:var(--base);color:white;border-top:4px solid #8cd8c4}header a{color:#c5f4e7}header .subtitle{color:#bad0dc;font-size:.94rem;margin-top:3px}.page{width:min(94%,1540px);margin:0 auto}.top{padding:24px 0 14px}.kicker{font-size:.8rem;color:#a7e2d1;font-weight:650;letter-spacing:.15em;margin-bottom:5px}main{padding:20px 0 42px}
+.row,.spread,nav,.segments{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.spread{justify-content:space-between}.tight{gap:5px}.gap{margin:13px 0}.center{align-items:center}
+button,select{border:1px solid #c9d6db;background:white;color:var(--ink);font:550 .91rem/1.5 var(--sans);padding:7px 13px;border-radius:7px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:#679b99;background-color:#edf7f5}button:disabled{cursor:default;opacity:.5}button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #008c7f;outline-offset:3px}
+select{appearance:none;padding-right:37px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='%23264559' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center/16px}label{cursor:pointer;font-size:.91rem}input{accent-color:var(--sea);height:16px;width:16px;margin:0 5px;vertical-align:-2px}
+.ghost{border-color:#678391;background:transparent;color:white}.ghost:hover{background:#25495f}.mint{background:#b5f0dd;border-color:#b5f0dd;color:#0d3a38}.mint:hover{background:#dbfff4}nav{gap:clamp(12px,2vw,35px);margin-top:5px;overflow:auto;flex-wrap:nowrap;scrollbar-width:thin}nav button{color:#c5d6df;background:none;border:none;border-bottom:3px solid transparent;border-radius:0;padding:11px 0;white-space:nowrap;font-size:1rem}nav button:hover{background:none;color:white}nav .active{color:white;border-color:#9ae4ce}.segments{gap:0;border-radius:8px}.segments button{border-radius:0;margin:0 0 0 -1px}.segments button:first-child{border-radius:7px 0 0 7px;margin:0}.segments button:last-child{border-radius:0 7px 7px 0}.segments .on,.on{color:white;background:#165366;border-color:#165366}.link{background:none;color:var(--sea);border:0;padding:0;text-align:left;font:inherit;font-weight:570}.link:hover{text-decoration:underline;background:none}.link.sp{padding:5px 9px;border-radius:5px;background:#eaf4f1;font-weight:600}
+section,.panel,article{background:white;border:1px solid var(--line);border-radius:11px;padding:18px 20px;margin:0 0 16px;min-width:0}
+.toolbar{margin:2px 0 15px}.toolbar h2{font-size:1.32rem}.note{background:#e3f3ee;border-left:4px solid #36937f;color:#154940;padding:14px 17px;margin:0 0 16px;border-radius:1px 7px 7px 1px}.warn{background:#fff2dc;border-color:#c5913e;color:#73471b}.note .link{margin-left:.5em}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:17px 19px}.card h2{font:650 1.23rem/1.32 var(--sans)}.tally{font:650 1.6rem/1.2 var(--sans);letter-spacing:-.025em}.subrow{margin:6px 0 11px;color:var(--sub);font-size:.9rem}.tag{color:var(--tag);background:color-mix(in srgb,var(--tag) 7%,white);border:1px solid color-mix(in srgb,var(--tag) 20%,white);border-radius:5px;padding:2px 7px;font-weight:680;font-size:.94rem;white-space:nowrap}.pill{color:var(--sea);font-size:.875rem;padding:2px 7px;background:#e9f6f0;border-radius:5px;display:inline-block}.bad{color:#933d29;background:#fff0e9}.sline{display:grid;grid-template-columns:52px minmax(60px,1fr) 70px;gap:12px;align-items:center;margin:9px 0}.sline strong{text-align:right;font-size:1.02rem}.sline>div{border-radius:3px;background:#ecf0f3;overflow:hidden;height:9px}.sline i{display:block;border-radius:3px;background:var(--tag);height:100%}.num{font:500 .88rem var(--mono);color:var(--sub)}.fold{display:flex;flex-wrap:wrap;gap:7px}
+.scroll,.compare{overflow:auto}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:.92rem;margin-top:11px}th,td{padding:10px 13px;border-bottom:1px solid #e6ebee}th{text-align:inherit;font-weight:570;background:#f3f7f8;color:#445d69;font-size:.875rem}td:first-child,th:first-child{text-align:left;padding-left:10px}td:last-child,th:last-child{padding-right:10px}td:first-child{font-weight:580}tr:last-child td{border-bottom:none}tbody tr:hover{background:#f5faf9}.duo tbody tr:nth-child(2n+3){border-top:2px solid #ccd9df}.duo th:nth-child(2),.duo td:nth-child(2){text-align:left}.hot{color:var(--sea);font-weight:650}.paper{margin-top:10px}
+.compare{display:grid;grid-template-columns:repeat(var(--cols),minmax(408px,1fr));align-items:start;gap:14px;padding-bottom:10px}.panel{padding:0;border-top:4px solid var(--tag);overflow:hidden}.pad{padding:13px 16px}.pad+.pad{border-top:1px solid var(--line)}.panel .title{font-size:1.1rem;font-weight:630}.name,code{font-family:var(--mono);font-size:.88rem;overflow-wrap:anywhere}.qlabel{font-family:var(--mono);font-size:.96rem;overflow-wrap:anywhere;font-weight:650}.tree{font: .875rem/1.7 var(--mono);padding:0 12px}ul{margin:3px 0;padding-left:19px}.tree ul{border-left:1px solid #cfdfdf;margin-left:6px;list-style:none}
+pre{white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;font: .875rem/1.6 var(--mono);padding:12px 16px;margin:0;background:#f8fafb;border-radius:0;color:#182e3b;font-variant-ligatures:none;tab-size:2}.nowrap pre{white-space:pre;overflow-wrap:normal}pre b{color:#85421b;font-weight:570}pre .cm{color:#527370}pre mark{background:#d8f2ea;color:#085447;font-weight:650;border-radius:3px}summary{cursor:pointer;font-size:.92rem;padding:11px 14px;background:#fbfcfc;color:#18495e;overflow-wrap:anywhere}summary:hover{background:#f2f7f7}details{border-top:1px solid var(--line);margin:0}section>details{margin-top:12px}details details{margin:1px 10px 5px}details[open]>summary{background:#eff5f6}summary span.name{white-space:pre-wrap}summary .tag{margin-right:8px}details:target{scroll-margin-top:10px}.hl{background:#e9f7f1;color:#055847}.red{background:#fff1ec;color:#8b432f}.qnum{display:inline-block;color:#64808b;font:500 .83rem var(--mono);margin-right:10px}.hist{font-family:var(--mono);font-size:.88rem}.hist span{display:inline-block;margin:0 4px 4px 0;padding:4px 7px;border-radius:5px}.hist span.ok{background:#e2f3ec;color:#105848}.hist span.fail{background:#fae8e5;color:#8e392b}.selectbox{display:flex;gap:5px;align-items:center;font-size:.875rem;background:white;padding:5px 8px 5px 3px;border-radius:7px;border:1px solid var(--line)}.selectbox input{margin-right:1px}.selectbox button{font-size:.81rem;padding:0 3px}.selgrid{padding-bottom:6px}.prose{max-width:1060px;margin:auto;padding:24px 26px}.prose p{margin:.7em 0 1.1em}.prose h3{margin:18px 0 6px}.prose pre{margin:7px 0;border-left:3px solid #68ae99}.foot{border-top:1px solid var(--line);padding:17px 0 4px;margin-top:15px;color:var(--sub);font-size:.875rem}.answers{border-top:1px solid var(--line);padding:12px 16px}.answers p{margin:4px 0}.blank{padding:15px}.votes{display:flex;height:9px;width:135px;overflow:hidden;border-radius:3px;background:#eef0f2}.votes i{height:100%}.votes i:nth-child(1){background:var(--blue)}.votes i:nth-child(2){background:#d0ddde}.votes i:nth-child(3){background:var(--c)}
+@media(max-width:1070px){.grid:not(.three){grid-template-columns:1fr;gap:0}.three{gap:9px}.card{padding:14px}.sline{gap:7px;grid-template-columns:50px minmax(45px,1fr) 60px}.sline strong{font-size:.95rem}.card h2{font-size:1.08rem}}
+@media(max-width:780px){.page{width:93%}.top{padding:15px 0 8px}nav button{font-size:.92rem}.three{grid-template-columns:1fr;gap:0}section,article{padding:14px 13px}.card{margin-bottom:10px}.compare{grid-template-columns:1fr;gap:0}.prose{padding:17px 14px}.row{gap:7px}th,td{padding:9px}pre{font-size:.84rem}.segments button{font-size:.85rem;padding:7px 9px}}
+
+.key{font-size:.88rem;font-weight:650;color:var(--lc);border-radius:5px;padding:3px 8px;display:inline-block;white-space:nowrap;line-height:1.6;background:color-mix(in srgb,var(--lc) 8%,white)}
+.locBtn{display:inline-flex;gap:5px;align-items:center;border-color:transparent;padding:4px 9px;color:var(--lc);background:color-mix(in srgb,var(--lc) 9%,white);border-radius:6px;white-space:nowrap}.locBtn:hover{border-color:var(--lc)}.locBtn>span{font-weight:450;font-size:.8rem}
+.selectRow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.chart{display:flex;align-items:stretch;overflow:hidden;border-radius:5px;width:clamp(180px,27vw,430px);height:27px;background:#eee;gap:2px}.chart div{font-weight:650;font-size:.88rem;line-height:27px;color:white;text-align:center}
+.twotwo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}.place{margin:13px 0 0;padding:12px 15px;border-left:3px solid var(--tag);background:#f5f8fa;overflow-wrap:anywhere}.place p{font-size:.93rem}.place .muted{margin:3px 0}.keyrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rule{min-width:0;flex:1;border-top:1px dashed #b4c4c7}.gcard{border-left:4px solid var(--tag);padding:14px 18px;margin:0}.gcard p{font-size:.94rem;margin-top:6px}.gcard strong{color:var(--tag)}
+.kpi{font-size:1.4rem;font-weight:650}.crosstab td:not(:first-child),.crosstab th:not(:first-child){text-align:center}.crosstab td{padding:8px}.rows{text-align:left;white-space:normal}.rows td{vertical-align:top}.panel .name{word-break:break-word}.vis{font-size:.88rem;display:flex;align-items:center;gap:6px;white-space:nowrap}.vis .votes{width:100px}.choice{border-radius:6px;padding:6px 11px;display:inline-flex;gap:3px;align-items:center;background:white;border:1px solid var(--line)}.comparison-title{font-size:1.02rem}.intro{max-width:950px;margin-top:8px}.foot{gap:16px}.mono{font:500 .87rem var(--mono)}.em{color:#055f50;font-weight:680}.steps{border-top:1px solid var(--line)}.disclose{margin:10px 0}nav{gap:clamp(15px,2.5vw,40px)}.sbox{display:inline-block;padding:0 7px;color:#f4f8f8;background:var(--lc);border-radius:4px}
+@media(max-width:780px){.twotwo{grid-template-columns:1fr;gap:10px}.top .row{padding-top:7px}.chart{width:230px}.locBtn{padding:3px 6px}.crosstab td{padding:6px}}
+</style></head>
+<body>
+<header><div class="page">
+<div class="top spread"><div><div class="kicker">LEAN 4　/　PROOF EXPERIMENT　·　03</div><h1>证明的层次</h1><div class="subtitle">从零生成　·　引理与 calc 如何分工　·　arXiv 2602.10589</div></div>
+<div class="row"><a style="color:#b3efdc;margin-right:10px" href="round-1.html">第 1 轮</a><a style="color:#b3efdc;margin-right:10px" href="round-2.html">第 2 轮</a><button class="ghost" onclick="saveHtml()">下载独立 HTML</button></div></div>
+<nav id="nav" aria-label="实验内容"></nav></div></header>
+<main class="page"><div id="app"></div><div class="foot spread"><span>Lean 4.36.0　·　Google DeepMind / formal-papers-2026　·　b2d9128</span><a href="https://arxiv.org/abs/2602.10589" target="_blank" rel="noopener">原论文</a></div></main>
+<script id="data" type="application/json">%%DATA%%</script>
+<script>
+const $=id=>document.getElementById(id),D=JSON.parse($('data').textContent),A=D.rows,H=D.hist,G=D.names,I=[3,5,6,7,8],P=[5,6,7],Gclr=['#185ead','#773b9a','#936214','#006b59'],kinds=['步骤去向','证明对照','匿名评阅','提交记录','实验设计'],routes=['map','proof','blind','runs','about'];
+let tab=0,q=5,r=1,period=0,scope=0,view=0,selected=[1,3],historyChoice=1,blindTab=0,wrap=true,left=1,right=3;
+const escapeText=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),css=g=>'style="--tag:'+Gclr[G.indexOf(g)]+'"',tag=g=>'<span class="tag" '+css(g)+'>'+g+'</span>',pill=(s,warn=false)=>'<span class="pill '+(warn?'bad':'')+'">'+s+'</span>';
+const sp=(a,b,c='')=>'<div class="spread '+c+'">'+a+b+'</div>',hint=s=>'<p class="hint">'+s+'</p>',note=(s,warn=false)=>'<div class="note '+(warn?'warn':'')+'">'+s+'</div>',pad=s=>'<div class="pad">'+s+'</div>',btn=(t,cmd,c='')=>'<button class="'+c+'" onclick="'+cmd+'">'+t+'</button>',link=(t,cmd)=>btn(t,cmd,'link'),drop=(label,items,value,cmd)=>'<select aria-label="'+label+'" onchange="'+cmd+'">'+items.map(([v,t])=>'<option value="'+v+'" '+(value===v?'selected':'')+'>'+t+'</option>').join('')+'</select>',segs=(arr,value,cmd)=>'<div class="segments">'+arr.map((x,i)=>btn(x,cmd.replaceAll('@',i),value===i?'on':'')).join('')+'</div>',tbl=(head,rows,c='')=>'<div class="scroll"><table class="'+c+'"><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>',details=(label,body,opened=false,id='')=>'<details '+(opened?'open ':'')+(id?'id="'+id+'"':'')+'><summary>'+label+'</summary>'+body+'</details>';
+const high=s=>escapeText(s).replace(/(--[^\n]*|\b(?:private|lemma|theorem|by|have|obtain|refine|exact|apply|intro|let|calc|fun|show|induction|rcases|cases|rw|simp|simpa|rwa|sorry)\b)/g,t=>t.startsWith('--')?'<span class="cm">'+t+'</span>':t==='calc'?'<mark>calc</mark>':t==='sorry'?'<span class="red">sorry</span>':'<b>'+t+'</b>'),code=s=>'<pre>'+high(s)+'</pre>',num=x=>Number(x).toLocaleString('en-US'),total=(a,k)=>a.reduce((s,x)=>s+x[k],0),mean=(a,k,d=1)=>a.length?(total(a,k)/a.length).toFixed(d):'—',frac=(n,x)=>x?n+'/'+x:'—',fmt=(n,k)=>n===undefined||n===null?'—':k==='hb'||k==='mh'||k==='hp'?(n/1e6).toFixed(3):num(n),qq=i=>'<span class="qnum">0'+i+'</span>'+D.q[i-1][0];
+function download(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+function saveHtml(){let root=document.documentElement.cloneNode(true);for(let id of ['nav','app'])root.querySelector('#'+id).innerHTML='';download(new Blob(['<!doctype html>'+root.outerHTML],{type:'text/html;charset=utf-8'}),'lean-proof-experiment-03.html')}
+const codes=['H','C','M','F','X'],col={H:'#006d60',C:'#71389d',M:'#a1570f',F:'#4b678a',X:'#626a71'},short={H:'单列',C:'链内',M:'链外',F:'引理内',X:'其他'},long={H:'新增引理的结论',C:'主证明 calc 内',M:'主证明其他位置',F:'另一个引理的正文',X:'改道或无法判断'};
+const lc=c=>'style="--lc:'+col[c]+'"',badge=c=>'<span class="key" '+lc(c)+'>'+long[c]+'</span>',matched=(x,y)=>x.i===y.i&&x.r===y.r,by=(a,g)=>a.filter(x=>x.g===g),ready=a=>a.filter(x=>x.success),nloc=(a,c)=>a.filter(x=>x.loc===c).length,primary=a=>a.filter(x=>P.includes(x.i)),same=(a,g,h)=>by(a,g).map(x=>[x,by(a,h).find(y=>matched(x,y))]).filter(([x,y])=>x?.success&&y?.success);
+const factName={3:'Hadamard 的两项权重',5:'从谱上误差到算子范数界',6:'分支编码与加权贡献',7:'欧拉矩阵元素非负',8:'由矩阵等式取得网格约束'};
+function go(t,i=q,b=r){tab=t;q=i;r=b;draw();scrollTo(0,0)}
+function compareAt(i,b,ids,style=0){selected=ids;view=style;go(1,i,b)}
+function examine(i,b,j){historyChoice=j;go(3,i,b)}
+function pick(j){return by(r?A:H,G[j]).find(x=>x.i===q&&x.r===(r||oldR))}
+let oldR=1;
+function historyAt(i,b){oldR=b;compareAt(i,0,[0,1])}
+function cite(i,b,j){if(period){historyAt(i,b);return}compareAt(i,b,j===0||j===2?[j,j+1]:[j-1,j])}
+function casebar(extra='',old=false){
+ let p=D.tasks[q],options=[[1,'第 1 批'],[2,'第 2 批'],[3,'第 3 批']];
+ if(old)options.push([-1,'上一轮 · 第 1 批'],[-2,'上一轮 · 第 2 批']);
+ return sp('<div class="row">'+drop('题目',I.map(i=>[i,'0'+i+'　'+D.q[i-1][0]]),q,'go(tab,+this.value,r)')+drop('批次',options,r||-oldR,'batch(+this.value)')+btn('上一题','go(tab,I[(I.indexOf(q)+4)%5])')+btn('下一题','go(tab,I[(I.indexOf(q)+1)%5])')+'</div>',extra,'toolbar')+sp('<h2 class="qlabel">'+p.n+'</h2>','<a class="name" target="_blank" rel="noopener" href="'+D.base+p.m+'.lean#L'+(p.a+1)+'-L'+p.b+'">'+p.m+'.lean　L'+(p.a+1)+'–'+p.b+'</a>','toolbar')
+}
+function batch(b){if(b<0){historyAt(q,-b);return}go(tab,q,b)}
+function chart(b){
+ return '<div class="chart">'+codes.filter(c=>nloc(b,c)).map(c=>'<div title="'+long[c]+' '+nloc(b,c)+'" style="flex:'+nloc(b,c)+';background:'+col[c]+'">'+nloc(b,c)+'</div>').join('')+'</div>'
+}
+function change(a,g,h){
+ let z=same(a,g,h),n=(s,d)=>z.filter(([x,y])=>x.loc===s&&y.loc===d).length;
+ let exits=z.filter(([x,y])=>x.loc==='H'&&y.loc!=='H'),gain=z.filter(([x,y])=>x.loc!=='H'&&y.loc==='H');
+ return [tag(g)+'　与　'+tag(h),z.length,n('H','H'),n('H','C'),n('H','M'),n('H','F')+n('H','X'),gain.length,gain.length-exits.length]
+}
+function eCards(z){
+ let pairs=[[0,1],[2,3],[0,2],[1,3]],labels=['加 C','已有 L，加入 C','加 L','已有 C，加入 L'];
+ return '<div class="twotwo">'+pairs.map(([j,k],v)=>{
+  let b=same(z,G[j],G[k]),d=b.reduce((s,[x,y])=>s+y.H-x.H,0);
+  return '<article class="gcard" '+css(G[k])+'>'+sp('<div class="keyrow">'+tag(G[j])+'<span class="muted">'+labels[v]+'</span>'+tag(G[k])+'</div>','<strong class="kpi">'+(d>0?'+':'')+d+' <small>单列数变化</small></strong>')+'<p>同题同批 '+b.length+' 对，其中 '+b.filter(([x,y])=>x.H&&!y.H).length+' 对由单列变为其他写法，'+b.filter(([x,y])=>!x.H&&y.H).length+' 对方向相反。</p></article>'
+ }).join('')+'</div>'
+}
+function mapPage(){
+ let pool=period?H:A,groups=period?G.slice(0,2):G,batches=period?[1,2]:[1,2,3],chosen=scope===0?P:scope===1?[3,8]:I;
+ let b=pool.filter(x=>chosen.includes(x.i)),z=ready(b);
+ let heads=sp('<h2>同一步数学推理，写在了哪里？</h2>',segs(['第三轮 · 新生成','第二轮 · 复核'],period,'period=@;draw()'),'toolbar');
+ let intro=period?note('这里是提出假设时所用的第二轮 Regenerate 稿件，仅复核相同五题的步骤位置。上一轮结果单列，不并入本次统计。'):note('<b>五题，四组，三个题序。</b>　提供定理签名与项目上下文，隐藏八道目标原证明。B″ 为共同指导，C 是 calc 专栏，L 要求先划分数学任务，再选择推导表达。'+btn('读指导原文','go(4)','link'));
+ let overall='<section>'+sp('<h2>目标步骤的位置</h2>',segs(['主观察 · 5、6、7 题','对照 · 3、8 题','全部五题'],scope,'scope=@;draw()'))+
+ tbl(['指导文','单列 / 已完成','位置分布','主证明链内','主证明链外','其他引理内','其他'],groups.map(g=>{let t=by(z,g);return [tag(g),'<b>'+frac(nloc(t,'H'),t.length)+'</b>',chart(t),...codes.slice(1).map(c=>nloc(t,c))]}))+
+ '<div class="row gap">'+codes.map(badge).join('')+'</div>'+hint('每份证明只追踪题目预先指定的一个步骤。引理签名已明确给出该结论时，即使主证明在 calc 中调用它，仍计单列。链内只计主证明的 calc 直接承担目标推导。')+'</section>';
+ let cells=chosen.map(i=>['<b>'+qq(i)+'</b><br><span class="muted">'+factName[i]+'</span>',...groups.map((g,j)=>batches.map(k=>{
+  let x=b.find(x=>x.i===i&&x.g===g&&x.r===k);
+  if(!x?.success)return '<span class="muted">缺稿</span>';
+  return '<button class="locBtn" '+lc(x.loc)+' title="第 '+k+' 批 · '+long[x.loc]+'" onclick="cite('+i+','+k+','+j+')"><span>'+k+'</span>'+short[x.loc]+'</button>'
+ }).join(' '))]);
+ let matrix='<section><h2>按题查看位置，点击对照源码</h2>'+tbl(['题目与预设步骤',...groups.map(tag)],cells,'crosstab')+hint('小数字为批次。点每个格子可并排查看加 C 前后，进入证明对照后也能自行组合。')+details('各题目标推理的判定标准',pad(I.map(i=>'<p><b>'+qq(i)+'</b>　'+escapeText(D.facts[i])+'</p>').join('')))+
+ hint('每稿两位匿名标注者，对这部分 '+z.length+' 份稿件的初始位置判定有 '+total(z,'agree')+' 份一致。原始理由与分歧复核见对应源码。')+'</section>';
+ let diff='<section><h2>单列的步骤移去了哪里</h2>'+tbl(['左组与右组','对数','两组均单列','改为链内','改为链外','改为其他','右组新增单列','净变化'],(period?[[0,1]]:[[0,1],[2,3],[0,2],[1,3]]).map(([j,k])=>change(b,G[j],G[k])))+hint('方向按左组到右组读取。“改为”仅统计左组单列、右组未单列的情况。两个生成上下文互相独立，同题同批的对应关系不能证明模型改写过同一份代码。')+'</section>';
+ let coexist='<section><h2>单列引理后，calc 还用在哪里？</h2>'+tbl(['指导文','含 calc 的稿件','单列且有 calc','单列且主证明有 calc','单列且辅助引理有 calc','单列且该引理中有 calc'],groups.map(g=>{
+ let a=by(z,g),b=a.filter(x=>x.H),n=f=>frac(b.filter(f).length,b.length);
+ return [tag(g),frac(total(a,'hascalc'),a.length),n(x=>x.calcs),n(x=>x.inmain),n(x=>x.calcs>x.inmain),n(x=>x.chains.some(c=>c.decl===x.where))]
+}))+hint('第一列比率以全部完成稿为分母，后四列只看指定步骤已单列的稿件。同一份证明可以同时在主证明和辅助引理使用 calc。最后一列只看定位时记录的主要声明。')+'</section>';
+ let technical='<section><h2>所选题目的全部证明</h2>'+tbl(['指导文','通过 / 计划','提交数','新增引理','主证明行','主证明 calc','辅助 calc','关系步骤','全部字符','检查量 / M'],groups.map(g=>{let y=by(z,g),t=by(b,g);return[tag(g),frac(y.length,t.length),total(t,'tests'),total(y,'count'),total(y,'main'),total(y,'inmain'),total(y,'calcs')-total(y,'inmain'),total(y,'steps'),num(total(y,'total')),fmt(total(y,'hb'),'hb')]}))+hint('结构与检查量按终稿求和，覆盖一份证明的所有声明。M 为百万原始 heartbeats。')+
+ details('逐题与逐批指标',tbl(['题目','批次','组别','新增引理','主证明行','最长证明行','可见行','calc 段数','检查量 / M'],chosen.flatMap(i=>batches.flatMap(k=>groups.map((g,j)=>{let x=b.find(y=>y.i===i&&y.g===g&&y.r===k);return [link(qq(i),'cite('+i+','+k+','+j+')'),k,tag(g),...['count','main','peak','visible','calcs','hb'].map(m=>fmt(x[m],m))]})))))+'</section>';
+ let cases=period?'':'<section>'+sp('<h2>同一处误差界的两种写法</h2>',link('对照第 5 题第 1 批','compareAt(5,1,[1,3],0)'))+'<p class="gap">B″C 在主定理的 <code>have herr</code> 中先将误差改写成差函数的算子范数，再用 <code>l2_opNorm_cfc_le</code> 得到上界。B″LC 将误差界单列为 <code>cfc_scaled_inverse_error</code>，保留了归一化恒等式内部的 calc。</p><div class="row">'+btn('展开两份 calc','compareAt(5,1,[1,3],2)')+btn('看四组主证明','compareAt(5,1,[0,1,2,3],1)')+btn('看四稿评语','blindTab=1;go(2,5,1)')+'</div></section>';
+ let result=period?'':scope===0?'<section>'+sp('<h2>先看哪一题</h2>',link('比较第 5 题的两种处理','compareAt(5,1,[1,3],0)'))+'<p class="gap">只加 C 后，目标结论单列数从 8 降到 3。要求先分层时，从 9 降到 7。两次降幅相差 3。按第 5、6、7 题分开，差值分别为 +3、−1、+1，后两题相互抵消。</p><p>第 5 题的误差界可以直接写成两步范数推导。第 6 题的分支分析则有三种安排，既可能独立，也可能放在主证明，或藏进求总和的引理。'+link('第 6 题四稿','compareAt(6,1,[0,1,2,3],0)')+'</p></section>':'';
+ return heads+intro+overall+result+matrix+(!scope||scope===2?cases:'')+(period?'':eCards(b))+diff+coexist+technical
+}
+function toggle(j){selected=selected.includes(j)?selected.filter(k=>k!==j):[...selected,j];draw()}
+function move(j){let k=selected.indexOf(j);[selected[k-1],selected[k]]=[j,selected[k-1]];draw()}
+function toggles(){
+ let valid=r?[0,1,2,3]:[0,1];
+ return '<div class="row selgrid">'+[...selected,...valid.filter(j=>!selected.includes(j))].map(j=>'<div class="selectbox"><label><input type="checkbox" '+(selected.includes(j)?'checked':'')+' '+(selected.includes(j)&&selected.length===1?'disabled':'')+' onchange="toggle('+j+')">'+G[j]+'</label>'+(selected.indexOf(j)>0?btn('左移','move('+j+')'):'')+'</div>').join('')+'</div>'
+}
+function saveLean(j){let x=pick(j);download(new Blob([D.attr+x.snippet],{type:'text/plain;charset=utf-8'}),'Q'+q+'-'+x.w+'.lean')}
+function panel(j,body){
+ let x=pick(j);
+ return '<div class="panel" '+css(x.g)+'>'+pad(sp('<div class="row">'+tag(x.g)+(x.success?badge(x.loc):pill('未完成',true))+'</div>',r?link('看提交','examine('+j+',q,r)'):'' )+(x.success?'<div class="hint">主证明 '+x.main+' 行　·　'+x.count+' 条引理　·　'+x.calcs+' 段 calc　·　'+fmt(x.hb,'hb')+' M</div>':''))+(x.success?body(x,j):pad('本题未交出通过复查的终稿。'))+'</div>'
+}
+function panelGrid(body){return '<div class="compare '+(!wrap?'nowrap':'')+'" style="--cols:'+selected.length+'">'+selected.map(j=>panel(j,body)).join('')+'</div>'}
+function proof(x,j){
+ let a=x.decls,main=a.at(-1),hs=a.slice(0,-1);
+ if(view===0){
+  let target=a.find(y=>y.name===x.where);
+  let commentary=x.locate.map((t,k)=>'<div class="place" '+css(x.g)+'><div class="row"><b>评阅 '+(k+1)+'</b>'+badge(t.code)+'</div><p class="name">'+escapeText(t.decl)+'</p><p>'+escapeText(t.why)+'</p></div>').join('');
+  return pad(commentary+(x.decision?note('复核　'+escapeText(x.decision)):'') )+details('目标声明　<span class="name">'+escapeText(target.name)+'</span>',code(target.src),true)+(target===main?'':details('主证明如何使用它',code(main.src)))+hs.filter(y=>y!==target).map(y=>details('<span class="name">'+escapeText(y.name)+'</span>',code(y.src))).join('')
+ }
+ if(view===1)return code(hs.map(d=>d.sig+' := ⟨折叠⟩\n').join('\n')+'\n'+main.src);
+ if(view===2)return x.chains.length?x.chains.map(c=>pad('<b>'+(c.main?'主证明':'引理')+'</b>　<span class="name">'+escapeText(c.decl)+'</span>')+(c.first?code(c.first):'')+c.steps.map((z,k)=>details('<span class="qnum">'+(k+1)+'</span><span class="name">'+escapeText(z.expr)+'</span>',code(z.proof))).join('')+details('所在声明',code(a.find(d=>d.name===c.decl).src))).join(''):pad('没有使用 calc。以下为主证明。')+code(main.src);
+ if(view===3)return [main,...hs].map((d,k)=>details('<span class="name">'+(k?'引理 '+k+'　':'主证明　')+escapeText(d.name)+'</span><br><small>'+d.lines+' 行　·　'+d.calcs+' 段 calc　·　'+fmt(d.hb,'hb')+' M</small>',(d.uses.length?pad('直接调用　<span class="name">'+escapeText(d.uses.join(' · '))+'</span>'):'')+code(d.src),k===0)).join('');
+ return pad(link('下载 Lean 片段','saveLean('+j+')'))+code(x.snippet)
+}
+function compare(){
+ let presets=['对比 C','固定 L 对比 C','固定 C 对比 L','对比 L','全部四组'],sets=[[0,1],[2,3],[1,3],[0,2],[0,1,2,3]];
+ return casebar(r?link('看四稿评语','blindTab=1;go(2)'):'',true)+note('<b>追踪哪一步</b>　'+escapeText(D.facts[q]))+'<section>'+(r?'<div class="row toolbar">'+presets.map((v,k)=>btn(v,'selected=['+sets[k]+'];draw()')).join('')+'</div>':hint('第二轮原始 Regenerate 片段，仅有两组。'))+toggles()+'</section>'+sp(segs(['定位与依据','盲读视图','calc 分步','主证明与引理','完整片段'],view,'view=@;draw()'),'<label><input type="checkbox" '+(wrap?'checked':'')+' onchange="wrap=this.checked;draw()">自动换行</label>','toolbar')+panelGrid(proof)
+}
+const orderPairs=[[0,1],[2,3],[1,3],[0,2],[0,3],[1,2]];
+function tally(j,k,dim,set=D.reviews){
+ let result=[0,0,0],together={};
+ for(let z of set){
+  let a=z[dim][G[j]],b=z[dim][G[k]];
+  if(a===undefined||b===undefined)continue;
+  let v=1+Math.sign(a-b);result[v]++;(together[z.r+'-'+z.i]??=[]).push(v)
+ }
+ return [...result,frac(Object.values(together).filter(x=>x[0]===x[1]).length,Object.keys(together).length)]
+}
+function answer(x){
+ return x.pre.map((z,i)=>'<div class="answers"><b>'+('AB'[i])+' · '+(z[0]?'自报有据':'自报缺信息')+'</b><p>'+escapeText(z[1])+'</p>'+hint('核分 '+x.a1[i][0]+'/1　'+escapeText(x.a1[i][1]))+(z[1]===x.post[i][1]?'':'<p><b>复答</b>　'+escapeText(x.post[i][1])+'</p>'+hint('核分 '+x.a2[i][0]+'/1　'+escapeText(x.a2[i][1])))+'</div>').join('')+pad('读者 '+x.reader.toUpperCase()+'　·　增读 '+x.extra+' 行'+hint('展开　'+(x.opened.map(escapeText).join('，')||'无')))
+}
+function graded(){
+ let t=D.q[q-1],a=ready(A)
+ return '<section><h2>主证明与引理签名给了读者多少信息？</h2>'+tbl(['指导文','可见行 / 份','自报有据','初答核分','展开引理条次','增读行 / 份','复答核分','可见＋增读总行'],G.map(g=>{
+  let b=by(a,g);return [tag(g),mean(b,'visible'),frac(total(b,'enough'),b.length*2),frac(total(b,'grade1'),b.length*2),total(b,'opens'),mean(b,'extra'),frac(total(b,'grade2'),b.length*2),total(b,'visible')+total(b,'extra')]
+ }))+hint('五题三批合计，每题两问。读者初答后才可按需展开。分数来自独立匿名核分。行数衡量可见材料量，阅读时间未测。')+hint('有些问题要求说出引理内部的数学做法，如第 8 题 Laurent 展开如何补零。仅正确调用引理可能不得分。初答自报充分的题目不会自动展开。')+details('按题拆分初答和复答',tbl(['题目',...G.map(tag)],I.map(i=>[link(qq(i),'go(2,'+i+',1)'),...G.map(g=>{let b=by(a,g).filter(x=>x.i===i);return frac(total(b,'grade1'),b.length*2)+'　/　'+frac(total(b,'grade2'),b.length*2)})])))+'</section>'+casebar(link('看盲读视图','view=1;go(1)'))+'<section><p>A　'+escapeText(t[1])+'</p><p>B　'+escapeText(t[3])+'</p>'+details('查看参考要点',pad('A　'+escapeText(t[2])+'<br>B　'+escapeText(t[4])))+'<div class="gap">'+toggles()+'</div></section>'+panelGrid(answer)
+}
+function ranks(){
+ let list=D.reviews.filter(y=>y.i===q&&y.r===r)
+ function votes(title,k){
+  return '<section><h2>'+title+'</h2>'+tbl(['左组与右组','左组优','并列','右组优','两人同判'],orderPairs.map(([j,l])=>[tag(G[j])+'　与　'+tag(G[l]),...tally(j,l,k)]))+hint((k==='global'?'以能否通过主证明与引理接口把握论证为准。':'以完整代码中的关键操作是否容易辨认为准。')+'同判包含同判并列。')+'</section>'
+ }
+ function rankline(y,key){return y[key+'Raw'].split('>').map(level=>level.split('=').map(c=>tag(D.plan[y.order['ABCD'.indexOf(c)]].guide)).join(' = ')).join(' ＞ ')}
+ return note('每题每批四稿匿名混排，交给两位评阅者。第二位看到的每份稿件都换了位置。下方每行是从同一批四稿排序中取出的两组关系，每项最多 30 次判断。各行有重叠，不能相加作为独立票数。')+
+ '<div class="grid">'+votes('整体论证结构','global')+votes('局部数学操作','local')+'</div>'+
+ '<section>'+details('逐题比较两组的排序',pad('<div class="row">'+drop('左组',G.map((g,j)=>[j,g]),left,'left=+this.value;if(left===right)right=(left+1)%4;draw()')+' 与 '+drop('右组',G.map((g,j)=>[j,g]),right,'right=+this.value;if(left===right)left=(right+1)%4;draw()')+'</div>')+tbl(['题目','整体 · 左优 / 平 / 右优','整体同判','局部 · 左优 / 平 / 右优','局部同判'],I.map(i=>{
+  let vals=s=>tally(left,right,s,D.reviews.filter(x=>x.i===i)),g=vals('global'),l=vals('local');
+  return [link(qq(i),'go(2,'+i+',r)'),g.slice(0,3).join(' / '),g[3],l.slice(0,3).join(' / '),l[3]]
+ }))+hint('每题三批，每批两位评阅者。每组有 6 次左右比较，同判以 3 批为分母。'),true)+'</section>'+casebar(link('并排查看四稿','compareAt(q,r,[0,1,2,3],3)'))+
+ list.map(y=>'<section>'+sp('<h2>评阅 '+y.who.toUpperCase()+'</h2>','<span class="muted">'+y.order.map((w,j)=>'ABCD'[j]+' 为 '+D.plan[w].guide).join('　')+'</span>')+'<div class="gap"><p>整体　'+rankline(y,'global')+'</p><p>局部　'+rankline(y,'local')+'</p></div><p>'+escapeText(y.why)+'</p></section>').join('')
+}
+function blind(){return sp('<h2>匿名评阅</h2>',segs(['签名盲读','四稿排序'],blindTab,'blindTab=@;draw()'),'toolbar')+(blindTab?ranks():graded())}
+function runsPage(){
+ let x=pick(historyChoice);
+ return '<section><h2>从零生成的验证成本</h2>'+tbl(['指导文','完成','首份通过','两次内完成','提交总数','失败次数','最高提交数','全部心跳 / M'],G.map(g=>{let b=by(A,g);return[tag(g),frac(total(b,'success'),b.length),frac(total(b,'firstFull'),b.length),frac(b.filter(y=>y.at&&y.at<=2).length,b.length),total(b,'tests'),total(b,'fails'),Math.max(...b.map(y=>y.tests)),fmt(total(ready(b),'hb'),'hb')]}))+hint('所有组别各 15 题次。每题最多 6 次完整稿自测，另行独立复查，不计入该预算。心跳只计算终稿。')+'</section>'+
+ '<section><h2>从第一次提交到终稿</h2>'+tbl(['指导文','引理数不变','名字及顺序不变','引理签名不变','calc 所在声明及段数不变'],G.map(g=>{let b=ready(by(A,g));return [tag(g),frac(b.filter(x=>x.count===x.firstN).length,b.length),...['stableNames','stableSig','stableChain'].map(k=>frac(total(b,k),b.length))]}))+hint('事后检查。签名忽略注释及重复空白。首稿可能未通过，用去注释源码统计 calc 关键词。这里能观察已提交的结构，无法确定模型内部先想了哪一步。')+'</section>'+
+ casebar(drop('选择组别',G.map((g,j)=>[j,g]),historyChoice,'historyChoice=+this.value;draw()'))+
+ '<section><h2>本题提交顺序</h2>'+tbl(['组别','上下文','每次提交','新增引理','主证明行','完整字符'],G.map((g,j)=>{let b=pick(j);return [btn(g,'historyChoice='+j+';draw()',j===historyChoice?'link sp':'link'),b.w,'<div class="hist">'+b.attempts.map(y=>'<span class="'+(y.code?'fail':'ok')+'">'+y.n+(y.code?' ×':' ✓')+'</span>').join('')+'</div>',b.count??'—',b.main??'—',fmt(b.total)]}))+'</section><section>'+sp('<h2>'+x.g+' · 第 '+r+' 批 · Q'+q+'</h2>',link('看终稿','compareAt(q,r,[historyChoice],4)'))+hint('展开查看实际提交及 Lean 原始反馈。自测可能读取增量快照。')+
+ x.attempts.map(y=>details('<span class="qnum">0'+y.n+'</span>'+pill(y.code?'未通过':'通过',!!y.code)+(x.selected===y.n?'　选用终稿':'')+'　<small>'+y.sec+' 秒</small>',(y.log?'<pre class="red">'+escapeText(y.log)+'</pre>':pad('Lean 无诊断。'))+code(y.text||x.snippet))).join('')+'</section>'
+}
+function about(){
+ let grouped=G.map((g,j)=>'<article class="gcard" '+css(g)+'>'+tag(g)+'<p>'+['仅 B″','B″ 加 calc 专栏','B″ 加先分层的要求','B″ 加先分层的要求，再加 calc 专栏'][j]+'</p>'+details('本组完整指导文', '<pre>'+escapeText(D.prompts[j])+'</pre>')+'</article>').join('');
+ return '<section><h2>从零生成时，连续推导会取代独立引理吗？</h2><p class="gap">第二轮的第 5、6、7 题提示了这种可能。本轮事先选定每题的一步数学推理，另以第 3、8 题作对照。先看目标步骤落在哪里，再看引理数、calc、阅读和检查成本。共 12 个独立上下文，每个完成五道题。第二轮同五题共 20 份另行定位。</p>'+note('<b>共同指导 B″</b>　'+escapeText(D.B))+note('<b>新增要求 L</b>　'+escapeText(D.L))+note('<b>原专栏 C</b>　'+escapeText(D.C.replace(/^### calc\\s*/,'')))+'<div class="twotwo">'+grouped+'</div>'+details('查看实际任务单，以 B″LC 第 1 批为例','<pre>'+escapeText(D.rules)+'</pre>')+'</section>'+
+ '<section><h2>材料与顺序</h2><p class="gap">各组只拿到定理签名和项目材料。项目原有的八处目标证明全部隐藏，其他声明、注释和库可供查阅。每题直接提交完整稿，最多六次有 Lean 反馈的尝试。每次验证都把这一题单独放回原始模块，不叠加其他新证明。</p>'+
+ tbl(['批次','首次提交次序',...G.map(tag)],D.orders.map((s,j)=>[j+1,s.split('').join(' → '),...G.map(g=>Object.keys(D.plan).find(w=>D.plan[w].round===j+1&&D.plan[w].guide===g))]))+hint('表中编号对应实验记录里的目录。同批题序相同，每组单独生成，五题共享一个上下文。没有共用随机种子。只测了一个项目，主观察题依据前一轮现象选定。')+
+ '<p class="gap">静态检查要求声明的名称、可见性和签名不变，新增引理为私有。独立复查使用完整模块，无增量快照，另用 Lean 探针获取 calc 的语法范围、关系步、依赖、公理和原始 heartbeats。检查量仅包括终稿中新增引理及主定理的声明和证明。未测模型推理 token。</p>'+
+ hint('行数不计注释与空行。主证明行只计证明体，可见行包含主定理和新增引理签名。全部字符含签名。关系步只计带证明的步骤。')+'</section>'+
+ '<section><h2>三种匿名评阅</h2><p class="gap"><b>步骤定位</b>　按预先写定的数学标准，两名标注者独立阅读每份代码。标注先看新增引理的结论，再看实际推导的完成位置。分歧通过回看代码裁定。单列率和转移表均以这一步为单位。</p>'+
+ '<p class="gap"><b>签名盲读</b>　每个上下文每道题只读一个版本，先看主证明和新增引理签名，回答两个问题。自报依据不足才可打开所需引理。另将答案按问题打乱，由独立上下文对照参考要点核分。每份证明只有一轮问答。</p>'+
+ '<p class="gap"><b>四稿排序</b>　同题同批四份完整稿去注释、打乱顺序后交给两名评阅者。分整体结构和局部推导两项，允许并列。可见 Lean 语法，不显示组名和提示。所有评阅由独立模型上下文完成，无法代替人类读者测量。</p>'+details('五题完整判定标准',pad(I.map(i=>'<p class="gap"><b>'+qq(i)+'</b>　'+escapeText(D.facts[i])+'</p>').join('')))+
+ '</section><section><h2>来源与复查</h2><p class="gap"><a href="'+D.base.replace('/blob/','/tree/').split('/Papers/')[0]+'" target="_blank" rel="noopener">Google DeepMind · formal-papers-2026</a>　<span class="name">'+D.ref+'</span></p>'+hint('本页自带实验数据，可离线打开。复核方法见仓库中的项目说明。原仓库采用 Apache 2.0，论文及改编说明见下。')+details('来源声明','<pre>'+escapeText(D.attr)+'</pre>')+'</section>'
+}
+function hash(){
+ if(tab===1)return '#proof-'+q+'-'+(r||('h'+oldR))+'-'+selected.join('')+'-'+view;
+ if(tab===2||tab===3)return '#'+routes[tab]+'-'+q+'-'+r+'-'+(tab===2?blindTab:historyChoice);
+ return tab?'#about':'#map-'+period+'-'+scope
+}
+function draw(){
+ if(!r&&tab!==1)r=1;
+ $('nav').innerHTML=kinds.map((s,i)=>btn(s,'go('+i+')',i===tab?'active':'')).join('');
+ $('app').innerHTML=[mapPage,compare,blind,runsPage,about][tab]();
+ if(location.hash!==hash())try{history.replaceState(null,'',location.pathname+location.search+hash())}catch(e){}
+}
+function applyRoute(){
+ let [t,i,b,j,k]=location.hash.slice(1).split('-');tab=Math.max(0,routes.indexOf(t));
+ if(tab===0){period=+i===1?1:0;scope=[1,2].includes(+b)?+b:0}
+ if([1,2,3].includes(tab)){
+  q=I.includes(+i)?+i:5;r=[1,2,3].includes(+b)?+b:1;
+  if(tab===1){
+   if(['h1','h2'].includes(b)){r=0;oldR=+b[1]}
+   let picks=[...new Set((j||'').split('').filter(v=>(r?'0123':'01').includes(v)).map(Number))];
+   selected=picks.length?picks:(r?[1,3]:[0,1]);view=[1,2,3,4].includes(+k)?+k:0
+  }
+  if(tab===2)blindTab=+j===1?1:0;
+  if(tab===3)historyChoice=[0,1,2,3].includes(+j)?+j:1
+ }
+ draw()
+}
+if(typeof window!=='undefined')window.addEventListener('hashchange',applyRoute);
+applyRoute();
+
+</script></body></html>
