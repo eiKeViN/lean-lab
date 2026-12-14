@@ -15,6 +15,10 @@ project owns its Lean pin, Lake manifest, dependencies, and verification entrypo
 | [Giallar verification foundations](projects/giallar/README.md) | Approximation, phase synthesis, routing, solver certificates, pulse schedules and worklist termination; main import `Giallar` | Lean **4.35.0**, same fixed mathlib/Physlib quantum baseline | [Reproducible build and all-declaration audit](projects/giallar/README.md#verification); independent mathematical models and explicit implementation contracts |
 | [FQC Photochemistry](experiments/fqc-external-checker/README.md) | Original correctness/cost proofs with a uniform native computation policy; registered executable checkers and original soundness proofs; `scripts/check.sh native` | Lean **4.35.0**; isolated Init-only and pinned Mathlib/Physlib workspaces | [Native design and audit](experiments/fqc-external-checker/NATIVE.md); [measured validation](experiments/fqc-external-checker/STATUS.md); legacy explicit-certificate route retained |
 
+The [proof structure and `calc` study](experiments/proof-structure/README.md)
+archives three rounds of Lean 4.36.0 proof experiments with offline comparison
+pages and a source verification script.
+
 Each project keeps its own environment. Status links describe recorded runs,
 not fresh builds or independent whole-dependency kernel verification.
 
