@@ -19,6 +19,11 @@ The [proof structure and `calc` study](experiments/proof-structure/README.md)
 archives three rounds of Lean 4.36.0 proof experiments with offline comparison
 pages and a source verification script.
 
+[Quantum library reuse](quantum-library-reuse/README.md) compares the work needed
+to prove the same statement with different Lean libraries. The first study covers
+[Layden's 2022 Trotter bound](quantum-library-reuse/Layden2022/README.md)
+with Qatlib and FQFP.
+
 Each project keeps its own environment. Status links describe recorded runs,
 not fresh builds or independent whole-dependency kernel verification.
 
