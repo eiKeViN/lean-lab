@@ -1,0 +1,600 @@
+{
+  "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator": [],
+  "Qatlib.Foundations.Information.States.PureStateMath.Qubit": [],
+  "Qatlib.Foundations.Information.States.PureStateMath.MixedState": [
+    "Qatlib.Foundations.Information.States.PureStateMath.Qubit"
+  ],
+  "Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.QuantumChannel": [
+    "Qatlib.Foundations.Information.States.PureStateMath.MixedState"
+  ],
+  "Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.MixedStateChannels": [
+    "Qatlib.Foundations.Information.States.PureStateMath.MixedState",
+    "Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.QuantumChannel"
+  ],
+  "Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.ChannelMixture": [
+    "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator",
+    "Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.MixedStateChannels",
+    "Qatlib.Foundations.Information.States.PureStateMath.MixedState"
+  ],
+  "Qatlib.Foundations.Information.States.PureStateMath.Tensor": [
+    "Qatlib.Foundations.Information.States.PureStateMath.Qubit"
+  ],
+  "Qatlib.Foundations.Information.Instruments.InstrumentCore.Measurement.Basic": [
+    "Qatlib.Foundations.Information.States.PureStateMath.Tensor"
+  ],
+  "Qatlib.Foundations.Information.Instruments.InstrumentCore.ProjectiveMeasurement": [
+    "Qatlib.Foundations.Information.Instruments.InstrumentCore.Measurement.Basic"
+  ],
+  "Qatlib.Foundations.Information.States.PureStateMath.Reflection.Basic": [
+    "Qatlib.Foundations.Information.States.PureStateMath.Qubit"
+  ],
+  "Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws": [
+    "Qatlib.Foundations.Information.Instruments.InstrumentCore.ProjectiveMeasurement",
+    "Qatlib.Foundations.Information.States.PureStateMath.Reflection.Basic"
+  ],
+  "Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability": [
+    "Qatlib.Foundations.Information.States.PureStateMath.Qubit"
+  ],
+  "Qatlib.Foundations.Information.States.PureStateMath.BornBridge.BornDistribution": [
+    "Qatlib.Foundations.Information.Statistics.BornMetrics.EventProbability",
+    "Qatlib.Foundations.Information.States.PureStateMath.Qubit"
+  ],
+  "Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge": [
+    "Qatlib.Foundations.Information.States.PureStateMath.Qubit",
+    "Qatlib.Foundations.Information.States.PureStateMath.Tensor",
+    "Qatlib.Foundations.Information.States.PureStateMath.Reflection.ReflectionLaws",
+    "Qatlib.Foundations.Information.States.PureStateMath.BornBridge.BornDistribution",
+    "Qatlib.Foundations.Information.States.PureStateMath.MixedState"
+  ],
+  "QuantumInfo.ForMathlib.Misc": [],
+  "QuantumInfo.ForMathlib.Matrix": [
+    "QuantumInfo.ForMathlib.Misc"
+  ],
+  "QuantumInfo.ForMathlib.Majorization": [
+    "QuantumInfo.ForMathlib.Matrix"
+  ],
+  "QuantumInfo.ForMathlib.ContinuousLinearMap": [],
+  "QuantumInfo.ForMathlib.Tactic.Commutes.Attribute": [],
+  "QuantumInfo.ForMathlib.Tactic.Commutes": [
+    "QuantumInfo.ForMathlib.Tactic.Commutes.Attribute"
+  ],
+  "QuantumInfo.ForMathlib.HermitianMat.Basic": [
+    "QuantumInfo.ForMathlib.Matrix",
+    "QuantumInfo.ForMathlib.ContinuousLinearMap",
+    "QuantumInfo.ForMathlib.Tactic.Commutes"
+  ],
+  "QuantumInfo.ForMathlib.LinearEquiv": [],
+  "QuantumInfo.ForMathlib.HermitianMat.Reindex": [
+    "QuantumInfo.ForMathlib.HermitianMat.Basic",
+    "QuantumInfo.ForMathlib.LinearEquiv"
+  ],
+  "QuantumInfo.ForMathlib.IsMaximalSelfAdjoint": [],
+  "QuantumInfo.ForMathlib.HermitianMat.Trace": [
+    "QuantumInfo.ForMathlib.HermitianMat.Reindex",
+    "QuantumInfo.ForMathlib.IsMaximalSelfAdjoint"
+  ],
+  "QuantumInfo.ForMathlib.HermitianMat.Order": [
+    "QuantumInfo.ForMathlib.HermitianMat.Trace"
+  ],
+  "QuantumInfo.ForMathlib.HermitianMat.Inner": [
+    "QuantumInfo.ForMathlib.HermitianMat.Order"
+  ],
+  "QuantumInfo.ForMathlib.HermitianMat.Unitary": [
+    "QuantumInfo.ForMathlib.HermitianMat.Inner"
+  ],
+  "QuantumInfo.ForMathlib.Isometry": [
+    "QuantumInfo.ForMathlib.Matrix"
+  ],
+  "QuantumInfo.ForMathlib.MatrixNorm.TraceNorm": [
+    "QuantumInfo.ForMathlib.Majorization",
+    "QuantumInfo.ForMathlib.HermitianMat.Unitary",
+    "QuantumInfo.ForMathlib.Isometry"
+  ],
+  "QuantumInfo.ClassicalInfo.Prob": [],
+  "QuantumInfo.ClassicalInfo.Distribution": [
+    "QuantumInfo.ClassicalInfo.Prob"
+  ],
+  "QuantumInfo.ForMathlib.ExchangeRelations": [],
+  "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.LownerHeinzCore": [],
+  "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.LownerHeinzTheorem": [
+    "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.LownerHeinzCore"
+  ],
+  "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.BlockDiagonal": [
+    "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.LownerHeinzTheorem"
+  ],
+  "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.JensenOperatorInequalityIImpIV": [
+    "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.BlockDiagonal"
+  ],
+  "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.JensenOperatorInequality": [
+    "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.JensenOperatorInequalityIImpIV"
+  ],
+  "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.GeneralizedPerspectiveFunction": [
+    "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.JensenOperatorInequality"
+  ],
+  "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.OperatorGeometricMean": [
+    "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.GeneralizedPerspectiveFunction"
+  ],
+  "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.HilbertSchmidtOperatorSpace": [
+    "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.GeneralizedPerspectiveFunction"
+  ],
+  "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.LiebAndoTrace": [
+    "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.OperatorGeometricMean",
+    "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.HilbertSchmidtOperatorSpace"
+  ],
+  "QuantumInfo.ForMathlib.HermitianMat.CompoundMatrix": [
+    "QuantumInfo.ForMathlib.Majorization",
+    "QuantumInfo.ForMathlib.HermitianMat.Order"
+  ],
+  "QuantumInfo.ForMathlib.HermitianMat.NonSingular": [
+    "QuantumInfo.ForMathlib.HermitianMat.Order"
+  ],
+  "QuantumInfo.ForMathlib.HermitianMat.CFC": [
+    "QuantumInfo.ForMathlib.HermitianMat.Inner",
+    "QuantumInfo.ForMathlib.HermitianMat.NonSingular",
+    "QuantumInfo.ForMathlib.Isometry"
+  ],
+  "QuantumInfo.ForMathlib.HermitianMat.Proj": [
+    "QuantumInfo.ForMathlib.HermitianMat.CFC"
+  ],
+  "QuantumInfo.ForMathlib.HermitianMat.LogExp": [
+    "QuantumInfo.ForMathlib.HermitianMat.Proj"
+  ],
+  "QuantumInfo.ForMathlib.HermitianMat.Sqrt": [
+    "QuantumInfo.ForMathlib.HermitianMat.Proj"
+  ],
+  "QuantumInfo.ForMathlib.HermitianMat.Rpow": [
+    "QuantumInfo.ForMathlib.HermitianMat.CompoundMatrix",
+    "QuantumInfo.ForMathlib.HermitianMat.LogExp",
+    "QuantumInfo.ForMathlib.HermitianMat.Sqrt",
+    "QuantumInfo.ForMathlib.HermitianMat.Unitary"
+  ],
+  "QuantumInfo.ForMathlib.HermitianMat.Schatten": [
+    "QuantumInfo.ForMathlib.HermitianMat.Rpow"
+  ],
+  "QuantumInfo.ForMathlib.HermitianMat.LiebConcavity": [
+    "QuantumInfo.ForMathlib.HayataGroup.TraceInequality.LiebAndoTrace",
+    "QuantumInfo.ForMathlib.HermitianMat.Schatten"
+  ],
+  "QuantumInfo.ForMathlib.HermitianMat.Peierls": [
+    "QuantumInfo.ForMathlib.HermitianMat.Sqrt",
+    "QuantumInfo.ForMathlib.HermitianMat.Unitary"
+  ],
+  "QuantumInfo.ForMathlib.HermitianMat": [
+    "QuantumInfo.ForMathlib.HermitianMat.LiebConcavity",
+    "QuantumInfo.ForMathlib.HermitianMat.Peierls"
+  ],
+  "QuantumInfo.States.Pure.Braket": [
+    "QuantumInfo.ForMathlib.ExchangeRelations",
+    "QuantumInfo.ForMathlib.HermitianMat"
+  ],
+  "QuantumInfo.States.Mixed.MState": [
+    "QuantumInfo.ForMathlib.MatrixNorm.TraceNorm",
+    "QuantumInfo.ClassicalInfo.Distribution",
+    "QuantumInfo.States.Pure.Braket"
+  ],
+  "QuantumInfo.Channels.MatrixMap": [
+    "QuantumInfo.States.Mixed.MState"
+  ],
+  "QuantumInfo.Channels.Unbundled": [
+    "QuantumInfo.Channels.MatrixMap"
+  ],
+  "QuantumInfo.Channels.Bundled": [
+    "QuantumInfo.Channels.Unbundled"
+  ],
+  "QuantumInfo.Operators.Unitary": [
+    "QuantumInfo.States.Mixed.MState"
+  ],
+  "QuantumInfo.Channels.CPTP": [
+    "QuantumInfo.Channels.Bundled",
+    "QuantumInfo.Operators.Unitary"
+  ],
+  "Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.PhyslibChannels": [
+    "Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.QuantumChannel",
+    "QuantumInfo.Channels.CPTP"
+  ],
+  "QuantumInfo.Measurements.POVM": [
+    "QuantumInfo.Channels.CPTP"
+  ],
+  "Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.Instrument": [
+    "Qatlib.Foundations.Information.Instruments.InstrumentCore.Measurement.Basic",
+    "Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge",
+    "Qatlib.Concepts.Information.Channels.ChannelTheory.Stinespring.PhyslibChannels",
+    "Qatlib.Foundations.Information.Instruments.InstrumentCore.ProjectiveMeasurement",
+    "QuantumInfo.Measurements.POVM"
+  ],
+  "Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.ChannelMixtureComposition": [
+    "Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.ChannelMixture",
+    "Qatlib.Concepts.Information.Instruments.AdaptiveCP.BranchTrace.Instrument",
+    "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator"
+  ],
+  "Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RelabelOperatorNorm": [
+    "Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge"
+  ],
+  "Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError": [
+    "Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RepresentationBridge"
+  ],
+  "Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorOperatorNorm": [
+    "Qatlib.Foundations.Information.States.PureStateMath.BornBridge.RelabelOperatorNorm",
+    "Qatlib.Foundations.Operator.Norms.OperatorErrors.OperatorError"
+  ],
+  "Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorLeft": [
+    "Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.ChannelMixtureComposition",
+    "Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorOperatorNorm"
+  ],
+  "Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.FiniteReferenceTraceError": [
+    "Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.ChannelMixtureComposition",
+    "Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorOperatorNorm",
+    "Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.TensorLeft"
+  ],
+  "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.IndependentWeightedEstimator": [
+    "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.Estimator"
+  ],
+  "Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit": [
+    "Qatlib.Foundations.Information.States.PureStateMath.Tensor"
+  ],
+  "Qatlib.Concepts.Information.Channels.ReferenceError.MixturePaths": [
+    "Qatlib.Concepts.Information.Channels.ReferenceError.RefTraceError.FiniteReferenceTraceError",
+    "Qatlib.Concepts.Search.Amplitude.MonteCarloMean.FinDistBounds.IndependentWeightedEstimator",
+    "Qatlib.Foundations.Circuit.Words.QueryWordCore.Circuit"
+  ],
+  "Qatlib.Concepts.Dynamics.StateDynamics.CopyEvolution.Discriminate.UnitaryExponentialRemainder": [
+    "Qatlib.Concepts.Information.Channels.ReferenceError.MixturePaths"
+  ],
+  "Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.HermitianEvolutionStability": [
+    "Qatlib.Concepts.Dynamics.StateDynamics.CopyEvolution.Discriminate.UnitaryExponentialRemainder"
+  ],
+  "Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.CommutatorProductFormula": [
+    "Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.HermitianEvolutionStability"
+  ],
+  "Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.ProductFormulaConsumers": [
+    "Qatlib.Concepts.Dynamics.Products.TrotterFormula.LieStrang.CommutatorProductFormula"
+  ],
+  "FQFP.Analysis.Normed.Algebra.RealScalar": [],
+  "FQFP.Algebra.Lie.IteratedCommutator": [],
+  "FQFP.Analysis.Normed.Algebra.Commutator": [
+    "FQFP.Algebra.Lie.IteratedCommutator"
+  ],
+  "TauCeti.Analysis.Asymptotics.Lemmas": [],
+  "FQFP.Analysis.Asymptotics.Pow": [
+    "TauCeti.Analysis.Asymptotics.Lemmas"
+  ],
+  "FQFP.Analysis.Calculus.Taylor": [
+    "FQFP.Analysis.Asymptotics.Pow"
+  ],
+  "FQFP.Algebra.BigOperators.FinAntidiagonal": [],
+  "FQFP.Algebra.BigOperators.Group.List.Fin": [],
+  "FQFP.Analysis.Calculus.ListProd": [
+    "FQFP.Algebra.BigOperators.Group.List.Fin"
+  ],
+  "FQFP.Analysis.Calculus.IteratedDeriv.ListProd": [
+    "FQFP.Algebra.BigOperators.FinAntidiagonal",
+    "FQFP.Analysis.Calculus.ListProd"
+  ],
+  "FQFP.Algebra.Algebra.ScalarIdentities": [],
+  "FQFP.Algebra.Star.SkewAdjoint": [],
+  "FQFP.Analysis.Normed.Module.RealScalar": [],
+  "TauCeti.Analysis.Normed.Algebra.QuadraticRemainder": [],
+  "TauCeti.Topology.Algebra.Field": [],
+  "TauCeti.Analysis.Normed.Algebra.Exponential": [
+    "TauCeti.Analysis.Normed.Algebra.QuadraticRemainder",
+    "TauCeti.Topology.Algebra.Field"
+  ],
+  "FQFP.Analysis.Normed.Algebra.Exponential": [
+    "TauCeti.Analysis.Normed.Algebra.Exponential"
+  ],
+  "FQFP.Analysis.Normed.Algebra.ExponentialCalculus": [
+    "FQFP.Analysis.Normed.Algebra.RealScalar",
+    "FQFP.Analysis.Calculus.Taylor",
+    "FQFP.Analysis.Calculus.IteratedDeriv.ListProd",
+    "FQFP.Algebra.Algebra.ScalarIdentities",
+    "FQFP.Algebra.Star.SkewAdjoint",
+    "FQFP.Analysis.Normed.Module.RealScalar",
+    "FQFP.Analysis.Normed.Algebra.Exponential",
+    "FQFP.Algebra.BigOperators.FinAntidiagonal",
+    "FQFP.Analysis.Calculus.ListProd",
+    "TauCeti.Analysis.Normed.Algebra.Exponential"
+  ],
+  "FQFP.Analysis.SpecialFunctions.Integrals.Monomial": [],
+  "FQFP.Analysis.SpecialFunctions.Integrals.IteratedBounds": [
+    "FQFP.Analysis.Normed.Algebra.RealScalar",
+    "FQFP.Analysis.SpecialFunctions.Integrals.Monomial"
+  ],
+  "FQFP.Analysis.Normed.Ring.ContractionProduct": [],
+  "FQFP.Analysis.Normed.Algebra.ExponentialConjugation": [
+    "FQFP.Analysis.Normed.Algebra.RealScalar",
+    "FQFP.Analysis.Normed.Algebra.Commutator",
+    "FQFP.Analysis.Normed.Algebra.ExponentialCalculus",
+    "FQFP.Analysis.SpecialFunctions.Integrals.IteratedBounds",
+    "FQFP.Analysis.Normed.Ring.ContractionProduct",
+    "TauCeti.Analysis.Normed.Algebra.Exponential"
+  ],
+  "FQFP.Analysis.Normed.Algebra.ExponentialList": [
+    "FQFP.Analysis.Normed.Algebra.Exponential",
+    "FQFP.Algebra.BigOperators.Group.List.Fin",
+    "TauCeti.Analysis.Normed.Algebra.Exponential"
+  ],
+  "FQFP.Analysis.Normed.Algebra.ProductFormula.Data": [
+    "FQFP.Algebra.BigOperators.Group.List.Fin",
+    "FQFP.Analysis.Normed.Algebra.ExponentialList"
+  ],
+  "FQFP.Algebra.Lie.BCH.SuzukiCubic": [],
+  "FQFP.Algebra.Lie.BCH.SuzukiGradedRecurrence": [],
+  "FQFP.Analysis.Normed.Algebra.ProductFormula.Suzuki.Parameter": [
+    "FQFP.Algebra.Lie.BCH.SuzukiCubic",
+    "FQFP.Algebra.Lie.BCH.SuzukiGradedRecurrence"
+  ],
+  "FQFP.Analysis.Normed.Algebra.ProductFormula.Basic": [
+    "FQFP.Analysis.Normed.Algebra.ProductFormula.Data",
+    "FQFP.Analysis.Normed.Algebra.ProductFormula.Suzuki.Parameter",
+    "FQFP.Analysis.Normed.Algebra.RealScalar"
+  ],
+  "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Restrict": [],
+  "TauCeti.Algebra.Module.Equiv.Basic": [],
+  "TauCeti.Topology.Algebra.Module.Equiv.SMul": [
+    "TauCeti.Algebra.Module.Equiv.Basic"
+  ],
+  "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible": [
+    "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Restrict",
+    "TauCeti.Topology.Algebra.Module.Equiv.SMul"
+  ],
+  "TauCeti.Algebra.BigOperators.Finset.Range": [],
+  "TauCeti.Algebra.BigOperators.Intervals": [
+    "TauCeti.Algebra.BigOperators.Finset.Range"
+  ],
+  "TauCeti.Algebra.Module.Basic": [],
+  "TauCeti.Analysis.Normed.Module.Basic": [
+    "TauCeti.Algebra.BigOperators.Intervals",
+    "TauCeti.Algebra.Module.Basic"
+  ],
+  "TauCeti.Analysis.Normed.Operator.Basic": [
+    "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible",
+    "TauCeti.Analysis.Normed.Module.Basic"
+  ],
+  "TauCeti.Topology.MetricSpace.Kuratowski": [],
+  "TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Basic": [
+    "TauCeti.Topology.MetricSpace.Kuratowski"
+  ],
+  "TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp": [
+    "TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Basic"
+  ],
+  "TauCeti.Analysis.Convex.Segment": [],
+  "TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic": [
+    "TauCeti.Analysis.Convex.Segment"
+  ],
+  "TauCeti.Analysis.ODE.Gronwall.Integrable": [
+    "TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp",
+    "TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic"
+  ],
+  "TauCeti.Algebra.GroupWithZero.Units.Basic": [],
+  "TauCeti.Topology.Algebra.IsOpenUnits": [],
+  "TauCeti.MeasureTheory.Constructions.BorelSpace.Basic": [
+    "TauCeti.Algebra.GroupWithZero.Units.Basic",
+    "TauCeti.Topology.Algebra.IsOpenUnits"
+  ],
+  "TauCeti.MeasureTheory.Function.StronglyMeasurable.Basic": [
+    "TauCeti.MeasureTheory.Constructions.BorelSpace.Basic"
+  ],
+  "TauCeti.Order.Interval.Set.Pi": [],
+  "TauCeti.MeasureTheory.Measure.Restrict": [
+    "TauCeti.Order.Interval.Set.Pi"
+  ],
+  "TauCeti.MeasureTheory.Measure.Typeclasses.SFinite": [
+    "TauCeti.MeasureTheory.Measure.Restrict"
+  ],
+  "TauCeti.MeasureTheory.Function.StronglyMeasurable.FiniteSupport": [
+    "TauCeti.MeasureTheory.Measure.Typeclasses.SFinite"
+  ],
+  "TauCeti.MeasureTheory.Function.StronglyMeasurable.Caratheodory": [
+    "TauCeti.MeasureTheory.Function.StronglyMeasurable.Basic",
+    "TauCeti.MeasureTheory.Function.StronglyMeasurable.FiniteSupport"
+  ],
+  "TauCeti.MeasureTheory.Function.L1Space.Caratheodory": [
+    "TauCeti.MeasureTheory.Function.StronglyMeasurable.Caratheodory"
+  ],
+  "TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun": [
+    "TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp"
+  ],
+  "TauCeti.Analysis.ODE.NonlinearCaratheodory.Basic": [
+    "TauCeti.Analysis.ODE.Gronwall.Integrable",
+    "TauCeti.MeasureTheory.Function.L1Space.Caratheodory",
+    "TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun"
+  ],
+  "TauCeti.Analysis.ODE.Caratheodory": [
+    "TauCeti.Analysis.Normed.Operator.Basic",
+    "TauCeti.Analysis.ODE.Gronwall.Integrable",
+    "TauCeti.Analysis.ODE.NonlinearCaratheodory.Basic",
+    "TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun"
+  ],
+  "FQFP.Analysis.ODE.Algebra": [
+    "TauCeti.Analysis.ODE.Caratheodory"
+  ],
+  "TauCeti.Topology.MetricSpace.HausdorffDistance": [],
+  "TauCeti.Analysis.Normed.Operator.CompactFamily": [
+    "TauCeti.Topology.MetricSpace.HausdorffDistance"
+  ],
+  "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic": [],
+  "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pairing": [
+    "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic"
+  ],
+  "TauCeti.Analysis.Normed.Operator.Bilinear": [
+    "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pairing"
+  ],
+  "TauCeti.Analysis.Normed.Operator.LinearIsometryEquiv.Prod": [],
+  "TauCeti.Analysis.Calculus.FDeriv.Basic": [],
+  "TauCeti.Analysis.Calculus.FDeriv.Comp": [
+    "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic"
+  ],
+  "TauCeti.LinearAlgebra.Prod.Shear": [],
+  "TauCeti.LinearAlgebra.Determinant.Prod": [
+    "TauCeti.LinearAlgebra.Prod.Shear"
+  ],
+  "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Shear": [
+    "TauCeti.LinearAlgebra.Prod.Shear",
+    "TauCeti.LinearAlgebra.Determinant.Prod"
+  ],
+  "TauCeti.LinearAlgebra.Prod": [],
+  "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Coprod": [
+    "TauCeti.LinearAlgebra.Prod"
+  ],
+  "TauCeti.Analysis.Normed.Operator.Prod": [
+    "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Shear",
+    "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Coprod"
+  ],
+  "TauCeti.Analysis.Calculus.FDeriv.Prod": [
+    "TauCeti.Analysis.Normed.Operator.LinearIsometryEquiv.Prod",
+    "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible",
+    "TauCeti.Analysis.Calculus.FDeriv.Basic",
+    "TauCeti.Analysis.Calculus.FDeriv.Comp",
+    "TauCeti.Analysis.Normed.Operator.Prod",
+    "TauCeti.LinearAlgebra.Determinant.Prod"
+  ],
+  "TauCeti.Algebra.BigOperators.Finset.OffDiagonal": [],
+  "TauCeti.Algebra.Order.Ring.Abs": [],
+  "TauCeti.Analysis.Calculus.ContDiff.Cutoff": [
+    "TauCeti.Algebra.Order.Ring.Abs"
+  ],
+  "TauCeti.Analysis.Real.Sqrt": [],
+  "TauCeti.Analysis.SpecialFunctions.Pow.Real": [
+    "TauCeti.Analysis.Real.Sqrt"
+  ],
+  "TauCeti.Data.Int.Interval": [],
+  "TauCeti.GroupTheory.Coset.Basic": [],
+  "TauCeti.Topology.Algebra.InfiniteSum.Basic": [
+    "TauCeti.GroupTheory.Coset.Basic"
+  ],
+  "TauCeti.Data.ZMod.FinEquiv": [],
+  "TauCeti.Topology.Algebra.InfiniteSum.Constructions": [],
+  "TauCeti.Topology.Algebra.InfiniteSum.Ring": [],
+  "TauCeti.Topology.Algebra.InfiniteSum.NatInt": [
+    "TauCeti.Algebra.BigOperators.Finset.Range",
+    "TauCeti.Algebra.BigOperators.Intervals",
+    "TauCeti.Data.ZMod.FinEquiv",
+    "TauCeti.Topology.Algebra.InfiniteSum.Constructions",
+    "TauCeti.Topology.Algebra.InfiniteSum.Ring"
+  ],
+  "TauCeti.Topology.Algebra.InfiniteSum.Real": [
+    "TauCeti.Topology.Algebra.InfiniteSum.Basic",
+    "TauCeti.Topology.Algebra.InfiniteSum.NatInt"
+  ],
+  "TauCeti.Analysis.SpecificLimits.DyadicSum": [
+    "TauCeti.Analysis.SpecialFunctions.Pow.Real",
+    "TauCeti.Data.Int.Interval",
+    "TauCeti.Topology.Algebra.InfiniteSum.Real"
+  ],
+  "TauCeti.Topology.MetricSpace.Holder": [
+    "TauCeti.Analysis.SpecificLimits.DyadicSum"
+  ],
+  "TauCeti.Analysis.Calculus.IteratedFDeriv.Basic": [
+    "TauCeti.Topology.MetricSpace.Holder"
+  ],
+  "TauCeti.Analysis.Calculus.IteratedFDeriv.Bilinear.Basic": [],
+  "TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear": [
+    "TauCeti.Analysis.Calculus.FDeriv.Comp"
+  ],
+  "TauCeti.Analysis.Calculus.IteratedFDeriv.Prod": [
+    "TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear"
+  ],
+  "TauCeti.Analysis.Normed.Group.CompactSupport": [],
+  "TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds": [
+    "TauCeti.Analysis.Real.Sqrt",
+    "TauCeti.Analysis.SpecialFunctions.Pow.Real"
+  ],
+  "TauCeti.Data.Nat.Choose.Bounds": [],
+  "TauCeti.Analysis.Calculus.ContDiff.Bounds": [
+    "TauCeti.Analysis.Calculus.ContDiff.Cutoff",
+    "TauCeti.Analysis.Calculus.FDeriv.Prod",
+    "TauCeti.Analysis.Calculus.IteratedFDeriv.Basic",
+    "TauCeti.Analysis.Calculus.IteratedFDeriv.Bilinear.Basic",
+    "TauCeti.Analysis.Calculus.IteratedFDeriv.Prod",
+    "TauCeti.Analysis.Normed.Group.CompactSupport",
+    "TauCeti.Analysis.SpecialFunctions.JapaneseBracket.Bounds",
+    "TauCeti.Data.Nat.Choose.Bounds"
+  ],
+  "TauCeti.Analysis.SpecialFunctions.Exp.RpowMul": [],
+  "TauCeti.Analysis.SpecialFunctions.Log.Basic": [],
+  "TauCeti.Analysis.SpecialFunctions.Log.MulLog": [
+    "TauCeti.Analysis.SpecialFunctions.Log.Basic"
+  ],
+  "TauCeti.Algebra.Order.BigOperators.GroupWithZero.Finset": [],
+  "TauCeti.Algebra.Order.BigOperators.Fin": [
+    "TauCeti.Algebra.Order.BigOperators.GroupWithZero.Finset"
+  ],
+  "TauCeti.Algebra.Order.Floor.Semifield": [
+    "TauCeti.Algebra.BigOperators.Intervals"
+  ],
+  "TauCeti.Analysis.SpecialFunctions.Pow.Scaling": [],
+  "TauCeti.Analysis.SpecialFunctions.Pow.Bounds": [
+    "TauCeti.Algebra.Order.BigOperators.Fin",
+    "TauCeti.Algebra.Order.Floor.Semifield",
+    "TauCeti.Analysis.SpecialFunctions.Pow.Real",
+    "TauCeti.Analysis.SpecialFunctions.Pow.Scaling"
+  ],
+  "TauCeti.Analysis.SpecialFunctions.Exp.Bounds": [
+    "TauCeti.Analysis.SpecialFunctions.Exp.RpowMul",
+    "TauCeti.Analysis.SpecialFunctions.Log.MulLog",
+    "TauCeti.Analysis.SpecialFunctions.Pow.Bounds"
+  ],
+  "TauCeti.Analysis.SpecialFunctions.Exp.Deriv": [
+    "TauCeti.Analysis.Calculus.ContDiff.Bounds",
+    "TauCeti.Analysis.SpecialFunctions.Exp.Bounds"
+  ],
+  "TauCeti.Analysis.Calculus.IteratedFDeriv.Reciprocal": [
+    "TauCeti.Analysis.Calculus.ContDiff.Bounds",
+    "TauCeti.Analysis.Calculus.IteratedFDeriv.Prod"
+  ],
+  "TauCeti.Analysis.SpecialFunctions.Log.Deriv": [
+    "TauCeti.Analysis.Calculus.IteratedFDeriv.Reciprocal"
+  ],
+  "TauCeti.Analysis.Calculus.Deriv.Second": [
+    "TauCeti.Analysis.SpecialFunctions.Exp.Deriv",
+    "TauCeti.Analysis.SpecialFunctions.Log.Deriv"
+  ],
+  "TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap": [
+    "TauCeti.Analysis.Normed.Operator.Bilinear"
+  ],
+  "TauCeti.Topology.PiCurry": [],
+  "TauCeti.Topology.Algebra.Module.Equiv.Pi": [
+    "TauCeti.Topology.PiCurry"
+  ],
+  "TauCeti.Analysis.Calculus.FDeriv.Pi.Basic": [
+    "TauCeti.Topology.Algebra.Module.Equiv.Pi"
+  ],
+  "TauCeti.Analysis.Calculus.SecondDerivative": [
+    "TauCeti.Analysis.Calculus.FDeriv.Prod",
+    "TauCeti.Algebra.BigOperators.Finset.OffDiagonal",
+    "TauCeti.Analysis.Calculus.Deriv.Second",
+    "TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap",
+    "TauCeti.Analysis.Calculus.FDeriv.Pi.Basic",
+    "TauCeti.Analysis.Calculus.IteratedFDeriv.Basic",
+    "TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible"
+  ],
+  "TauCeti.Analysis.Calculus.Bilinear": [
+    "TauCeti.Analysis.Normed.Operator.Bilinear",
+    "TauCeti.Analysis.Calculus.SecondDerivative"
+  ],
+  "TauCeti.LinearAlgebra.Complex.Module": [],
+  "TauCeti.Topology.Algebra.Module.ComplexSmulI": [
+    "TauCeti.LinearAlgebra.Complex.Module"
+  ],
+  "TauCeti.Topology.Algebra.Star.RealModule": [],
+  "TauCeti.Analysis.ODE.DysonSeries": [
+    "TauCeti.Analysis.ODE.Caratheodory",
+    "TauCeti.Analysis.Normed.Operator.CompactFamily",
+    "TauCeti.Analysis.Calculus.Bilinear",
+    "TauCeti.Topology.Algebra.Module.ComplexSmulI",
+    "TauCeti.Topology.Algebra.Star.RealModule"
+  ],
+  "FQFP.Analysis.ODE.TimeOrderedExp": [
+    "FQFP.Analysis.Normed.Algebra.RealScalar",
+    "FQFP.Analysis.SpecialFunctions.Integrals.IteratedBounds",
+    "FQFP.Analysis.ODE.Algebra",
+    "TauCeti.Analysis.ODE.DysonSeries"
+  ],
+  "FQFP.Analysis.Normed.Algebra.ProductFormula.Prefactor": [
+    "FQFP.Analysis.Normed.Algebra.ExponentialConjugation",
+    "FQFP.Analysis.Normed.Algebra.ProductFormula.Basic",
+    "FQFP.Analysis.Normed.Algebra.RealScalar",
+    "FQFP.Analysis.ODE.TimeOrderedExp"
+  ],
+  "FQFP.Analysis.CStarAlgebra.UnitaryError": []
+}

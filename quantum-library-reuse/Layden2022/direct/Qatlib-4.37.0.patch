@@ -1,0 +1,12 @@
+--- a/Qatlib/Concepts/Information/Channels/ReferenceError/RefTraceError/TensorOperatorNorm.lean
++++ b/Qatlib/Concepts/Information/Channels/ReferenceError/RefTraceError/TensorOperatorNorm.lean
+@@ -62,8 +62,7 @@
+ theorem l2_norm_mulVec_fromVec_le (A : Matrix O I ℂ) (v : QState I) :
+     ‖toEuclidean_fromVec (A *ᵥ v)‖ ≤ ‖A‖ * ‖toEuclidean_fromVec v‖ := by
+   have h := Matrix.l2_opNorm_mulVec (𝕜 := ℂ) (m := O) A (toEuclidean_fromVec v)
+-  rwa [show WithLp.ofLp (toEuclidean_fromVec v) = v from rfl,
+-    show (EuclideanSpace.equiv O ℂ).symm (A *ᵥ v) = toEuclidean_fromVec (A *ᵥ v) from rfl] at h
++  exact h
+ 
+ /-- A nonnegative uniform bound on the norm expansion of all vectors bounds the Euclidean
+ operator norm. -/

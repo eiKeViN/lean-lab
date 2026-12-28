@@ -1,0 +1,218 @@
+﻿文件,证明,行号,类别,主要职责,原始代码
+QProof.lean,comm_exact,32,工程,记号,  let U := E (A+B) t
+QProof.lean,comm_exact,33,接口,取得酉演化范数界,  have hU : ‖U‖ ≤ 1 := l2_norm_unitary_le_one (hamiltonianEvolution_unitary (hA.add hB) t)
+QProof.lean,comm_exact,34,数学,利用精确演化与总生成元对易,  have hc : Commute (A + B) U :=
+QProof.lean,comm_exact,35,数学,利用精确演化与总生成元对易,    ((Commute.refl (A+B)).smul_right (-Complex.I * (t : ℂ))).exp_right
+QProof.lean,comm_exact,36,数学,利用精确演化与总生成元对易,  have he : pfComm A U = -pfComm B U := by
+QProof.lean,comm_exact,37,数学,利用精确演化与总生成元对易,"    rw [eq_neg_iff_add_eq_zero, pfComm, pfComm, sub_add_sub_comm, ← add_mul, ← mul_add,"
+QProof.lean,comm_exact,38,数学,利用精确演化与总生成元对易,"      hc.eq, sub_self]"
+QProof.lean,comm_exact,39,数学,由三角不等式与次乘性得到单块界,  have bound (X : Operator D) : ‖pfComm X U‖ ≤ 2 * ‖X‖ := by
+QProof.lean,comm_exact,40,数学,由三角不等式与次乘性得到单块界,    calc
+QProof.lean,comm_exact,41,数学,由三角不等式与次乘性得到单块界,      _ ≤ ‖X * U‖ + ‖U * X‖ := norm_sub_le _ _
+QProof.lean,comm_exact,42,数学,由三角不等式与次乘性得到单块界,      _ ≤ ‖X‖ * ‖U‖ + ‖U‖ * ‖X‖ := add_le_add (norm_mul_le _ _) (norm_mul_le _ _)
+QProof.lean,comm_exact,43,数学,由三角不等式与次乘性得到单块界,      _ ≤ ‖X‖ * 1 + 1 * ‖X‖ :=
+QProof.lean,comm_exact,44,数学,由三角不等式与次乘性得到单块界,        add_le_add (mul_le_mul_of_nonneg_left hU (norm_nonneg _))
+QProof.lean,comm_exact,45,数学,由三角不等式与次乘性得到单块界,          (mul_le_mul_of_nonneg_right hU (norm_nonneg _))
+QProof.lean,comm_exact,46,工程,标量等式与目标展开,      _ = _ := by ring
+QProof.lean,comm_exact,47,工程,标量等式与目标展开,  change ‖pfComm A U‖ ≤ _
+QProof.lean,comm_exact,48,数学,两块取小,  rcases le_total ‖A‖ ‖B‖ with h | h
+QProof.lean,comm_exact,49,数学,两块取小,  · rw [min_eq_left h]
+QProof.lean,comm_exact,50,数学,两块取小,    exact bound A
+QProof.lean,comm_exact,51,数学,两块取小,"  · rw [min_eq_right h, he, norm_neg]"
+QProof.lean,comm_exact,52,数学,两块取小,    exact bound B
+QProof.lean,transport,58,数学,重复共轭的内部相消,  have power (k : ℕ) : L ^ k = E G u * S ^ k * E G (-u) := by
+QProof.lean,transport,59,数学,重复共轭的内部相消,    induction k with
+QProof.lean,transport,60,数学,重复共轭的内部相消,    | zero =>
+QProof.lean,transport,61,数学,重复共轭的内部相消,"      rw [pow_zero, pow_zero, mul_one, ← hamiltonianEvolution_add, add_neg_cancel,"
+QProof.lean,transport,62,数学,重复共轭的内部相消,        hamiltonianEvolution_zero]
+QProof.lean,transport,63,数学,重复共轭的内部相消,    | succ k ih =>
+QProof.lean,transport,64,数学,重复共轭的内部相消,"      rw [pow_succ, ih, h, pow_succ]"
+QProof.lean,transport,65,数学,重复共轭的内部相消,      have cancel (X : Operator D) : E G (-u) * (E G u * X) = X := by
+QProof.lean,transport,66,数学,重复共轭的内部相消,"        rw [← mul_assoc, hamiltonianEvolution_neg, one_mul]"
+QProof.lean,transport,67,数学,重复共轭的内部相消,"      simp only [mul_assoc, cancel]"
+QProof.lean,transport,68,接口,负时间改写伴随并调用共轭误差,  have hadj : (E G u)ᴴ = E G (-u) := by
+QProof.lean,transport,69,接口,负时间改写伴随并调用共轭误差,"    simp [HamiltonianEvolution, ← Matrix.exp_conjTranspose,"
+QProof.lean,transport,70,接口,负时间改写伴随并调用共轭误差,"      Matrix.conjTranspose_smul, hG.eq, RCLike.star_def]"
+QProof.lean,transport,71,接口,负时间改写伴随并调用共轭误差,  have hu (x : ℝ) : ‖E G x‖ ≤ 1 :=
+QProof.lean,transport,72,接口,负时间改写伴随并调用共轭误差,    l2_norm_unitary_le_one (hamiltonianEvolution_unitary hG x)
+QProof.lean,transport,73,接口,负时间改写伴随并调用共轭误差,  have hconj := product_formula_conjugation_commutator D G U u hG
+QProof.lean,transport,74,接口,负时间改写伴随并调用共轭误差,  rw [hadj] at hconj
+QProof.lean,transport,75,数学,插入共轭演化拆分误差,"  rw [power, add_comm]"
+QProof.lean,transport,76,数学,插入共轭演化拆分误差,  refine (norm_sub_le_norm_sub_add_norm_sub _ (E G u * U * E G (-u)) _).trans
+QProof.lean,transport,77,数学,插入共轭演化拆分误差,    (add_le_add ?_ hconj)
+QProof.lean,transport,78,数学,插入共轭演化拆分误差,"  rw [← sub_mul, ← mul_sub]"
+QProof.lean,transport,79,接口,调用夹乘收缩,  exact l2_norm_sandwich_le _ _ _ (hu _) (hu _)
+QProof.lean,via_strang,88,接口,实例化带精度参数的多步二阶界,  have hb := (product_formula_strang_paid_precision D r A B t
+QProof.lean,via_strang,89,接口,实例化带精度参数的多步二阶界,    (|t|^3 / (r : ℝ)^2 * (doubleNorm B A / 12 + doubleNorm A B / 24)) hA hB hr
+QProof.lean,via_strang,90,接口,实例化带精度参数的多步二阶界,    (by unfold doubleNorm; positivity) le_rfl).1
+QProof.lean,via_strang,91,数学,合并端点界与二阶界,  refine (transport _ _ _ _ hA u r h).trans
+QProof.lean,via_strang,92,数学,合并端点界与二阶界,    ((add_le_add (mul_le_mul_of_nonneg_left (comm_exact hA hB t) (abs_nonneg _)) hb).trans_eq ?_)
+QProof.lean,via_strang,93,工程,标量归一化,"  rw [hu, abs_of_nonneg ht]"
+QProof.lean,via_strang,94,工程,标量归一化,  ring
+QProof.lean,layden,103,工程,正数转换,  have hr' : (0 : ℝ) < r := Nat.cast_pos.mpr hr
+QProof.lean,layden,104,接口,给乘积组装酉性,  have hL : pfLie A B (t/r) ∈ Matrix.unitaryGroup (Fin D) ℂ :=
+QProof.lean,layden,105,接口,给乘积组装酉性,    (Matrix.unitaryGroup _ _).mul_mem (hamiltonianEvolution_unitary hB _)
+QProof.lean,layden,106,接口,给乘积组装酉性,      (hamiltonianEvolution_unitary hA _)
+QProof.lean,layden,107,数学,合并三支上界,  refine le_min ?_ (le_min ?_ ?_)
+QProof.lean,layden,108,接口,接合单步一阶界、幂误差与演化幂并调整对易子方向,  · have hp := pf_unitary_power_error _ _ hL (hamiltonianEvolution_unitary (hA.add hB) (t/r)) r
+QProof.lean,layden,109,接口,接合单步一阶界、幂误差与演化幂并调整对易子方向,    have he : E (A+B) (t/r) ^ r = E (A+B) t := by
+QProof.lean,layden,110,接口,接合单步一阶界、幂误差与演化幂并调整对易子方向,"      rw [pf_evolution_pow, mul_div_cancel₀ _ hr'.ne']"
+QProof.lean,layden,111,接口,接合单步一阶界、幂误差与演化幂并调整对易子方向,    rw [he] at hp
+QProof.lean,layden,112,接口,接合单步一阶界、幂误差与演化幂并调整对易子方向,    refine (hp.trans (mul_le_mul_of_nonneg_left
+QProof.lean,layden,113,接口,接合单步一阶界、幂误差与演化幂并调整对易子方向,      (product_formula_lie_two_term D A B (t/r) hA hB) hr'.le)).trans_eq ?_
+QProof.lean,layden,114,接口,接合单步一阶界、幂误差与演化幂并调整对易子方向,"    rw [pfComm, norm_sub_rev (B * A), pfComm]"
+QProof.lean,layden,115,工程,清分母、记号与正性,    field_simp
+QProof.lean,layden,116,工程,清分母、记号与正性,  · let s := t / r
+QProof.lean,layden,117,工程,清分母、记号与正性,    have hs : 0 ≤ s / 2 := by unfold s; positivity
+QProof.lean,layden,118,数学,比较双对易子并分别验证两个半步共轭等式,    rcases le_total (doubleNorm A B) (doubleNorm B A) with hab | hba
+QProof.lean,layden,119,数学,比较双对易子并分别验证两个半步共轭等式,"    · rw [min_eq_left hab, max_eq_right hab, min_comm ‖A‖ ‖B‖, add_comm A B]"
+QProof.lean,layden,120,数学,比较双对易子并分别验证两个半步共轭等式,      apply via_strang hB hA ht hr _ (s / 2) (abs_of_nonneg hs)
+QProof.lean,layden,121,数学,比较双对易子并分别验证两个半步共轭等式,      change E B s * E A s = E B (s/2) * (E B (s/2) * E A s * E B (s/2)) * E B (-(s/2))
+QProof.lean,layden,122,数学,比较双对易子并分别验证两个半步共轭等式,"      rw [mul_assoc (E B (s/2)) _ (E B (-(s/2))), mul_assoc (E B (s/2) * E A s),"
+QProof.lean,layden,123,数学,比较双对易子并分别验证两个半步共轭等式,"        ← hamiltonianEvolution_add, add_neg_cancel,"
+QProof.lean,layden,124,数学,比较双对易子并分别验证两个半步共轭等式,"        hamiltonianEvolution_zero, mul_one, ← mul_assoc, ← hamiltonianEvolution_add,"
+QProof.lean,layden,125,数学,比较双对易子并分别验证两个半步共轭等式,        add_halves]
+QProof.lean,layden,126,数学,比较双对易子并分别验证两个半步共轭等式,"    · rw [min_eq_right hba, max_eq_left hba]"
+QProof.lean,layden,127,数学,比较双对易子并分别验证两个半步共轭等式,      apply via_strang hA hB ht hr _ (-(s / 2)) (by rw [abs_neg]; exact abs_of_nonneg hs)
+QProof.lean,layden,128,数学,比较双对易子并分别验证两个半步共轭等式,      change E B s * E A s = E A (-(s/2)) * (E A (s/2) * E B s * E A (s/2)) * E A (- -(s/2))
+QProof.lean,layden,129,数学,比较双对易子并分别验证两个半步共轭等式,"      rw [neg_neg, ← mul_assoc (E A (-(s/2))) (E A (s/2) * E B s),"
+QProof.lean,layden,130,数学,比较双对易子并分别验证两个半步共轭等式,"        ← mul_assoc (E A (-(s/2))) (E A (s/2)), hamiltonianEvolution_neg, one_mul,"
+QProof.lean,layden,131,数学,比较双对易子并分别验证两个半步共轭等式,"        mul_assoc, ← hamiltonianEvolution_add, add_halves]"
+QProof.lean,layden,132,数学,三角不等式,  · refine (norm_sub_le _ _).trans ?_
+QProof.lean,layden,133,接口,调用酉范数界,    have hx := l2_norm_unitary_le_one ((Matrix.unitaryGroup _ _).pow_mem hL r)
+QProof.lean,layden,134,接口,调用酉范数界,    have hy := l2_norm_unitary_le_one (hamiltonianEvolution_unitary (hA.add hB) t)
+QProof.lean,layden,135,数学,合并得到常数上界,    exact (add_le_add hx hy).trans_eq (by norm_num)
+FProof.lean,shift,22,数学,区分交织方向,  rcases h with h | h
+FProof.lean,shift,23,数学,区分交织方向,  · calc
+FProof.lean,shift,24,接口,左乘酉元保范,      _ = ‖P * (X ^ r - U)‖ := (CStarRing.norm_mem_unitary_mul _ hP).symm
+FProof.lean,shift,25,数学,将幂交织用于误差分解,      _ = ‖(Y ^ r - U) * P - comm P U‖ := by
+FProof.lean,shift,26,数学,将幂交织用于误差分解,"        rw [mul_sub, (h.pow_right r).eq, sub_mul, comm]"
+FProof.lean,shift,27,工程,加法正规化,        congr 1
+FProof.lean,shift,28,工程,加法正规化,        abel
+FProof.lean,shift,29,数学,三角不等式与酉性,      _ ≤ _ := (norm_sub_le _ _).trans_eq (by rw [CStarRing.norm_mul_mem_unitary _ hP])
+FProof.lean,shift,30,数学,另一交织方向,  · calc
+FProof.lean,shift,31,接口,右乘酉元保范,      _ = ‖(X ^ r - U) * P‖ := (CStarRing.norm_mul_mem_unitary _ hP).symm
+FProof.lean,shift,32,数学,将幂交织用于误差分解,      _ = ‖P * (Y ^ r - U) + comm P U‖ := by
+FProof.lean,shift,33,数学,将幂交织用于误差分解,"        rw [sub_mul, ← (h.pow_right r).eq, mul_sub, comm]"
+FProof.lean,shift,34,工程,加法正规化,        congr 1
+FProof.lean,shift,35,工程,加法正规化,        abel
+FProof.lean,shift,36,数学,三角不等式与酉性,      _ ≤ _ := (norm_add_le _ _).trans_eq (by rw [CStarRing.norm_mem_unitary_mul _ hP])
+FProof.lean,kubo,43,工程,标量实例协调,  cases ‹NormedAlgebra ℝ E› using NormedAlgebra.real_induction
+FProof.lean,kubo,44,接口,普通对易子改写为共轭差并调用积分恒等式,  have hid : comm (exp (x • A)) U = (expSMulConj A U x - U) * exp (x • A) := by
+FProof.lean,kubo,45,接口,普通对易子改写为共轭差并调用积分恒等式,"    rw [comm, expSMulConj, sub_mul, mul_assoc (exp (x • A) * U), neg_smul,"
+FProof.lean,kubo,46,接口,普通对易子改写为共轭差并调用积分恒等式,"      TrotterError.exp_neg_mul_self, mul_one]"
+FProof.lean,kubo,47,接口,普通对易子改写为共轭差并调用积分恒等式,"  rw [hid, CStarRing.norm_mul_mem_unitary _ (exp_smul_mem_unitary_of_skewAdjoint hA x),"
+FProof.lean,kubo,48,接口,普通对易子改写为共轭差并调用积分恒等式,    expSMulConj_sub_eq_integral]
+FProof.lean,kubo,49,数学,对共轭积分取范数上界,"  simpa only [sub_zero, abs_of_nonneg hx] using!"
+FProof.lean,kubo,50,数学,对共轭积分取范数上界,    intervalIntegral.norm_integral_le_of_norm_le_const (a := 0) (b := x)
+FProof.lean,kubo,51,数学,对共轭积分取范数上界,      (fun s _ => (norm_expSMulConj_eq_of_skewAdjoint A (comm A U) hA s).le)
+FProof.lean,endpoint,57,工程,标量实例与记号,  cases ‹NormedAlgebra ℝ E› using NormedAlgebra.real_induction
+FProof.lean,endpoint,58,工程,标量实例与记号,  let U := exp (t • (A + B))
+FProof.lean,endpoint,59,接口,取得精确演化酉性,  have hu : U ∈ unitary E :=
+FProof.lean,endpoint,60,接口,取得精确演化酉性,    exp_smul_mem_unitary_of_skewAdjoint ((skewAdjoint E).add_mem hA hB) t
+FProof.lean,endpoint,61,数学,利用精确演化与总生成元对易,  have hcomm : (A + B) * U = U * (A + B) :=
+FProof.lean,endpoint,62,数学,利用精确演化与总生成元对易,    ((Commute.refl (A + B)).smul_right t).exp_right.eq
+FProof.lean,endpoint,63,数学,利用精确演化与总生成元对易,  have hsum : comm A U = -comm B U := by
+FProof.lean,endpoint,64,数学,利用精确演化与总生成元对易,"    rw [add_mul, mul_add] at hcomm"
+FProof.lean,endpoint,65,数学,利用精确演化与总生成元对易,    unfold comm
+FProof.lean,endpoint,66,数学,利用精确演化与总生成元对易,"    exact eq_neg_of_add_eq_zero_left (by rw [sub_add_sub_comm, hcomm, sub_self])"
+FProof.lean,endpoint,67,数学,单块对易子界,  have hnorm (Z : E) : ‖comm Z U‖ ≤ 2 * ‖Z‖ := by
+FProof.lean,endpoint,68,数学,单块对易子界,    refine (norm_sub_le (Z * U) (U * Z)).trans_eq ?_
+FProof.lean,endpoint,69,数学,单块对易子界,"    rw [CStarRing.norm_mul_mem_unitary _ hu, CStarRing.norm_mem_unitary_mul _ hu, two_mul]"
+FProof.lean,endpoint,70,数学,两块取小并结合半步,  have hmin : ‖comm A U‖ ≤ 2 * min ‖A‖ ‖B‖ := by
+FProof.lean,endpoint,71,数学,两块取小并结合半步,    rcases le_total ‖A‖ ‖B‖ with h | h
+FProof.lean,endpoint,72,数学,两块取小并结合半步,    · rw [min_eq_left h]
+FProof.lean,endpoint,73,数学,两块取小并结合半步,      exact hnorm A
+FProof.lean,endpoint,74,数学,两块取小并结合半步,"    · rw [min_eq_right h, hsum, norm_neg]"
+FProof.lean,endpoint,75,数学,两块取小并结合半步,      exact hnorm B
+FProof.lean,endpoint,76,数学,两块取小并结合半步,  refine (kubo A U hA (s / 2) (by positivity)).trans ?_
+FProof.lean,endpoint,77,数学,两块取小并结合半步,  exact (mul_le_mul_of_nonneg_right hmin (show 0 ≤ s / 2 by positivity)).trans_eq (by ring)
+FProof.lean,shiftedStrang,86,工程,标量实例、记号与正性,  cases ‹NormedAlgebra ℝ E› using NormedAlgebra.real_induction
+FProof.lean,shiftedStrang,87,工程,标量实例、记号与正性,  let s := t / (r : ℝ)
+FProof.lean,shiftedStrang,88,工程,标量实例、记号与正性,  let P := exp ((s / 2) • A)
+FProof.lean,shiftedStrang,89,工程,标量实例、记号与正性,  let Q := exp (s • B)
+FProof.lean,shiftedStrang,90,工程,标量实例、记号与正性,  have hs : 0 ≤ s := div_nonneg ht (Nat.cast_nonneg _)
+FProof.lean,shiftedStrang,91,接口,取得半步与整步的酉性,  have hp : P ∈ unitary E := exp_smul_mem_unitary_of_skewAdjoint hA _
+FProof.lean,shiftedStrang,92,接口,取得半步与整步的酉性,  have hq : Q ∈ unitary E := exp_smul_mem_unitary_of_skewAdjoint hB _
+FProof.lean,shiftedStrang,93,数学,同一生成元合并半步并区分交织方向,  have hi : exp (s • A) = P * P := by
+FProof.lean,shiftedStrang,94,数学,同一生成元合并半步并区分交织方向,    unfold P
+FProof.lean,shiftedStrang,95,数学,同一生成元合并半步并区分交织方向,"    rw [← exp_add_of_commute (Commute.refl _), ← add_smul, add_halves]"
+FProof.lean,shiftedStrang,96,数学,同一生成元合并半步并区分交织方向,  have hx : SemiconjBy P X (P * Q * P) ∨ SemiconjBy P (P * Q * P) X := by
+FProof.lean,shiftedStrang,97,数学,同一生成元合并半步并区分交织方向,    change X = Q * exp (s • A) ∨ X = exp (s • A) * Q at hX
+FProof.lean,shiftedStrang,98,数学,同一生成元合并半步并区分交织方向,    rw [hi] at hX
+FProof.lean,shiftedStrang,99,数学,同一生成元合并半步并区分交织方向,    rcases hX with h | h
+FProof.lean,shiftedStrang,100,数学,验证第一方向,    · left
+FProof.lean,shiftedStrang,101,数学,验证第一方向,      change P * X = P * Q * P * P
+FProof.lean,shiftedStrang,102,工程,乘法结合律正规化,"      simp only [h, mul_assoc]"
+FProof.lean,shiftedStrang,103,数学,验证第二方向,    · right
+FProof.lean,shiftedStrang,104,数学,验证第二方向,      change P * (P * Q * P) = X * P
+FProof.lean,shiftedStrang,105,工程,乘法结合律正规化,"      simp only [h, mul_assoc]"
+FProof.lean,shiftedStrang,106,接口,组装酉性、幂误差、二阶单步界和 adPow,  have hab : star (A + B) = -(A + B) := (skewAdjoint E).add_mem hA hB
+FProof.lean,shiftedStrang,107,接口,组装酉性、幂误差、二阶单步界和 adPow,  have hpq : P * Q * P ∈ unitary E := mul_mem (mul_mem hp hq) hp
+FProof.lean,shiftedStrang,108,接口,组装酉性、幂误差、二阶单步界和 adPow,  have hstep : ‖(P * Q * P) ^ r - exp (t • (A + B))‖ ≤
+FProof.lean,shiftedStrang,109,接口,组装酉性、幂误差、二阶单步界和 adPow,      r * (s ^ 3 / 12 * nested B A + s ^ 3 / 24 * nested A B) := by
+FProof.lean,shiftedStrang,110,接口,组装酉性、幂误差、二阶单步界和 adPow,    rw [exp_smul_eq_pow_of_div (A + B) t hr]
+FProof.lean,shiftedStrang,111,接口,组装酉性、幂误差、二阶单步界和 adPow,"    refine (CStarRing.norm_pow_sub_pow_le ⟨_, hpq⟩"
+FProof.lean,shiftedStrang,112,接口,组装酉性、幂误差、二阶单步界和 adPow,"      ⟨_, exp_smul_mem_unitary_of_skewAdjoint hab s⟩ r).trans ?_"
+FProof.lean,shiftedStrang,113,接口,组装酉性、幂误差、二阶单步界和 adPow,    apply mul_le_mul_of_nonneg_left _ (Nat.cast_nonneg r)
+FProof.lean,shiftedStrang,114,接口,组装酉性、幂误差、二阶单步界和 adPow,    have h := secondOrder_twoTerm A B hA hB s hs
+FProof.lean,shiftedStrang,115,接口,组装酉性、幂误差、二阶单步界和 adPow,"    rw [adPow, adPow, pow_two, pow_two] at h"
+FProof.lean,shiftedStrang,116,接口,组装酉性、幂误差、二阶单步界和 adPow,    exact h
+FProof.lean,shiftedStrang,117,数学,合并端点界与二阶界,  refine (shift P X (P * Q * P) _ r hp hx).trans
+FProof.lean,shiftedStrang,118,数学,合并端点界与二阶界,    ((add_le_add hstep (endpoint A B hA hB t s hs)).trans_eq ?_)
+FProof.lean,shiftedStrang,119,工程,清分母与标量归一化,  unfold s
+FProof.lean,shiftedStrang,120,工程,清分母与标量归一化,  have hr' : (r : ℝ) ≠ 0 := by positivity
+FProof.lean,shiftedStrang,121,工程,清分母与标量归一化,  field_simp
+FProof.lean,shiftedStrang,122,工程,清分母与标量归一化,  ring
+FProof.lean,skew,132,工程,标量实例与记号,  cases ‹NormedAlgebra ℝ E› using NormedAlgebra.real_induction
+FProof.lean,skew,133,工程,标量实例与记号,  let s := t / (r : ℝ)
+FProof.lean,skew,134,工程,标量实例与记号,  let X := exp (s • B) * exp (s • A)
+FProof.lean,skew,135,接口,组装酉性与反厄米性,  have hx : X ∈ unitary E := mul_mem (exp_smul_mem_unitary_of_skewAdjoint hB s)
+FProof.lean,skew,136,接口,组装酉性与反厄米性,    (exp_smul_mem_unitary_of_skewAdjoint hA s)
+FProof.lean,skew,137,接口,组装酉性与反厄米性,  have hab : star (A + B) = -(A + B) := (skewAdjoint E).add_mem hA hB
+FProof.lean,skew,138,数学,合并三支上界,  refine le_min ?_ (le_min ?_ ?_)
+FProof.lean,skew,139,接口,接合单步一阶界、幂误差与演化幂并调整对易子方向,  · rw [exp_smul_eq_pow_of_div (A + B) t hr]
+FProof.lean,skew,140,接口,接合单步一阶界、幂误差与演化幂并调整对易子方向,"    refine (CStarRing.norm_pow_sub_pow_le ⟨_, hx⟩"
+FProof.lean,skew,141,接口,接合单步一阶界、幂误差与演化幂并调整对易子方向,"      ⟨_, exp_smul_mem_unitary_of_skewAdjoint hab s⟩ r).trans ?_"
+FProof.lean,skew,142,接口,接合单步一阶界、幂误差与演化幂并调整对易子方向,    refine (mul_le_mul_of_nonneg_left (firstOrder_twoTerm A B hA hB s (by
+FProof.lean,skew,143,接口,接合单步一阶界、幂误差与演化幂并调整对易子方向,      exact div_nonneg ht (Nat.cast_nonneg _))) (Nat.cast_nonneg r)).trans_eq ?_
+FProof.lean,skew,144,接口,接合单步一阶界、幂误差与演化幂并调整对易子方向,    change (r : ℝ) * (s ^ 2 / 2 * ‖B * A - A * B‖) = _
+FProof.lean,skew,145,接口,接合单步一阶界、幂误差与演化幂并调整对易子方向,"    rw [norm_sub_rev, comm]"
+FProof.lean,skew,146,工程,清分母与标量归一化,    unfold s
+FProof.lean,skew,147,工程,清分母与标量归一化,    have hr' : (r : ℝ) ≠ 0 := by positivity
+FProof.lean,skew,148,工程,清分母与标量归一化,    field_simp
+FProof.lean,skew,149,数学,比较双对易子并选择半步方向,  · rcases le_total (nested A B) (nested B A) with h | h
+FProof.lean,skew,150,数学,比较双对易子并选择半步方向,"    · rw [min_eq_left h, max_eq_right h]"
+FProof.lean,skew,151,数学,比较双对易子并选择半步方向,      have hb := shiftedStrang B A X hB hA t ht r hr (Or.inr rfl)
+FProof.lean,skew,152,数学,比较双对易子并选择半步方向,"      rw [add_comm B A, min_comm ‖B‖ ‖A‖] at hb"
+FProof.lean,skew,153,数学,比较双对易子并选择半步方向,      exact hb
+FProof.lean,skew,154,数学,比较双对易子并选择半步方向,"    · rw [min_eq_right h, max_eq_left h]"
+FProof.lean,skew,155,数学,比较双对易子并选择半步方向,      exact shiftedStrang A B X hA hB t ht r hr (Or.inl rfl)
+FProof.lean,skew,156,数学,三角不等式,  · refine (norm_sub_le _ _).trans ?_
+FProof.lean,skew,157,接口,取得两个酉元的范数界,    have hu := norm_exp_smul_le_one_of_skewAdjoint hab t
+FProof.lean,skew,158,接口,取得两个酉元的范数界,    have hv : ‖X ^ r‖ ≤ 1 := by
+FProof.lean,skew,159,接口,取得两个酉元的范数界,"      rw [← mul_one (X ^ r), CStarRing.norm_mem_unitary_mul _ (pow_mem hx r)]"
+FProof.lean,skew,160,接口,取得两个酉元的范数界,      simpa using (norm_exp_smul_le_one_of_skewAdjoint hA 0)
+FProof.lean,skew,161,数学,合并得到常数上界,    exact (add_le_add hv hu).trans_eq (by norm_num)
+FProof.lean,matrix,176,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,  let c := -I
+FProof.lean,matrix,177,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,  have hc : ‖c‖ = 1 := by simp [c]
+FProof.lean,matrix,178,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,  have hgen (Z : Matrix (Fin D) (Fin D) ℂ) (hz : Z.IsHermitian) :
+FProof.lean,matrix,179,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,      star (c • Z) = -(c • Z) := by
+FProof.lean,matrix,180,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,"    rw [StarModule.star_smul, show star Z = Z from hz.eq,"
+FProof.lean,matrix,181,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,"      show star c = -c by simp [c], neg_smul]"
+FProof.lean,matrix,182,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,  have he (u : ℝ) (Z : Matrix (Fin D) (Fin D) ℂ) :
+FProof.lean,matrix,183,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,      u • (c • Z) = (-I * (u : ℂ)) • Z := by
+FProof.lean,matrix,184,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,"    rw [← smul_assoc, Complex.real_smul, mul_comm]"
+FProof.lean,matrix,185,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,  have hc₁ (Z W : Matrix (Fin D) (Fin D) ℂ) :
+FProof.lean,matrix,186,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,      comm (c • Z) (c • W) = c • (c • comm Z W) := by
+FProof.lean,matrix,187,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,"    simp only [comm, smul_mul_assoc, mul_smul_comm, smul_sub]"
+FProof.lean,matrix,188,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,  have hc₂ (Z W : Matrix (Fin D) (Fin D) ℂ) :
+FProof.lean,matrix,189,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,      nested (c • Z) (c • W) = nested Z W := by
+FProof.lean,matrix,190,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,"    rw [nested, hc₁]"
+FProof.lean,matrix,191,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,    have h (X Y : Matrix (Fin D) (Fin D) ℂ) :
+FProof.lean,matrix,192,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,        comm (c • X) (c • (c • Y)) = c • (c • (c • comm X Y)) := by
+FProof.lean,matrix,193,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,"      simp only [comm, smul_mul_assoc, mul_smul_comm, smul_sub]"
+FProof.lean,matrix,194,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,"    rw [h, norm_smul, norm_smul, norm_smul, hc, one_mul, one_mul, one_mul, nested]"
+FProof.lean,matrix,195,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,  have h := skew (c • A) (c • B) (hgen A hA) (hgen B hB) t ht r hr
+FProof.lean,matrix,196,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,"  rw [← smul_add, he, he, he, hc₂, hc₂, hc₁] at h"
+FProof.lean,matrix,197,接口,厄米矩阵到反厄米生成元、标量和双对易子保范,"  simpa only [norm_smul, hc, one_mul] using h"

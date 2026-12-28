@@ -1,0 +1,9 @@
+# Keep the archived bytes stable across checkouts for SHA256SUMS.
+* -text
+evidence/*.csv linguist-generated=true whitespace=cr-at-eol
+direct/modules.json linguist-generated=true
+direct/sources.sha256 linguist-generated=true
+isolated/*Slice.lean linguist-vendored=true
+# Preserve upstream patch context and verbatim compiler output.
+*.patch whitespace=-blank-at-eol
+evidence/*.log whitespace=-blank-at-eol

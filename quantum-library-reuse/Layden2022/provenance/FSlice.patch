@@ -1,0 +1,13 @@
+--- FSlice.lean
++++ FSlice.lean
+@@ -257,8 +257,8 @@
+     ContDiff ℝ ∞ (fun t : ℝ => exp (t • A)) := by
+   rw [contDiff_iff_contDiffAt]
+   intro t
+-  exact ((NormedSpace.exp_analytic (t • A)).contDiffAt).comp t
+-    (ContDiffAt.smul (f := fun u : ℝ => u) (g := fun _ : ℝ => A) contDiffAt_id contDiffAt_const)
++  have g : ContDiff ℝ ∞ (fun x : ℝ => x • A) := contDiff_id.smul contDiff_const
++  exact ((NormedSpace.exp_analytic (t • A)).contDiffAt).comp t (g.contDiffAt)
+ 
+ /-- The exponential of a real multiple of a skew-adjoint element is unitary. -/
+ lemma exp_smul_mem_unitary_of_skewAdjoint {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℚ 𝔸]
